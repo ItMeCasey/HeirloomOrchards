@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-22
-Summary: Every planned feature is built on NeoForge 26.3 and self tested on the server; the fixes from Casey's first playthrough are in and unseen by Casey, and release work is left.
+Summary: Built on NeoForge 26.3 and approved by Casey; banners, listing and gallery are ready; the CurseForge project, wiki, CI and first beta are left.
 Spend: none
 
 ## Design
@@ -30,4 +30,14 @@ Spend: none
 - [x] Crafting, cooking and processing recipes, wood signs and boats, self tested (w:3)
 - [x] BEI, JEI and REI pages, SMWTI lines, ModJS global and KubeJS helper, checked in a dev client and self test (w:4)
 - [x] First playthrough fixes: angled block item icons, fruit growth sizes, tall banana plant, sap tap post, checked in a hidden client and self test (w:3)
-- [ ] Wiki, listing and release (w:2)
+
+## Branding and listing
+- [x] Banners, CurseForge description and listing kit (w:2)
+- [x] Gallery pictures rendered with Diorama and captured in game (w:2)
+- [ ] CurseForge project created and id recorded (w:1)
+- [ ] Wiki built (w:2)
+- [ ] Wiki live (w:1)
+
+## Testing and release
+- [ ] Shared CI installed and green (w:1)
+- [ ] First beta on CurseForge (w:1)
