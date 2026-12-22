@@ -32,8 +32,8 @@ public final class Settings {
                 .define("saplingChance", 7, 1, 1000);
         firstRipenDays = builder.comment("Days a new tree's fruit takes to ripen").define("firstRipenDays", 4.0, 0.01, 100.0);
         regrowDays = builder.comment("Days picked fruit takes to ripen again").define("regrowDays", 2.0, 0.01, 100.0);
-        fruitMin = builder.comment("Fewest fruit on a tree").define("fruitMin", 3, 0, 32);
-        fruitMax = builder.comment("Most fruit on a tree").define("fruitMax", 5, 0, 32);
+        fruitMin = builder.comment("Fewest fruit on a tree").define("fruitMin", 6, 0, 32);
+        fruitMax = builder.comment("Most fruit on a tree").define("fruitMax", 10, 0, 32);
         fruitPerPick = builder.comment("Items from one picked fruit").define("fruitPerPick", 1, 1, 16);
         builder.pop();
         builder.push("climate");

@@ -133,8 +133,8 @@ public final class SelfTest {
         } else {
             ok &= leafs.size() >= 8 && level.getBlockState(pos).is(block(speciesLog(species)))
                     && leafs.stream().allMatch(p -> level.getBlockState(p).getValue(LeavesBlock.DISTANCE) < 7);
-            ok &= !species.bearsFruit() ? fruit.isEmpty() : suited ? fruit.size() >= 3 && fruit.size() <= 5
-                    : fruit.size() >= 1 && fruit.size() <= 3;
+            ok &= !species.bearsFruit() ? fruit.isEmpty() : suited ? fruit.size() >= 6 && fruit.size() <= 10
+                    : fruit.size() >= 3 && fruit.size() <= 5;
         }
         check(species.id() + " grows: " + about, ok);
         for (BlockPos at : fruit) {
