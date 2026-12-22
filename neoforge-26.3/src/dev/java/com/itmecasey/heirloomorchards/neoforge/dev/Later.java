@@ -211,7 +211,12 @@ final class Later {
         BlockPos pos = new BlockPos(112, Y, 112);
         level.setBlockAndUpdate(pos, block("ancient_cinnamon_log").defaultBlockState());
         var hit = new BlockHitResult(Vec3.atCenterOf(pos), Direction.SOUTH, pos, false);
-        level.getBlockState(pos).useItemOn(new ItemStack(Items.IRON_AXE), level, null, InteractionHand.MAIN_HAND, hit);
+        // core-bypass: dev-only self test; the game's use call needs a player and Core has no fake one
+        var player = net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(level);
+        ItemStack axe = new ItemStack(Items.IRON_AXE);
+        player.setItemInHand(InteractionHand.MAIN_HAND, axe);
+        level.getBlockState(pos).useItemOn(axe, level, player, InteractionHand.MAIN_HAND, hit);
+        player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
         check("an ancient cinnamon log gives bark", count(level, pos, "cinnamon_bark") == 1);
         for (String wood : new String[] {"maple", "rubberwood"}) {
             BlockPos log = new BlockPos(wood.equals("maple") ? 116 : 120, Y, 112);
