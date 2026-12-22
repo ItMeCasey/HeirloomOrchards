@@ -1,8 +1,9 @@
 {
-  "stage": "created",
+  "stage": "tested",
   "id": "heirloomorchards",
   "name": "Heirloom Orchards",
   "repo": "ItMeCasey/HeirloomOrchards",
   "private": false,
-  "approved": "once I answer, you start art and scaffolding one at a time; All four; Yes, public; Scaffold with art"
+  "approved": "once I answer, you start art and scaffolding one at a time; All four; Yes, public; Scaffold with art",
+  "tested_commit": "1b8ad35e41c48610e5dc637e3a7b767de75f21d1"
 }
