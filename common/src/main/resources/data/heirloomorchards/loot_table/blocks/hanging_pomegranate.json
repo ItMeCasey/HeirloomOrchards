@@ -13,7 +13,7 @@
     "type": "minecraft:match_block",
     "blocks": "heirloomorchards:hanging_pomegranate",
     "state": {
-     "stage": "1"
+     "stage": "3"
     }
    }
   }

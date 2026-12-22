@@ -22,7 +22,7 @@
     "type": "minecraft:match_block",
     "blocks": "heirloomorchards:banana_plant",
     "state": {
-     "stage": "1"
+     "stage": "3"
     }
    }
   }

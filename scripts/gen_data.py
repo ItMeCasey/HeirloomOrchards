@@ -51,7 +51,7 @@ for b in m.blocks:
         sapling_blocks.append(own(ident))
     if kind == "fruit":
         fruit = "banana" if ident == "banana_plant" else ident[len("hanging_"):]
-        pools = [pool(drop(ITEM_OF.get(fruit, fruit)), condition=state(ident, stage="1"))]
+        pools = [pool(drop(ITEM_OF.get(fruit, fruit)), condition=state(ident, stage="3"))]
         if ident == "banana_plant":
             pools.insert(0, pool(drop("banana_sapling")))
         loot(ident, *pools)
