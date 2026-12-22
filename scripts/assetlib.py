@@ -89,7 +89,7 @@ class Mod:
 
     def staged(self, ident, models, sprite=None, has_item=True, label=None):
         """A block with a stage property, one model id per stage."""
-        self.variants(ident, {f"stage={i}": {"model": m} for i, m in enumerate(models)})
+        self.variants(ident, {(f"stage={i}" if len(models) > 1 else ""): {"model": m} for i, m in enumerate(models)})
         self.block(ident, "staged", sprite=sprite, model=models[0], has_item=has_item, label=label, stages=len(models))
 
     def vanilla(self, path):
