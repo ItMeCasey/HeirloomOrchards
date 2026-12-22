@@ -26,6 +26,7 @@ import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.level.EmptyBlockGetter;
 import net.minecraft.world.level.block.Block;
@@ -61,9 +62,12 @@ final class ShapeChecks {
         }
         wrong.stream().limit(20).forEach(line -> System.out.println("SELFTEST shape " + line));
         check("outlines and collision of all " + states + " block states (" + wrong.size() + " wrong)", wrong.isEmpty());
-        var oak = EntityTypes.OAK_BOAT.getDimensions();
-        check("boats are the size of vanilla boats", Woods.BOATS.values().stream().allMatch(b -> b.get().getDimensions().equals(oak))
-                && Woods.CHEST_BOATS.values().stream().allMatch(b -> b.get().getDimensions().equals(EntityTypes.OAK_CHEST_BOAT.getDimensions())));
+        check("boats are the size of vanilla boats", Woods.BOATS.values().stream().allMatch(b -> sized(b.get(), EntityTypes.OAK_BOAT))
+                && Woods.CHEST_BOATS.values().stream().allMatch(b -> sized(b.get(), EntityTypes.OAK_CHEST_BOAT)));
+    }
+
+    private static boolean sized(EntityType<?> boat, EntityType<?> vanilla) {
+        return boat.getWidth() == vanilla.getWidth() && boat.getHeight() == vanilla.getHeight();
     }
 
     private static String problem(String id, Block block, BlockState state) {

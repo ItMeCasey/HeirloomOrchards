@@ -208,13 +208,13 @@ class Mod:
         return shapes
 
     def plant_box(self, texture):
-        """The box around what a cross model draws: its two planes reach 0.9 of a sixteenth for each sixteenth of texture."""
+        """The box around what a cross model draws, from the ground up: its planes reach 0.9 of a sixteenth for each sixteenth of texture."""
         from PIL import Image
         image = Image.open(self.out / f"textures/{texture.split(':')[1]}.png").convert("RGBA")
         left, top, right, bottom = image.getchannel("A").point(lambda a: 255 if a > 127 else 0).getbbox()
         scale = 16 / image.width
         half = round(max(abs(left * scale - 8), abs(right * scale - 8)) * .9, 1)
-        return [8 - half, round(16 - bottom * scale, 1), 8 - half, 8 + half, round(16 - top * scale, 1), 8 + half]
+        return [8 - half, 0, 8 - half, 8 + half, round(16 - top * scale, 1), 8 + half]
 
     def finish(self):
         self.write("shapes.json", self.shapes())
