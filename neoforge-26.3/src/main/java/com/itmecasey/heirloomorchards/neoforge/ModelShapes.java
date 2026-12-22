@@ -21,7 +21,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * The outline and collision of the blocks with their own models, from {@code shapes.json}, which scripts/gen_assets.py takes
- * from the models each blockstate shows.
+ * from the models each blockstate shows. Each state has one box, built once and kept.
  */
 public final class ModelShapes {
     private static final JsonObject SHAPES = read();
@@ -52,13 +52,9 @@ public final class ModelShapes {
         }
         for (Map.Entry<String, JsonElement> variant : variants.entrySet()) {
             if (matches(state, variant.getKey())) {
-                VoxelShape shape = Shapes.empty();
-                for (JsonElement element : variant.getValue().getAsJsonArray()) {
-                    JsonArray b = element.getAsJsonArray();
-                    shape = Shapes.or(shape, Block.box(b.get(0).getAsDouble(), b.get(1).getAsDouble(), b.get(2).getAsDouble(),
-                            b.get(3).getAsDouble(), b.get(4).getAsDouble(), b.get(5).getAsDouble()));
-                }
-                return shape.optimize();
+                JsonArray b = variant.getValue().getAsJsonArray();
+                return Block.box(b.get(0).getAsDouble(), b.get(1).getAsDouble(), b.get(2).getAsDouble(),
+                        b.get(3).getAsDouble(), b.get(4).getAsDouble(), b.get(5).getAsDouble());
             }
         }
         throw new IllegalStateException("shapes.json has no variant of " + id + " for " + state);

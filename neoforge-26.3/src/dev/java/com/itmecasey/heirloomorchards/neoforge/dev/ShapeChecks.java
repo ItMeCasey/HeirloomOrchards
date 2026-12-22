@@ -37,7 +37,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * Every state of every block: the wood parts have oak's shapes, the logs, planks and leaves fill their block, and the blocks
- * with their own models are outlined around what the model shows, worked out here again from the model files.
+ * with their own models have one box around the body of what the model shows, worked out here again from the model files.
  */
 final class ShapeChecks {
     private static final List<String> OAK_PARTS = List.of("stairs", "slab", "fence", "fence_gate", "button", "pressure_plate", "door",
@@ -73,6 +73,9 @@ final class ShapeChecks {
     private static String problem(String id, Block block, BlockState state) {
         VoxelShape outline = state.getShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO);
         VoxelShape solid = state.getCollisionShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO);
+        if ((block instanceof FruitBlock || block instanceof OrchardSaplingBlock) && (outline.toAabbs().size() > 1 || solid.toAabbs().size() > 1)) {
+            return "more than one box: " + outline.toAabbs() + " " + solid.toAabbs();
+        }
         boolean plant = id.equals("banana_plant");
         if (block instanceof StationBlock || block instanceof SapTapBlock || block instanceof BananaStemBlock) {
             return !solid.toAabbs().equals(outline.toAabbs()) ? "collision is not the outline" : own(id, state, outline);
@@ -114,9 +117,9 @@ final class ShapeChecks {
         return to.setValue(property, from.getValue(property));
     }
 
-    /** Against the model: the outline reaches as far as the model's boxes do on every side, and is not just a full block. */
+    /** Against the model: the outline is one box reaching as far as the model's body does on every side, short of a full block. */
     private static String own(String id, BlockState state, VoxelShape outline) {
-        if (outline.isEmpty() || Block.isShapeFullBlock(outline)) {
+        if (outline.toAabbs().size() != 1 || Block.isShapeFullBlock(outline)) {
             return "outline " + outline.toAabbs();
         }
         JsonObject variant = null;
@@ -135,7 +138,7 @@ final class ShapeChecks {
         int turns = variant.has("y") ? variant.get("y").getAsInt() / 90 : 0;
         double[] bounds = {99, 99, 99, -99, -99, -99};
         for (JsonElement element : model.getAsJsonArray("elements")) {
-            if (element.getAsJsonObject().has("rotation")) {
+            if (element.getAsJsonObject().has("rotation") || thin(element.getAsJsonObject())) {
                 continue;
             }
             for (String end : new String[] {"from", "to"}) {
@@ -155,6 +158,9 @@ final class ShapeChecks {
                 }
             }
         }
+        if (java.util.Arrays.equals(bounds, new double[] {0, 0, 0, 16, 16, 16})) {
+            bounds[4] = 15.9;
+        }
         AABB box = outline.bounds();
         double[] got = {box.minX, box.minY, box.minZ, box.maxX, box.maxY, box.maxZ};
         for (int i = 0; i < 6; i++) {
@@ -163,6 +169,16 @@ final class ShapeChecks {
             }
         }
         return null;
+    }
+
+    /** A twig, spike or leaf, which the box leaves out. */
+    private static boolean thin(JsonObject element) {
+        for (int axis = 0; axis < 3; axis++) {
+            if (element.getAsJsonArray("to").get(axis).getAsDouble() - element.getAsJsonArray("from").get(axis).getAsDouble() <= .45) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static <T extends Comparable<T>> String name(BlockState state, Property<T> property) {

@@ -18,17 +18,22 @@ REACH = (-8, 24)
 WOOD_PARTS = ("stairs", "slab", "fence", "fence_gate", "button", "pressure_plate", "door", "trapdoor")
 
 
-def boxes(elements, turn, reach):
-    """Model elements as [x0, y0, z0, x1, y1, z1] sixteenths, turned as a blockstate's y turns the model."""
-    out = []
-    for element in elements:
-        low, high = list(element["from"]), list(element["to"])
-        for _ in range(turn // 90):
-            low, high = [16 - high[2], low[1], low[0]], [16 - low[2], high[1], high[0]]
-        # to a tenth, which undoes the nudges that keep faces from clashing
-        box = [round(min(max(v, reach[0]), reach[1]), 1) for v in low + high]
-        if all(box[i + 3] > box[i] for i in range(3)) and box not in out:
-            out.append(box)
+def box(elements, turn, reach):
+    """One [x0, y0, z0, x1, y1, z1] box in sixteenths around the body of the model, turned as a blockstate's y turns it.
+
+    One box per state, because every box costs collision and picking time. Twigs, spikes and leaves (under half a sixteenth
+    thick) do not count towards it.
+    """
+    body = [e for e in elements if min(t - f for f, t in zip(e["from"], e["to"])) > .45] or elements
+    low = [min(e["from"][i] for e in body) for i in range(3)]
+    high = [max(e["to"][i] for e in body) for i in range(3)]
+    for _ in range(turn // 90):
+        low, high = [16 - high[2], low[1], low[0]], [16 - low[2], high[1], high[0]]
+    # to a tenth, which undoes the nudges that keep faces from clashing
+    out = [round(min(max(v, reach[0]), reach[1]), 1) for v in low + high]
+    # a full cube would make a station conduct redstone, suffocate and shade like a solid block
+    if out == [0, 0, 0, 16, 16, 16]:
+        out[4] = 15.9
     return out
 
 
@@ -185,7 +190,7 @@ class Mod:
         return json.loads((self.out / folder / f"{ident.split(':')[1]}.json").read_text(encoding="utf-8"))
 
     def shapes(self):
-        """Every shaped block's boxes for each blockstate variant, taken from the model that variant shows."""
+        """Every shaped block's one box for each blockstate variant, taken from the model that variant shows."""
         shapes = {}
         for block in self.blocks:
             if block["type"] not in SHAPED:
@@ -195,16 +200,16 @@ class Mod:
             for key, variant in variants.items():
                 model = self.read(variant["model"], "models")
                 if block["type"] == "sapling":
-                    states[key] = [self.plant_box(model["textures"]["cross"])]
+                    states[key] = self.plant_box(model["textures"]["cross"])
                     continue
                 # flat or tilted elements are the banana's blades, which nothing bumps into or points at
                 solid = [e for e in model["elements"] if "rotation" not in e]
-                states[key] = boxes(solid, variant.get("y", 0), REACH)
+                states[key] = box(solid, variant.get("y", 0), REACH)
                 if block["id"] == "banana_plant":
                     # only the stalk through the middle of the crown is solid
                     stalk = [e for e in solid if all(f["texture"] == "#stem" for f in e["faces"].values())
                              and all(e["from"][i] <= 8 <= e["to"][i] for i in (0, 2))]
-                    shapes.setdefault("banana_plant#collision", {})[key] = boxes(stalk, 0, REACH)
+                    shapes.setdefault("banana_plant#collision", {})[key] = box(stalk, 0, REACH)
         return shapes
 
     def plant_box(self, texture):
