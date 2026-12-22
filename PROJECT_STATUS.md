@@ -34,7 +34,7 @@ Spend: none
 - [x] Hoppers and pipes on the press, rack and sap tap, self tested with real hoppers (w:2)
 - [x] Cinnamon bark, sand and red sand planting, ancient logs, broken press and recipe viewer harvest pages checked in a hidden client (w:2)
 - [x] Sounds: vanilla sounds at other pitches for the press, grafting, pruning, shaking and sap, with subtitles, self tested (w:2)
-- [~] Outlines and collision taken from the models and z-fighting faces removed, self tested, checked in a hidden client (w:2)
+- [x] Outlines and collision taken from the models and z-fighting faces removed, self tested, checked in a hidden client (w:2)
 
 ## Branding and listing
 - [x] Banners, CurseForge description and listing kit (w:2)

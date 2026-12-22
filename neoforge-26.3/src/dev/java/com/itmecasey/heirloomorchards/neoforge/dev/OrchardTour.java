@@ -39,6 +39,10 @@ public final class OrchardTour {
     }
 
     public static void install() {
+        if ("shapes".equals(System.getenv("HEIRLOOMORCHARDS_TOUR"))) {
+            ShapeTour.install();
+            return;
+        }
         BarelyCoreClient.tick(OrchardTour::tick);
     }
 
