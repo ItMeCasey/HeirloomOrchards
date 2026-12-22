@@ -163,10 +163,10 @@ public final class FruitBlock extends Block implements BonemealableBlock, Entity
         if (level instanceof ServerLevel server) {
             if (knife) {
                 popResource(server, pos, cutting(server, pos));
-                server.playSound(null, pos, SoundEvents.SHEEP_SHEAR, SoundSource.BLOCKS, 0.8F, 1.3F);
+                server.playSound(null, pos, Sounds.TAKE_CUTTING.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
             } else if (graft(server, pos, graft, stack.getOrDefault(OrchardContent.TRAITS.get(), Traits.WILD))) {
                 stack.consume(1, player);
-                server.playSound(null, pos, SoundEvents.AXE_STRIP.value(), SoundSource.BLOCKS, 0.8F, 1.3F);
+                server.playSound(null, pos, Sounds.GRAFT_BRANCH.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
             } else {
                 return InteractionResult.FAIL;
             }

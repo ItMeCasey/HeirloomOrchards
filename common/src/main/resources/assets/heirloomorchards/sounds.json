@@ -1,0 +1,120 @@
+{
+ "press_working": {
+  "subtitle": "subtitles.heirloomorchards.press_working",
+  "sounds": [
+   {
+    "name": "minecraft:block.piston.extend",
+    "type": "event",
+    "pitch": 0.6,
+    "volume": 0.4
+   },
+   {
+    "name": "minecraft:block.honey_block.slide",
+    "type": "event",
+    "pitch": 0.7,
+    "volume": 0.8
+   },
+   {
+    "name": "minecraft:block.honey_block.break",
+    "type": "event",
+    "pitch": 0.6,
+    "volume": 0.6
+   }
+  ]
+ },
+ "take_cutting": {
+  "subtitle": "subtitles.heirloomorchards.take_cutting",
+  "sounds": [
+   {
+    "name": "minecraft:entity.sheep.shear",
+    "type": "event",
+    "pitch": 1.5,
+    "volume": 0.7
+   }
+  ]
+ },
+ "graft_branch": {
+  "subtitle": "subtitles.heirloomorchards.graft_branch",
+  "sounds": [
+   {
+    "name": "minecraft:item.axe.strip",
+    "type": "event",
+    "pitch": 1.4,
+    "volume": 0.7
+   },
+   {
+    "name": "minecraft:item.axe.strip",
+    "type": "event",
+    "pitch": 1.25,
+    "volume": 0.7
+   }
+  ]
+ },
+ "prune": {
+  "subtitle": "subtitles.heirloomorchards.prune",
+  "sounds": [
+   {
+    "name": "minecraft:entity.sheep.shear",
+    "type": "event",
+    "pitch": 0.75,
+    "volume": 0.9
+   },
+   {
+    "name": "minecraft:block.growing_plant.crop",
+    "type": "event",
+    "pitch": 0.8,
+    "volume": 0.9
+   }
+  ]
+ },
+ "shake_tree": {
+  "subtitle": "subtitles.heirloomorchards.shake_tree",
+  "sounds": [
+   {
+    "name": "minecraft:block.azalea_leaves.break",
+    "type": "event",
+    "pitch": 0.7,
+    "volume": 1.0
+   }
+  ]
+ },
+ "sap_drip": {
+  "subtitle": "subtitles.heirloomorchards.sap_drip",
+  "sounds": [
+   {
+    "name": "minecraft:block.beehive.drip",
+    "type": "event",
+    "pitch": 0.7,
+    "volume": 0.8
+   },
+   {
+    "name": "minecraft:block.pointed_dripstone.drip_water",
+    "type": "event",
+    "pitch": 0.6,
+    "volume": 0.6
+   }
+  ]
+ },
+ "collect_sap": {
+  "subtitle": "subtitles.heirloomorchards.collect_sap",
+  "sounds": [
+   {
+    "name": "minecraft:item.bucket.fill",
+    "type": "event",
+    "pitch": 0.7,
+    "volume": 0.9
+   }
+  ]
+ },
+ "collect_resin": {
+  "subtitle": "subtitles.heirloomorchards.collect_resin",
+  "sounds": [
+   {
+    "name": "minecraft:block.resin.break",
+    "type": "event",
+    "pitch": 0.9,
+    "volume": 1.0
+   }
+  ]
+ }
+}

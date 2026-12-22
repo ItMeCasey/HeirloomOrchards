@@ -8,6 +8,11 @@ import com.itmecasey.heirloomorchards.neoforge.Content;
 import com.itmecasey.heirloomorchards.neoforge.FruitBlock;
 import com.itmecasey.heirloomorchards.neoforge.Growth;
 import com.itmecasey.heirloomorchards.neoforge.Settings;
+import com.itmecasey.heirloomorchards.neoforge.Sounds;
+import com.google.gson.JsonParser;
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.charset.StandardCharsets;
 import com.itmecasey.heirloomorchards.neoforge.Species;
 import com.itmecasey.heirloomorchards.neoforge.SapTapBlock;
 import com.itmecasey.heirloomorchards.neoforge.Graft;
@@ -112,6 +117,7 @@ public final class SelfTest {
         ServerLevel level = server.overworld();
         check(Content.BLOCKS.size() + " blocks and " + Content.ITEMS.size() + " items registered",
                 !Content.BLOCKS.isEmpty() && !Content.ITEMS.isEmpty());
+        sounds();
         command(server, "forceload add -16 -64 160 160");
         // the test world is kept between runs, so last run's trees go first
         for (BlockPos pos : BlockPos.betweenClosed(new BlockPos(-16, Y - 1, -64), new BlockPos(160, Y + 20, 160))) {
@@ -138,6 +144,24 @@ public final class SelfTest {
         level.getBlockState(TIMED).randomTick(level, TIMED, level.getRandom());
         started = level.getGameTime();
         command(server, "tick sprint " + LIMIT + "t");
+    }
+
+    /** Every sound event is registered, has an entry in sounds.json and a subtitle in the language file. */
+    private static void sounds() {
+        String root = "/assets/" + ModInfo.ID + "/";
+        try (var sounds = SelfTest.class.getResourceAsStream(root + "sounds.json");
+                var lang = SelfTest.class.getResourceAsStream(root + "lang/en_us.json")) {
+            var events = JsonParser.parseString(new String(sounds.readAllBytes(), StandardCharsets.UTF_8)).getAsJsonObject();
+            var names = JsonParser.parseString(new String(lang.readAllBytes(), StandardCharsets.UTF_8)).getAsJsonObject();
+            for (String name : Sounds.NAMES) {
+                check("sound event " + name + " is registered, defined and subtitled",
+                        BuiltInRegistries.SOUND_EVENT.containsKey(Identifier.fromNamespaceAndPath(ModInfo.ID, name))
+                                && events.has(name) && names.has("subtitles." + ModInfo.ID + "." + name));
+            }
+            check("sounds.json has no event that is not registered", events.size() == Sounds.NAMES.size());
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
     }
 
     private static void tree(ServerLevel level, Species species, BlockPos pos) {

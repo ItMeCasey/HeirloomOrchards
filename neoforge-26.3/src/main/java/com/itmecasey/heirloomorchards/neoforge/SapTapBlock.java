@@ -3,7 +3,6 @@ package com.itmecasey.heirloomorchards.neoforge;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
@@ -93,8 +92,17 @@ public final class SapTapBlock extends Block implements EntityBlock {
         if (state.getValue(STAGE) < 2) {
             if (tree(state, level, pos) != null) {
                 level.setBlock(pos, state.setValue(STAGE, state.getValue(STAGE) + 1), 3);
+                level.playSound(null, pos, Sounds.SAP_DRIP.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
             }
             level.scheduleTick(pos, this, Settings.ticks(Settings.tapDays.get()));
+        }
+    }
+
+    /** A tap that is still filling drips now and then. */
+    @Override
+    public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
+        if (state.getValue(STAGE) < 2 && random.nextInt(8) == 0 && tree(state, level, pos) != null) {
+            level.playLocalSound(pos, Sounds.SAP_DRIP.get(), SoundSource.BLOCKS, 0.6F, 0.9F + random.nextFloat() * 0.2F, false);
         }
     }
 
@@ -137,7 +145,8 @@ public final class SapTapBlock extends Block implements EntityBlock {
     }
 
     void emptied(ServerLevel level, BlockPos pos, BlockState state) {
-        level.playSound(null, pos, SoundEvents.BUCKET_FILL, SoundSource.BLOCKS, 1.0F, 1.0F);
+        level.playSound(null, pos, ("maple".equals(tree(state, level, pos)) ? Sounds.COLLECT_SAP : Sounds.COLLECT_RESIN).get(),
+                SoundSource.BLOCKS, 1.0F, 1.0F);
         Visuals.tapped(level, pos);
         level.setBlock(pos, state.setValue(STAGE, 0), 3);
         if (level.getBlockEntity(pos) instanceof SapTapBlockEntity tap) {

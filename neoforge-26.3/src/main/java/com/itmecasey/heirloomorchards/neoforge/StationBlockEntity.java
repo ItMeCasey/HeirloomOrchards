@@ -166,7 +166,7 @@ public final class StationBlockEntity extends BlockEntity implements WorldlyCont
         used.addAll(batch);
         done = level.getGameTime() + ticks;
         level.scheduleTick(worldPosition, getBlockState().getBlock(), ticks);
-        sound(level, SoundEvents.PISTON_EXTEND);
+        sound(level, Sounds.PRESS_WORKING.get());
         Visuals.pressing(level, worldPosition, recipe.ingredient().items().findFirst().map(h -> new ItemStack(h.value())).orElse(result));
         update(level);
     }
@@ -303,6 +303,11 @@ public final class StationBlockEntity extends BlockEntity implements WorldlyCont
             station.automate(server);
             // what automating changed itself is already seen to
             station.dirty = false;
+        }
+        // a running batch is heard every second; halfway between, so never on top of the sound that started it
+        long left = station.done - level.getGameTime();
+        if (!station.making.isEmpty() && left > 0 && left % 20 == 10 && level instanceof ServerLevel server) {
+            station.sound(server, Sounds.PRESS_WORKING.get());
         }
     }
 

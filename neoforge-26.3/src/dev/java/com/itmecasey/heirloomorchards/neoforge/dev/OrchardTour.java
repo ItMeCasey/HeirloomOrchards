@@ -5,6 +5,9 @@ import com.itmecasey.barelycore.api.config.BarelyCoreConfigs;
 import com.itmecasey.barelycore.api.config.ConfigEntry;
 import com.itmecasey.heirloomorchards.ModInfo;
 import com.itmecasey.heirloomorchards.neoforge.StationBlockEntity;
+import com.itmecasey.heirloomorchards.neoforge.Sounds;
+import net.minecraft.client.sounds.SoundManager;
+import net.minecraft.util.RandomSource;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
@@ -39,6 +42,19 @@ public final class OrchardTour {
         BarelyCoreClient.tick(OrchardTour::tick);
     }
 
+    /** Every sound event must resolve to a vanilla sound, whichever of its picks comes up. */
+    private static void sounds(Minecraft mc) {
+        for (String name : Sounds.NAMES) {
+            var event = mc.getSoundManager().getSoundEvent(Identifier.fromNamespaceAndPath(ModInfo.ID, name));
+            var random = RandomSource.create(1);
+            boolean ok = event != null;
+            for (int i = 0; ok && i < 100; i++) {
+                ok = event.getSound(random) != SoundManager.EMPTY_SOUND;
+            }
+            System.out.println("ORCHARD-SOUND " + (ok ? "ok " : "MISSING ") + name);
+        }
+    }
+
     /** Saplings stand in two rows of four, front row nearer the camera. */
     private static BlockPos at(int i) {
         return new BlockPos(14 - i % 4 * 9, y, 8 + i / 4 * 11);
@@ -47,6 +63,7 @@ public final class OrchardTour {
     private static void tick(Minecraft mc) {
         if (!loading) {
             if (mc.gui.overlay() == null && mc.level == null && mc.gui.screen() != null && ++ticks > 20) {
+                sounds(mc);
                 start(mc);
             }
             return;

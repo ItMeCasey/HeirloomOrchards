@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-22
-Summary: Built on NeoForge 26.3 and approved by Casey; banners, listing and gallery are ready; the CurseForge project is made, the wiki is live and CI is green; sounds and first beta are left.
+Summary: Built on NeoForge 26.3 and approved by Casey; banners, listing and gallery are ready; the CurseForge project is made, the wiki is live and CI is green; the first beta is left.
 Spend: none
 
 ## Design
@@ -33,6 +33,7 @@ Spend: none
 
 - [x] Hoppers and pipes on the press, rack and sap tap, self tested with real hoppers (w:2)
 - [x] Cinnamon bark, sand and red sand planting, ancient logs, broken press and recipe viewer harvest pages checked in a hidden client (w:2)
+- [x] Sounds: vanilla sounds at other pitches for the press, grafting, pruning, shaking and sap, with subtitles, self tested (w:2)
 
 ## Branding and listing
 - [x] Banners, CurseForge description and listing kit (w:2)

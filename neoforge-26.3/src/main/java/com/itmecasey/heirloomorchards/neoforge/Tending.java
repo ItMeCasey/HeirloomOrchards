@@ -8,7 +8,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -79,7 +78,7 @@ public final class Tending {
             fruit.pick(level, pos.below(), below);
         }
         level.removeBlock(pos, false);
-        level.playSound(null, pos, SoundEvents.SHEEP_SHEAR, SoundSource.BLOCKS, 1.0F, 1.0F);
+        level.playSound(null, pos, Sounds.PRUNE.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
     }
 
     /** The fruit of the tree whose trunk this is, or nothing when it bears none. */
@@ -114,7 +113,7 @@ public final class Tending {
             ((TreeBlockEntity) level.getBlockEntity(at)).prune(until);
         }
         if (!fruit.isEmpty()) {
-            level.playSound(null, log, SoundEvents.SHEEP_SHEAR, SoundSource.BLOCKS, 1.0F, 0.8F);
+            level.playSound(null, log, Sounds.PRUNE.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
         }
         return !fruit.isEmpty();
     }
@@ -129,7 +128,7 @@ public final class Tending {
                 dropped++;
             }
         }
-        level.playSound(null, log, SoundEvents.GRASS_BREAK, SoundSource.BLOCKS, 1.0F, 0.8F);
+        level.playSound(null, log, Sounds.SHAKE_TREE.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
         if (dropped > 0) {
             Visuals.shaken(level, log);
         }
