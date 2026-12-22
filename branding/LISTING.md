@@ -2,9 +2,9 @@
 
 | Field | CurseForge |
 |---|---|
-| Project ID | not created yet |
+| Project ID | 1894807 |
 | Name | Heirloom Orchards |
-| Slug / URL | `heirloom-orchards` (proposed) |
+| Slug / URL | `heirloom-orchards` |
 | Mod id | `heirloomorchards` |
 | Icon / logo | `branding/icon/icon_512.png` |
 | Class | Mods |
