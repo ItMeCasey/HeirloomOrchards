@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-22
-Summary: Scaffold on NeoForge 26.3 registers every block and item with its art; no mechanics yet.
+Summary: Scaffold on NeoForge 26.3 registers every block and item; trees grow from saplings and fruit can be picked and regrows.
 Spend: none
 
 ## Design
@@ -20,7 +20,8 @@ Spend: none
 ## Build
 - [x] Repository, scaffold and Command Center through modflow (w:2)
 - [~] Blocks and items registered with art, unseen by Casey in game (w:3)
-- [ ] Trees, growth, traits and harvesting (w:5)
+- [x] Tree growth, fruit picking and regrowing, climate and config, self tested (w:3)
+- [ ] Traits, and harvesting sap, bark and resin (w:3)
 - [ ] Grafting, pollination, aging and sizes (w:5)
 - [ ] Press, drying rack and tools (w:3)
 - [ ] World generation and sapling sources (w:3)
