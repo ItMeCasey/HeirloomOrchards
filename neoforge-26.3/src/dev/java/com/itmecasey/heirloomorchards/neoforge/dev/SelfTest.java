@@ -111,6 +111,12 @@ public final class SelfTest {
         check(Content.BLOCKS.size() + " blocks and " + Content.ITEMS.size() + " items registered",
                 !Content.BLOCKS.isEmpty() && !Content.ITEMS.isEmpty());
         command(server, "forceload add -16 -64 128 48");
+        // the test world is kept between runs, so last run's trees go first
+        for (BlockPos pos : BlockPos.betweenClosed(new BlockPos(-16, Y - 1, -64), new BlockPos(128, Y + 16, 56))) {
+            if (!level.getBlockState(pos).isAir()) {
+                level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2 | 16 | 32);
+            }
+        }
         for (Species species : Species.values()) {
             tree(level, species, new BlockPos(species.ordinal() % 8 * 16, Y, species.ordinal() / 8 * 16 - 16));
         }
