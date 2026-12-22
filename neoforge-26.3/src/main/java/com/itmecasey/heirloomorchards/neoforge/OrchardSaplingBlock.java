@@ -55,8 +55,9 @@ public final class OrchardSaplingBlock extends VegetationBlock implements Boneme
     private void advance(ServerLevel level, BlockPos pos, BlockState state, RandomSource random) {
         if (state.getValue(STAGE) == 0) {
             level.setBlock(pos, state.setValue(STAGE, 1), 260);
-        } else {
-            Growth.grow(species, level, pos, random);
+        } else if (Growth.grow(species, level, pos, random)) {
+            com.itmecasey.heirloomorchards.neoforge.script.ScriptEvents.fire("grow", "x", pos.getX(), "y", pos.getY(), "z", pos.getZ(),
+                    "tree", species.id());
         }
     }
 

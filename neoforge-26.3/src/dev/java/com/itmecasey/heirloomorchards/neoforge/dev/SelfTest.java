@@ -158,8 +158,10 @@ public final class SelfTest {
             List<net.minecraft.world.item.ItemStack> none = Block.getDrops(state, level, at, null);
             List<net.minecraft.world.item.ItemStack> one = Block.getDrops(state.setValue(FruitBlock.STAGE, 1), level, at, null);
             String wanted = ((FruitBlock) state.getBlock()).fruit.item();
-            check(species.id() + " fruit drops " + wanted + " only when ripe",
-                    none.isEmpty() && one.size() == 1 && one.getFirst().is(Content.item(wanted)));
+            // a broken banana plant also gives its sapling back, ripe or not
+            int extra = species == Species.BANANA ? 1 : 0;
+            check(species.id() + " fruit drops " + wanted + " only when ripe", none.size() == extra && one.size() == 1 + extra
+                    && one.stream().anyMatch(s -> s.is(Content.item(wanted))) && none.stream().noneMatch(s -> s.is(Content.item(wanted))));
             break;
         }
     }

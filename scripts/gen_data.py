@@ -255,3 +255,6 @@ for trait in ("yield", "speed", "flavor", "hardiness"):
     m.lang[f"trait.{ID}.{trait}"] = f"{trait.title()} %s"
 m.lang[f"recipe.{ID}.pressing"] = "Fruit Press"
 m.lang[f"recipe.{ID}.drying"] = "Drying Rack"
+m.lang[f"recipe.{ID}.harvest"] = "Orchard Harvest"
+for word in ("ripe", "unripe", "young", "prime", "old"):
+    m.lang[f"info.{ID}.{word}"] = word.title()

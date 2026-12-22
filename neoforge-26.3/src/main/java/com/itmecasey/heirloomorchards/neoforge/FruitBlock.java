@@ -1,5 +1,6 @@
 package com.itmecasey.heirloomorchards.neoforge;
 
+import com.itmecasey.heirloomorchards.neoforge.script.ScriptEvents;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Set;
@@ -185,7 +186,10 @@ public final class FruitBlock extends Block implements BonemealableBlock, Entity
 
     /** Drops the ripe fruit and starts it growing back. */
     public void pick(ServerLevel level, BlockPos pos, BlockState state) {
-        harvest(level, pos).forEach(stack -> popResource(level, pos, stack));
+        List<ItemStack> picked = harvest(level, pos);
+        ScriptEvents.fire("pick", "x", pos.getX(), "y", pos.getY(), "z", pos.getZ(), "tree", species.id(), "fruit", fruit.item(),
+                "count", picked.getFirst().getCount());
+        picked.forEach(stack -> popResource(level, pos, stack));
         level.playSound(null, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, 1.0F, 0.8F + level.getRandom().nextFloat() * 0.4F);
         level.setBlock(pos, state.setValue(STAGE, 0), 3);
         level.scheduleTick(pos, this, ripenTicks(Settings.regrowDays.get(), level, pos));

@@ -12,6 +12,7 @@ public final class NeoForgeEntry {
         Woods.register();
         Processes.register();
         Tending.register();
+        com.itmecasey.heirloomorchards.neoforge.script.Scripting.install();
         if (System.getenv("MOD_SELFTEST") != null) {
             try {
                 Class.forName("com.itmecasey.heirloomorchards.neoforge.dev.SelfTest").getMethod("install").invoke(null);

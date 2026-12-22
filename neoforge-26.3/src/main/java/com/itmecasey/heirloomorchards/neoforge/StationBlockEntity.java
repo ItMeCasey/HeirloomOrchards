@@ -1,6 +1,8 @@
 package com.itmecasey.heirloomorchards.neoforge;
 
+import com.itmecasey.heirloomorchards.neoforge.script.ScriptEvents;
 import com.mojang.serialization.Codec;
+import net.minecraft.core.registries.BuiltInRegistries;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.ArrayList;
 import java.util.List;
@@ -179,12 +181,15 @@ public final class StationBlockEntity extends BlockEntity {
     void tick(ServerLevel level) {
         long now = level.getGameTime();
         if (!making.isEmpty() && done <= now) {
+            ScriptEvents.fire("press", "x", worldPosition.getX(), "y", worldPosition.getY(), "z", worldPosition.getZ(), "result",
+                    BuiltInRegistries.ITEM.getKey(making.getItem()).toString(), "count", making.getCount());
             Block.popResource(level, worldPosition.above(), making);
             making = ItemStack.EMPTY;
             sound(level, SoundEvents.BOTTLE_FILL);
         }
         if (!press() && held.stream().anyMatch(h -> h.ready() <= now)) {
             Visuals.dried(level, worldPosition);
+            ScriptEvents.fire("dry", "x", worldPosition.getX(), "y", worldPosition.getY(), "z", worldPosition.getZ());
         }
         long left = remaining();
         if (left > 0) {

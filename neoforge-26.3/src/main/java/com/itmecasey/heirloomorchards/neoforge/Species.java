@@ -90,6 +90,10 @@ public enum Species {
         };
     }
 
+    public Fruit[] fruits() {
+        return fruits.clone();
+    }
+
     public boolean bearsFruit() {
         return fruits.length > 0;
     }

@@ -260,7 +260,10 @@ final class Later {
     private static void recipes(MinecraftServer server, ServerLevel level) {
         long pressing = Processes.all(server).stream().filter(e -> e.recipe().pressing()).count();
         long drying = Processes.all(server).size() - pressing;
-        check("press and rack recipes load (" + pressing + " and " + drying + ")", pressing >= 18 && drying >= 12);
+        // with ModJS in the run, run/modjs/server_scripts adds one drying recipe through the HeirloomOrchards global
+        boolean scripted = com.itmecasey.barelycore.api.compat.BarelyCoreMods.isLoaded("modjs");
+        check("press and rack recipes load (" + pressing + " and " + drying + (scripted ? ", one from a script" : "") + ")",
+                pressing == 21 && drying == (scripted ? 12 : 11));
         // every item of the mod comes from a recipe, a press, a rack or the world
         java.util.Set<String> made = new java.util.HashSet<>();
         server.getRecipeManager().getRecipes().forEach(h -> {
