@@ -20,9 +20,22 @@ import net.minecraft.world.item.crafting.Ingredient;
 
 /** The {@code HeirloomOrchards} object scripts see: events, reads of trees and stations, and press and rack recipes. */
 public final class OrchardApi {
+    /** Which script engine this object was handed to. */
+    private final String source;
+
+    public OrchardApi(String source) {
+        this.source = source;
+    }
+
+    /** Drops the listeners and recipe changes this engine's scripts made, before they load again. */
+    public void reload() {
+        ScriptEvents.clear(source);
+        Processes.clearScripted(source);
+    }
+
     /** Listens to {@code pick}, {@code grow}, {@code press} or {@code dry}. False for any other name. */
     public boolean on(String event, Consumer<Map<String, Object>> listener) {
-        return ScriptEvents.on(event, listener);
+        return ScriptEvents.on(source, event, listener);
     }
 
     /** What is known of the sapling or fruit at a place, or null when there is none. */
@@ -63,16 +76,16 @@ public final class OrchardApi {
     /** Removes a press or rack recipe by its id. */
     public void removeRecipe(String id) {
         try {
-            Processes.remove(Identifier.parse(id));
+            Processes.remove(source, Identifier.parse(id));
         } catch (RuntimeException e) {
             System.out.println("[heirloomorchards] script: cannot remove " + id + ": " + e.getMessage());
         }
     }
 
-    private static void add(boolean pressing, String id, String ingredient, int count, String container, String result, int resultCount) {
+    private void add(boolean pressing, String id, String ingredient, int count, String container, String result, int resultCount) {
         try {
             Optional<Ingredient> holds = container == null || container.isEmpty() ? Optional.empty() : Optional.of(Ingredient.of(item(container)));
-            Processes.add(Identifier.parse(id), new ProcessRecipe(pressing, Ingredient.of(item(ingredient)), Math.max(1, count), holds,
+            Processes.add(source, Identifier.parse(id), new ProcessRecipe(pressing, Ingredient.of(item(ingredient)), Math.max(1, count), holds,
                     new ItemStackTemplate(item(result), Math.max(1, resultCount)), 0));
         } catch (RuntimeException e) {
             System.out.println("[heirloomorchards] script: cannot add " + id + ": " + e.getMessage());

@@ -2,6 +2,8 @@ package com.itmecasey.heirloomorchards.neoforge;
 
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.EntityBlock;
@@ -36,6 +38,12 @@ public final class OrchardSaplingBlock extends VegetationBlock implements Boneme
         super(properties);
         this.species = species;
         registerDefaultState(defaultBlockState().setValue(STAGE, 0));
+    }
+
+    /** Palms grow wild on beaches and in deserts, so their saplings take sand too. */
+    @Override
+    protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
+        return super.mayPlaceOn(state, level, pos) || species.shape == Species.Shape.PALM && state.is(BlockTags.SAND);
     }
 
     @Override

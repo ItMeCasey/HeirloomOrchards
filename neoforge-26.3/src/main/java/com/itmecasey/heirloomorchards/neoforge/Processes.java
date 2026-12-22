@@ -45,9 +45,13 @@ public final class Processes {
 
     /** What the server last sent this client. */
     private static volatile List<Entry> received = List.of();
-    /** Recipes scripts added, by id, and ids they took away. */
-    private static final Map<Identifier, ProcessRecipe> ADDED = new LinkedHashMap<>();
-    private static final java.util.Set<Identifier> REMOVED = new java.util.LinkedHashSet<>();
+    /** A recipe a script added, and which script engine it came from. */
+    private record Scripted(String source, ProcessRecipe recipe) {
+    }
+
+    /** Recipes scripts added, by id, and ids they took away with the engine that did. */
+    private static final Map<Identifier, Scripted> ADDED = new LinkedHashMap<>();
+    private static final Map<Identifier, String> REMOVED = new LinkedHashMap<>();
     private static MinecraftServer server;
 
     // core-bypass: BarelyCorePayloads sends vanilla CustomPacketPayload types; this only declares ours
@@ -132,8 +136,8 @@ public final class Processes {
             }
         }
         synchronized (ADDED) {
-            REMOVED.forEach(map::remove);
-            map.putAll(ADDED);
+            REMOVED.keySet().forEach(map::remove);
+            ADDED.forEach((id, added) -> map.put(id, added.recipe()));
         }
         return map.entrySet().stream().map(e -> new Entry(e.getKey(), e.getValue())).toList();
     }
@@ -156,28 +160,29 @@ public final class Processes {
         return of(level, false).stream().filter(r -> r.ingredient().test(stack)).findFirst();
     }
 
-    public static void add(Identifier id, ProcessRecipe recipe) {
+    public static void add(String source, Identifier id, ProcessRecipe recipe) {
         synchronized (ADDED) {
             REMOVED.remove(id);
-            ADDED.put(id, recipe);
+            ADDED.put(id, new Scripted(source, recipe));
         }
         resend();
     }
 
-    public static void remove(Identifier id) {
+    public static void remove(String source, Identifier id) {
         synchronized (ADDED) {
             ADDED.remove(id);
-            REMOVED.add(id);
+            REMOVED.put(id, source);
         }
         resend();
     }
 
-    /** Drops every script change, before scripts load again. */
-    public static void clearScripted() {
+    /** Drops one engine's script changes, before its scripts load again. */
+    public static void clearScripted(String source) {
         synchronized (ADDED) {
-            ADDED.clear();
-            REMOVED.clear();
+            ADDED.values().removeIf(added -> added.source().equals(source));
+            REMOVED.values().removeIf(source::equals);
         }
+        resend();
     }
 
     private static void resend() {

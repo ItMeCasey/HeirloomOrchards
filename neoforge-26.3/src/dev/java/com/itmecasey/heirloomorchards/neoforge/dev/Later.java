@@ -21,15 +21,24 @@ import com.itmecasey.heirloomorchards.neoforge.Traits;
 import com.itmecasey.heirloomorchards.neoforge.TreeBlockEntity;
 import com.itmecasey.heirloomorchards.neoforge.WildTreeFeature;
 import com.itmecasey.heirloomorchards.neoforge.Woods;
+import com.itmecasey.heirloomorchards.neoforge.SapTapBlock;
+import com.itmecasey.heirloomorchards.neoforge.script.OrchardApi;
+import com.itmecasey.heirloomorchards.neoforge.script.ScriptEvents;
+import com.itmecasey.heirloomorchards.neoforge.script.Scripting;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
@@ -41,7 +50,10 @@ import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LeavesBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 
 /** The checks for aging, sizes, tending, the stations, the wood sets, world generation and the trader. */
 final class Later {
@@ -59,6 +71,7 @@ final class Later {
         woods(level);
         world(server, level);
         trader(level);
+        scripts();
         recipes(server, level);
         food();
     }
@@ -166,6 +179,83 @@ final class Later {
                 && level.getBlockState(RACK).getValue(StationBlock.STAGE) == 1);
     }
 
+    private static int count(ServerLevel level, BlockPos pos, ItemStack of) {
+        return level.getEntities(EntityTypes.ITEM, e -> e.getItem().is(of.getItem()) && e.blockPosition().closerThan(pos, 4)).stream()
+                .mapToInt(e -> e.getItem().getCount()).sum();
+    }
+
+    private static int count(ServerLevel level, BlockPos pos, String item) {
+        return count(level, pos, new ItemStack(Content.item(item)));
+    }
+
+    /** Breaking the press: a batch under way gives back what went in, not what was being made. */
+    private static void brokenPress(ServerLevel level) {
+        BlockPos pos = new BlockPos(108, Y, 112);
+        config("pressSeconds", 600.0);
+        StationBlockEntity press = station(level, pos, "fruit_press");
+        press.put(level, null, new ItemStack(Content.item("pear"), 3));
+        press.put(level, null, new ItemStack(Items.GLASS_BOTTLE));
+        boolean running = !press.making().isEmpty();
+        StationBlockEntity loaded = (StationBlockEntity) BlockEntity.loadStatic(pos, level.getBlockState(pos),
+                press.saveWithFullMetadata(level.registryAccess()), level.registryAccess());
+        check("a running press saves and loads", loaded != null && loaded.making().is(Content.item("pear_juice")));
+        level.removeBlock(pos, false);
+        int pears = count(level, pos, "pear");
+        int bottles = count(level, pos, new ItemStack(Items.GLASS_BOTTLE));
+        check("a press broken mid batch gives its inputs back (" + pears + " pears, " + bottles + " bottles)",
+                running && pears == 3 && bottles == 1 && count(level, pos, "pear_juice") == 0);
+    }
+
+    /** The ancient logs at an ancient tree's foot give what the plain ones do. */
+    private static void ancientLogs(ServerLevel level) {
+        BlockPos pos = new BlockPos(112, Y, 112);
+        level.setBlockAndUpdate(pos, block("ancient_cinnamon_log").defaultBlockState());
+        var hit = new BlockHitResult(Vec3.atCenterOf(pos), Direction.SOUTH, pos, false);
+        level.getBlockState(pos).useItemOn(new ItemStack(Items.IRON_AXE), level, null, InteractionHand.MAIN_HAND, hit);
+        check("an ancient cinnamon log gives bark", count(level, pos, "cinnamon_bark") == 1);
+        for (String wood : new String[] {"maple", "rubberwood"}) {
+            BlockPos log = new BlockPos(wood.equals("maple") ? 116 : 120, Y, 112);
+            level.setBlockAndUpdate(log, block("ancient_" + wood + "_log").defaultBlockState());
+            BlockPos tap = log.south();
+            level.setBlockAndUpdate(tap, block("sap_tap").defaultBlockState());
+            for (int i = 0; i < 2; i++) {
+                level.getBlockState(tap).tick(level, tap, level.getRandom());
+            }
+            check("a tap on an ancient " + wood + " log fills", level.getBlockState(tap).getValue(SapTapBlock.STAGE) == 2);
+            if (wood.equals("rubberwood")) {
+                level.getBlockState(tap).useWithoutItem(level, null, new BlockHitResult(Vec3.atCenterOf(tap), Direction.SOUTH, tap, false));
+                check("an ancient rubber tree gives resin", count(level, tap, "rubber_resin") == 1
+                        && level.getBlockState(tap).getValue(SapTapBlock.STAGE) == 0);
+            }
+        }
+    }
+
+    /** A reload drops that script engine's listeners and nobody else's. */
+    private static void scripts() {
+        OrchardApi modjs = new OrchardApi("modjs");
+        int[] heard = new int[2];
+        for (int load = 0; load < 2; load++) {
+            Scripting.API.reload();
+            Scripting.API.on("dry", e -> heard[0]++);
+        }
+        modjs.on("dry", e -> heard[1]++);
+        Scripting.API.on("grow", e -> heard[0]++);
+        ScriptEvents.fire("dry");
+        check("a KubeJS reload does not stack listeners (" + heard[0] + ")", heard[0] == 1);
+        Scripting.API.reload();
+        ScriptEvents.fire("dry");
+        check("a KubeJS reload keeps ModJS listeners", heard[0] == 1 && heard[1] == 2);
+        modjs.reload();
+        try {
+            Path dir = Files.createTempDirectory("orchards-kube");
+            Scripting.writeKubeHelper(dir);
+            check("KubeJS gets its global and a reload script", Files.readString(dir.resolve("kubejs/startup_scripts/heirloomorchards.js"))
+                    .contains(".API") && Files.readString(dir.resolve("kubejs/server_scripts/heirloomorchards.js")).contains(".reload()"));
+        } catch (IOException e) {
+            check("KubeJS scripts written: " + e, false);
+        }
+    }
+
     static void end(MinecraftServer server, ServerLevel level) {
         StationBlockEntity press = (StationBlockEntity) level.getBlockEntity(PRESS);
         check("the press finishes its batch and keeps the spare pear", press.making().isEmpty() && press.contents().size() == 1
@@ -179,6 +269,8 @@ final class Later {
         config("pressSeconds", null);
         config("dryMinutes", null);
         level.getEntities(EntityTypes.ITEM, e -> true).forEach(e -> e.discard());
+        brokenPress(level);
+        ancientLogs(level);
     }
 
     private static void drops(ServerLevel level) {

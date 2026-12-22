@@ -59,7 +59,10 @@ public final class SapTapBlock extends Block {
     /** "maple", "rubber" or null: what the trunk behind this tap gives. */
     private static String tree(BlockState state, Level level, BlockPos pos) {
         Block log = level.getBlockState(pos.relative(state.getValue(FACING))).getBlock();
-        return log == Growth.block("maple_log") ? "maple" : log == Growth.block("rubberwood_log") ? "rubber" : null;
+        if (log == Growth.block("maple_log") || log == Growth.block("ancient_maple_log")) {
+            return "maple";
+        }
+        return log == Growth.block("rubberwood_log") || log == Growth.block("ancient_rubberwood_log") ? "rubber" : null;
     }
 
     @Override

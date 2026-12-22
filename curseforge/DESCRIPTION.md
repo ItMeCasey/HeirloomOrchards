@@ -15,7 +15,7 @@ Thirty-two kinds of tree, with fruit that hangs where you can see it and is pick
 
 ![Features](https://raw.githubusercontent.com/ItMeCasey/HeirloomOrchards/main/branding/banners/h_features.png)
 
-- **Traits:** Yield, Speed, Flavor and Hardiness, shown as one to five stars, rise through pollination and grafting.
+- **Traits:** Yield, Speed, Flavor and Hardiness, shown as one to five stars, rise through cross-pollination, and a graft carries its tree's stars with it.
 - **Grafting:** a grafting knife puts related fruit on a grown tree, up to three kinds.
 - **Tending:** pruning shears, pollination partners and nearby bees can each add fruit.
 - **Age and size:** young, prime and old trees differ, and rootstocks make dwarf or giant trees.
@@ -30,7 +30,7 @@ Growth, ripening, traits, climate, wild trees, processing times, trader prices a
 
 Requires **Barely Core**.
 
-- **BEI, JEI and REI:** recipe and information pages.
+- **BEI, JEI and REI:** recipe pages for the press, the rack and what each tree gives.
 - **SMWTI:** tree information when you look at it.
 - **ModJS:** a `HeirloomOrchards` script global.
 - **Heirloom Kitchen:** cooks with the fruit and nuts.

@@ -122,6 +122,7 @@ public final class SelfTest {
             tree(level, species, new BlockPos(species.ordinal() % 8 * 16, Y, species.ordinal() / 8 * 16 - 16));
         }
         traits(level);
+        varieties(level);
         grafting(level);
         bananaFalls(level);
         Later.start(server, level);
@@ -219,6 +220,21 @@ public final class SelfTest {
         state.getBlock().setPlacedBy(level, planted, state, null, sapling);
         List<ItemStack> back = Block.getDrops(state, level, planted, level.getBlockEntity(planted));
         check("a planted sapling keeps its stars", back.size() == 1 && best.equals(back.getFirst().get(OrchardContent.TRAITS.get())));
+    }
+
+    private static void varieties(ServerLevel level) {
+        Traits crab = new Traits(1, 1, 1, 1, 4);
+        ItemStack sapling = crab.sapling(new ItemStack(Content.item("apple_sapling")));
+        check("a one star sapling keeps its fruit variety", crab.equals(sapling.get(OrchardContent.TRAITS.get())));
+        check("a wild sapling stays plain", !Traits.WILD.sapling(new ItemStack(Content.item("apple_sapling")))
+                .has(OrchardContent.TRAITS.get()));
+        BlockState state = block("apple_sapling").defaultBlockState();
+        for (String palm : new String[] {"coconut", "date", "apple"}) {
+            BlockPos pos = new BlockPos(80, Y, 80);
+            level.setBlockAndUpdate(pos.below(), Blocks.SAND.defaultBlockState());
+            boolean stands = block(palm + "_sapling").defaultBlockState().canSurvive(level, pos);
+            check(palm + " sapling " + (palm.equals("apple") ? "does not stand" : "stands") + " on sand", stands != palm.equals("apple"));
+        }
     }
 
     private static void grafting(ServerLevel level) {

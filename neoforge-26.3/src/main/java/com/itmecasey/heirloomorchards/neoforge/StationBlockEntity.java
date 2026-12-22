@@ -37,6 +37,8 @@ public final class StationBlockEntity extends BlockEntity {
     private final List<Held> held = new ArrayList<>();
     /** The press's running batch. */
     private ItemStack making = ItemStack.EMPTY;
+    /** What went into the running batch, given back if the press is broken before it is done. */
+    private final List<ItemStack> used = new ArrayList<>();
     private long done;
 
     public StationBlockEntity(BlockPos pos, BlockState state) {
@@ -88,12 +90,13 @@ public final class StationBlockEntity extends BlockEntity {
                 if (recipe.ingredient().test(in) && in.getCount() >= recipe.count()
                         && recipe.container().map(c -> c.test(stack)).orElse(false)) {
                     ItemStack result = graded(recipe.result().create(), List.of(in));
+                    List<ItemStack> batch = List.of(in.copyWithCount(recipe.count()), stack.copyWithCount(1));
                     stack.consume(1, player);
                     in.shrink(recipe.count());
                     if (in.isEmpty()) {
                         held.clear();
                     }
-                    start(level, recipe, result);
+                    start(level, recipe, result, batch);
                     return true;
                 }
             }
@@ -116,18 +119,21 @@ public final class StationBlockEntity extends BlockEntity {
         recipes.stream().filter(r -> r.container().isEmpty() && r.ingredient().test(now) && now.getCount() >= r.count()).findFirst()
                 .ifPresent(r -> {
                     ItemStack result = graded(r.result().create(), List.of(now));
+                    List<ItemStack> batch = List.of(now.copyWithCount(r.count()));
                     now.shrink(r.count());
                     if (now.isEmpty()) {
                         held.clear();
                     }
-                    start(level, r, result);
+                    start(level, r, result, batch);
                 });
         return true;
     }
 
-    private void start(ServerLevel level, ProcessRecipe recipe, ItemStack result) {
+    private void start(ServerLevel level, ProcessRecipe recipe, ItemStack result, List<ItemStack> batch) {
         int ticks = recipe.time() > 0 ? recipe.time() : Math.max(1, (int) Math.round(Settings.pressSeconds.get() * 20));
         making = result;
+        used.clear();
+        used.addAll(batch);
         done = level.getGameTime() + ticks;
         level.scheduleTick(worldPosition, getBlockState().getBlock(), ticks);
         sound(level, SoundEvents.PISTON_EXTEND);
@@ -185,6 +191,7 @@ public final class StationBlockEntity extends BlockEntity {
                     BuiltInRegistries.ITEM.getKey(making.getItem()).toString(), "count", making.getCount());
             Block.popResource(level, worldPosition.above(), making);
             making = ItemStack.EMPTY;
+            used.clear();
             sound(level, SoundEvents.BOTTLE_FILL);
         }
         if (!press() && held.stream().anyMatch(h -> h.ready() <= now)) {
@@ -239,11 +246,16 @@ public final class StationBlockEntity extends BlockEntity {
         for (Held h : held) {
             Block.popResource(level, pos, !h.result().isEmpty() && h.ready() <= now ? h.result().copy() : h.item().copy());
         }
-        // a batch half pressed still comes out
+        // a finished batch comes out; one under way gives back what went into it
         if (!making.isEmpty()) {
-            Block.popResource(level, pos, making.copy());
+            if (done <= now) {
+                Block.popResource(level, pos, making.copy());
+            } else {
+                used.forEach(stack -> Block.popResource(level, pos, stack.copy()));
+            }
         }
         held.clear();
+        used.clear();
         making = ItemStack.EMPTY;
     }
 
@@ -253,6 +265,8 @@ public final class StationBlockEntity extends BlockEntity {
         held.clear();
         input.read("held", Held.CODEC.listOf()).ifPresent(held::addAll);
         making = input.read("making", ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY);
+        used.clear();
+        input.read("used", ItemStack.CODEC.listOf()).ifPresent(used::addAll);
         done = input.getLongOr("done", 0L);
     }
 
@@ -261,6 +275,7 @@ public final class StationBlockEntity extends BlockEntity {
         super.saveAdditional(output);
         output.store("held", Held.CODEC.listOf(), List.copyOf(held));
         output.store("making", ItemStack.OPTIONAL_CODEC, making);
+        output.store("used", ItemStack.CODEC.listOf(), List.copyOf(used));
         output.putLong("done", done);
     }
 }

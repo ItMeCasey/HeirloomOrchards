@@ -174,7 +174,7 @@ public final class Content {
         BlockBehaviour.Properties wood = base.strength(2.0F, 3.0F).sound(SoundType.WOOD);
         return switch (type) {
             case "cube" -> new Block(wood);
-            case "pillar" -> id.equals("cinnamon_log") ? new CinnamonLogBlock(wood) : new RotatedPillarBlock(wood);
+            case "pillar" -> id.equals("cinnamon_log") || id.equals("ancient_cinnamon_log") ? new CinnamonLogBlock(wood) : new RotatedPillarBlock(wood);
             case "sap_tap" -> new SapTapBlock(wood.noOcclusion());
             case "leaves" -> new UntintedParticleLeavesBlock(0.0F, ParticleTypes.CHERRY_LEAVES, AmbientLeavesBlockSoundPlayer.noAmbientSound(),
                     base.strength(0.2F).sound(SoundType.GRASS).randomTicks().noOcclusion());

@@ -57,6 +57,11 @@ public final class Pages {
         return List.of(stack(name));
     }
 
+    /** A wood's log and the ancient one, which gives the same. */
+    private static List<ItemStack> logs(String wood) {
+        return List.of(stack(wood + "_log"), stack("ancient_" + wood + "_log"));
+    }
+
     public static List<Page> all() {
         List<Page> pages = new ArrayList<>();
         for (Processes.Entry entry : Processes.received()) {
@@ -76,10 +81,10 @@ public final class Pages {
         }
         List<ItemStack> axes = new ArrayList<>();
         BuiltInRegistries.ITEM.getTagOrEmpty(ItemTags.AXES).forEach(item -> axes.add(new ItemStack(item.value())));
-        pages.add(harvest("cinnamon_bark", List.of(one("cinnamon_log"), axes), stack("cinnamon_bark")));
-        pages.add(harvest("maple_sap", List.of(one("maple_log"), one("sap_tap"), List.of(new ItemStack(Items.BUCKET))),
+        pages.add(harvest("cinnamon_bark", List.of(logs("cinnamon"), axes), stack("cinnamon_bark")));
+        pages.add(harvest("maple_sap", List.of(logs("maple"), one("sap_tap"), List.of(new ItemStack(Items.BUCKET))),
                 stack("maple_sap_bucket")));
-        pages.add(harvest("rubber_resin", List.of(one("rubberwood_log"), one("sap_tap")), stack("rubber_resin")));
+        pages.add(harvest("rubber_resin", List.of(logs("rubberwood"), one("sap_tap")), stack("rubber_resin")));
         return pages;
     }
 

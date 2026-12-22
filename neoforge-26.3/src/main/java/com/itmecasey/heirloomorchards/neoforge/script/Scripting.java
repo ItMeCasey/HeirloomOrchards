@@ -1,7 +1,6 @@
 package com.itmecasey.heirloomorchards.neoforge.script;
 
 import com.itmecasey.barelycore.api.compat.BarelyCoreMods;
-import com.itmecasey.heirloomorchards.neoforge.Processes;
 import java.io.IOException;
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Method;
@@ -11,13 +10,19 @@ import java.nio.file.Path;
 
 /**
  * The optional script bridges. ModJS gets a global {@code HeirloomOrchards} through reflection; KubeJS, when installed, gets a
- * small startup script that loads the same object. Without either nothing happens.
+ * small startup script that loads the same kind of object, and a server script that runs first on every load to drop what the
+ * last load added. Without either nothing happens.
  */
 public final class Scripting {
-    public static final OrchardApi API = new OrchardApi();
+    /** The object KubeJS scripts load. */
+    public static final OrchardApi API = new OrchardApi("kubejs");
+    private static final OrchardApi MODJS = new OrchardApi("modjs");
 
     private static final String KUBE = "// Written by Heirloom Orchards. An existing file is never overwritten.\n"
             + "global.HeirloomOrchards = Java.loadClass('com.itmecasey.heirloomorchards.neoforge.script.Scripting').API\n";
+    private static final String KUBE_RELOAD = "// priority: 1000000\n"
+            + "// Written by Heirloom Orchards. Runs before other server scripts so a reload does not add listeners twice.\n"
+            + "global.HeirloomOrchards.reload()\n";
 
     private Scripting() {
     }
@@ -44,10 +49,9 @@ public final class Scripting {
                     if (!"CLIENT".equals(type)) {
                         // server scripts load again on every reload; their old listeners and recipes go first
                         if ("SERVER".equals(type)) {
-                            ScriptEvents.clear();
-                            Processes.clearScripted();
+                            MODJS.reload();
                         }
-                        put.invoke(null, args[2], "HeirloomOrchards", javaToJs.invoke(null, API, args[2]));
+                        put.invoke(null, args[2], "HeirloomOrchards", javaToJs.invoke(null, MODJS, args[2]));
                     }
                     return null;
                 }
@@ -69,12 +73,17 @@ public final class Scripting {
         }
     }
 
-    static void writeKubeHelper(Path gameDir) {
-        Path file = gameDir.resolve("kubejs").resolve("startup_scripts").resolve("heirloomorchards.js");
+    public static void writeKubeHelper(Path gameDir) {
+        Path scripts = gameDir.resolve("kubejs");
+        write(scripts.resolve("startup_scripts").resolve("heirloomorchards.js"), KUBE);
+        write(scripts.resolve("server_scripts").resolve("heirloomorchards.js"), KUBE_RELOAD);
+    }
+
+    private static void write(Path file, String script) {
         try {
             if (!Files.exists(file)) {
                 Files.createDirectories(file.getParent());
-                Files.writeString(file, KUBE);
+                Files.writeString(file, script);
             }
         } catch (IOException e) {
             System.out.println("[heirloomorchards] could not write the KubeJS helper script: " + e);

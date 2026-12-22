@@ -27,7 +27,7 @@ public record Traits(int yield, int speed, int flavor, int hardiness, int variet
             ByteBufCodecs.VAR_INT, Traits::hardiness, ByteBufCodecs.VAR_INT, Traits::variety, Traits::new);
 
     private boolean plain() {
-        return yield == 1 && speed == 1 && flavor == 1 && hardiness == 1;
+        return yield == 1 && speed == 1 && flavor == 1 && hardiness == 1 && variety < 0;
     }
 
     /** A seed of two parents: each trait from one of them, sometimes a star better or worse. */
@@ -57,7 +57,7 @@ public record Traits(int yield, int speed, int flavor, int hardiness, int variet
         return List.of(line("yield", yield), line("speed", speed), line("flavor", flavor), line("hardiness", hardiness));
     }
 
-    /** Marks a sapling with these traits. A one star sapling stays plain, so wild ones stack. */
+    /** Marks a sapling with these traits. A one star sapling of no set variety stays plain, so wild ones stack. */
     public ItemStack sapling(ItemStack stack) {
         if (!plain()) {
             stack.set(OrchardContent.TRAITS.get(), this);
