@@ -1,0 +1,8 @@
+{
+ "type": "heirloomorchards:drying",
+ "ingredient": "heirloomorchards:banana_bunch",
+ "result": {
+  "id": "heirloomorchards:banana_chips",
+  "count": 3
+ }
+}

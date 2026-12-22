@@ -61,6 +61,26 @@
    "item": true
   },
   {
+   "id": "pomewood_sign",
+   "type": "sign",
+   "item": true
+  },
+  {
+   "id": "pomewood_wall_sign",
+   "type": "wall_sign",
+   "item": false
+  },
+  {
+   "id": "pomewood_hanging_sign",
+   "type": "hanging_sign",
+   "item": true
+  },
+  {
+   "id": "pomewood_wall_hanging_sign",
+   "type": "wall_hanging_sign",
+   "item": false
+  },
+  {
    "id": "stonefruit_log",
    "type": "pillar",
    "item": true
@@ -119,6 +139,26 @@
    "id": "stonefruit_trapdoor",
    "type": "trapdoor",
    "item": true
+  },
+  {
+   "id": "stonefruit_sign",
+   "type": "sign",
+   "item": true
+  },
+  {
+   "id": "stonefruit_wall_sign",
+   "type": "wall_sign",
+   "item": false
+  },
+  {
+   "id": "stonefruit_hanging_sign",
+   "type": "hanging_sign",
+   "item": true
+  },
+  {
+   "id": "stonefruit_wall_hanging_sign",
+   "type": "wall_hanging_sign",
+   "item": false
   },
   {
    "id": "citrus_log",
@@ -181,6 +221,26 @@
    "item": true
   },
   {
+   "id": "citrus_sign",
+   "type": "sign",
+   "item": true
+  },
+  {
+   "id": "citrus_wall_sign",
+   "type": "wall_sign",
+   "item": false
+  },
+  {
+   "id": "citrus_hanging_sign",
+   "type": "hanging_sign",
+   "item": true
+  },
+  {
+   "id": "citrus_wall_hanging_sign",
+   "type": "wall_hanging_sign",
+   "item": false
+  },
+  {
    "id": "nutwood_log",
    "type": "pillar",
    "item": true
@@ -239,6 +299,26 @@
    "id": "nutwood_trapdoor",
    "type": "trapdoor",
    "item": true
+  },
+  {
+   "id": "nutwood_sign",
+   "type": "sign",
+   "item": true
+  },
+  {
+   "id": "nutwood_wall_sign",
+   "type": "wall_sign",
+   "item": false
+  },
+  {
+   "id": "nutwood_hanging_sign",
+   "type": "hanging_sign",
+   "item": true
+  },
+  {
+   "id": "nutwood_wall_hanging_sign",
+   "type": "wall_hanging_sign",
+   "item": false
   },
   {
    "id": "orchardwood_log",
@@ -301,6 +381,26 @@
    "item": true
   },
   {
+   "id": "orchardwood_sign",
+   "type": "sign",
+   "item": true
+  },
+  {
+   "id": "orchardwood_wall_sign",
+   "type": "wall_sign",
+   "item": false
+  },
+  {
+   "id": "orchardwood_hanging_sign",
+   "type": "hanging_sign",
+   "item": true
+  },
+  {
+   "id": "orchardwood_wall_hanging_sign",
+   "type": "wall_hanging_sign",
+   "item": false
+  },
+  {
    "id": "tropical_log",
    "type": "pillar",
    "item": true
@@ -359,6 +459,26 @@
    "id": "tropical_trapdoor",
    "type": "trapdoor",
    "item": true
+  },
+  {
+   "id": "tropical_sign",
+   "type": "sign",
+   "item": true
+  },
+  {
+   "id": "tropical_wall_sign",
+   "type": "wall_sign",
+   "item": false
+  },
+  {
+   "id": "tropical_hanging_sign",
+   "type": "hanging_sign",
+   "item": true
+  },
+  {
+   "id": "tropical_wall_hanging_sign",
+   "type": "wall_hanging_sign",
+   "item": false
   },
   {
    "id": "palm_log",
@@ -421,6 +541,26 @@
    "item": true
   },
   {
+   "id": "palm_sign",
+   "type": "sign",
+   "item": true
+  },
+  {
+   "id": "palm_wall_sign",
+   "type": "wall_sign",
+   "item": false
+  },
+  {
+   "id": "palm_hanging_sign",
+   "type": "hanging_sign",
+   "item": true
+  },
+  {
+   "id": "palm_wall_hanging_sign",
+   "type": "wall_hanging_sign",
+   "item": false
+  },
+  {
    "id": "maple_log",
    "type": "pillar",
    "item": true
@@ -479,6 +619,26 @@
    "id": "maple_trapdoor",
    "type": "trapdoor",
    "item": true
+  },
+  {
+   "id": "maple_sign",
+   "type": "sign",
+   "item": true
+  },
+  {
+   "id": "maple_wall_sign",
+   "type": "wall_sign",
+   "item": false
+  },
+  {
+   "id": "maple_hanging_sign",
+   "type": "hanging_sign",
+   "item": true
+  },
+  {
+   "id": "maple_wall_hanging_sign",
+   "type": "wall_hanging_sign",
+   "item": false
   },
   {
    "id": "cinnamon_log",
@@ -541,6 +701,26 @@
    "item": true
   },
   {
+   "id": "cinnamon_sign",
+   "type": "sign",
+   "item": true
+  },
+  {
+   "id": "cinnamon_wall_sign",
+   "type": "wall_sign",
+   "item": false
+  },
+  {
+   "id": "cinnamon_hanging_sign",
+   "type": "hanging_sign",
+   "item": true
+  },
+  {
+   "id": "cinnamon_wall_hanging_sign",
+   "type": "wall_hanging_sign",
+   "item": false
+  },
+  {
    "id": "rubberwood_log",
    "type": "pillar",
    "item": true
@@ -599,6 +779,26 @@
    "id": "rubberwood_trapdoor",
    "type": "trapdoor",
    "item": true
+  },
+  {
+   "id": "rubberwood_sign",
+   "type": "sign",
+   "item": true
+  },
+  {
+   "id": "rubberwood_wall_sign",
+   "type": "wall_sign",
+   "item": false
+  },
+  {
+   "id": "rubberwood_hanging_sign",
+   "type": "hanging_sign",
+   "item": true
+  },
+  {
+   "id": "rubberwood_wall_hanging_sign",
+   "type": "wall_hanging_sign",
+   "item": false
   },
   {
    "id": "apple_sapling",
@@ -1276,13 +1476,13 @@
   },
   {
    "id": "fruit_press",
-   "type": "staged",
+   "type": "press",
    "item": true,
    "stages": 3
   },
   {
    "id": "drying_rack",
-   "type": "staged",
+   "type": "rack",
    "item": true,
    "stages": 3
   },
@@ -1300,46 +1500,31 @@
   }
  ],
  "items": [
-  "pomewood_sign",
-  "pomewood_hanging_sign",
   "pomewood_boat",
   "pomewood_chest_boat",
-  "stonefruit_sign",
-  "stonefruit_hanging_sign",
   "stonefruit_boat",
   "stonefruit_chest_boat",
-  "citrus_sign",
-  "citrus_hanging_sign",
   "citrus_boat",
   "citrus_chest_boat",
-  "nutwood_sign",
-  "nutwood_hanging_sign",
   "nutwood_boat",
   "nutwood_chest_boat",
-  "orchardwood_sign",
-  "orchardwood_hanging_sign",
   "orchardwood_boat",
   "orchardwood_chest_boat",
-  "tropical_sign",
-  "tropical_hanging_sign",
   "tropical_boat",
   "tropical_chest_boat",
-  "palm_sign",
-  "palm_hanging_sign",
   "palm_boat",
   "palm_chest_boat",
-  "maple_sign",
-  "maple_hanging_sign",
   "maple_boat",
   "maple_chest_boat",
-  "cinnamon_sign",
-  "cinnamon_hanging_sign",
   "cinnamon_boat",
   "cinnamon_chest_boat",
-  "rubberwood_sign",
-  "rubberwood_hanging_sign",
   "rubberwood_boat",
   "rubberwood_chest_boat",
+  "empty_apple_cider",
+  "empty_coconut_oil",
+  "empty_maple_syrup",
+  "empty_olive_oil",
+  "empty_perry",
   "almond",
   "apricot",
   "avocado",
@@ -1423,11 +1608,6 @@
   "shelled_pecan",
   "shelled_pistachio",
   "shelled_walnut",
-  "walnut_oil",
-  "empty_apple_cider",
-  "empty_coconut_oil",
-  "empty_maple_syrup",
-  "empty_olive_oil",
-  "empty_perry"
+  "walnut_oil"
  ]
 }

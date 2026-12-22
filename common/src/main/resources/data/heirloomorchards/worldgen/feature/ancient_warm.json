@@ -1,0 +1,15 @@
+{
+ "type": "heirloomorchards:wild_tree",
+ "species": [
+  "orange",
+  "lemon",
+  "fig",
+  "pomegranate",
+  "olive",
+  "almond",
+  "pistachio",
+  "carob",
+  "date"
+ ],
+ "ancient": true
+}

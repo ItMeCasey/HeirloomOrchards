@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "# #",
+  "###"
+ ],
+ "key": {
+  "#": "heirloomorchards:maple_planks"
+ },
+ "result": {
+  "id": "heirloomorchards:maple_boat"
+ }
+}

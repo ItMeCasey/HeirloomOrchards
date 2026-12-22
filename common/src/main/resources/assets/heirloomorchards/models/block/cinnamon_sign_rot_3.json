@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/template_sign_rot_3",
+ "textures": {
+  "all": "heirloomorchards:block/cinnamon_sign",
+  "particle": "heirloomorchards:block/cinnamon_planks"
+ }
+}

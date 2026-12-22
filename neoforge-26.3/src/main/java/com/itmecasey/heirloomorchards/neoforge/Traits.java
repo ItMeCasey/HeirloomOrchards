@@ -48,7 +48,7 @@ public record Traits(int yield, int speed, int flavor, int hardiness, int variet
         return Math.clamp(stars, 1, 5);
     }
 
-    private static Component line(String name, int stars) {
+    static Component line(String name, int stars) {
         return Component.translatable("trait.heirloomorchards." + name, "\u2605".repeat(stars) + "\u2606".repeat(5 - stars))
                 .withStyle(style -> style.withItalic(false).withColor(ChatFormatting.GRAY));
     }

@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  "#heirloomorchards:pomewood_logs"
+ ],
+ "result": {
+  "id": "heirloomorchards:pomewood_planks",
+  "count": 4
+ }
+}

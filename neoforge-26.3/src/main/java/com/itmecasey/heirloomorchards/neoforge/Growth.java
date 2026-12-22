@@ -13,6 +13,9 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
+import com.itmecasey.heirloomorchards.ModInfo;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -28,22 +31,38 @@ public final class Growth {
         return BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("heirloomorchards", path));
     }
 
+    /** How a tree starts out. A wild tree comes with ripe fruit; an ancient one also has a gnarled foot. */
+    public record Start(Traits traits, int size, long born, boolean wild, boolean ancient) {
+        /** A tree that grew from a sapling just now. */
+        public static Start now(WorldGenLevel level, Traits traits, int size) {
+            return new Start(traits, size, level.getLevel().getGameTime(), false, false);
+        }
+    }
+
     /** Grows the tree at the sapling's place. False, changing nothing, when there is no room. */
     public static boolean grow(Species species, ServerLevel level, BlockPos pos, RandomSource random) {
-        return grow(species, level, pos, random, TreeBlockEntity.traits(level, pos));
+        int size = level.getBlockEntity(pos) instanceof TreeBlockEntity entity ? entity.size() : TreeBlockEntity.STANDARD;
+        return grow(species, level, pos, random, Start.now(level, TreeBlockEntity.traits(level, pos), size));
     }
 
     public static boolean grow(Species species, ServerLevel level, BlockPos pos, RandomSource random, Traits traits) {
+        return grow(species, level, pos, random, Start.now(level, traits, TreeBlockEntity.STANDARD));
+    }
+
+    public static boolean grow(Species species, WorldGenLevel level, BlockPos pos, RandomSource random, Start start) {
         boolean suited = Settings.likesClimate(species, level, pos);
         if (species.shape == Species.Shape.BANANA) {
-            fruit(species, level, pos, block("banana_plant").defaultBlockState(), traits, pos);
+            fruit(species, level, pos, block("banana_plant").defaultBlockState(), start, pos);
             return true;
         }
         Species.Shape shape = species.shape;
+        double scale = start.size() == TreeBlockEntity.DWARF ? Settings.dwarfSize.get()
+                : start.size() == TreeBlockEntity.GIANT ? Settings.giantSize.get() : 1;
+        int height = Math.max(1, (int) Math.round(shape.trunk * scale));
         List<BlockPos> trunk = new ArrayList<>();
         BlockPos top = pos;
         int lean = random.nextInt(4);
-        for (int y = 0; y < shape.trunk; y++) {
+        for (int y = 0; y < height; y++) {
             trunk.add(top = pos.offset(0, y, 0));
             boolean bend = shape == Species.Shape.TWISTED && y >= 2 || shape == Species.Shape.PALM && y >= 3;
             if (bend) {
@@ -58,9 +77,10 @@ public final class Growth {
                 return false;
             }
         }
-        Set<BlockPos> canopy = shape == Species.Shape.PALM ? fronds(top) : ball(pos, top, shape, random);
+        Set<BlockPos> canopy = shape == Species.Shape.PALM ? fronds(top) : ball(pos, top, shape.radius * scale, shape.height * scale, random);
         BlockState logState = block(species.wood + "_log").defaultBlockState();
-        trunk.forEach(log -> level.setBlock(log, logState, FLAGS));
+        BlockState foot = start.ancient() ? block("ancient_" + species.wood + "_log").defaultBlockState() : logState;
+        trunk.forEach(log -> level.setBlock(log, log.getY() - pos.getY() < 2 ? foot : logState, FLAGS));
 
         // breadth first from the wood: each leaf gets its real distance, and leaves too far to live are left out
         Map<BlockPos, Integer> distance = new HashMap<>();
@@ -83,12 +103,13 @@ public final class Growth {
         leaves.forEach(at -> level.setBlock(at, leaf.setValue(LeavesBlock.DISTANCE, distance.get(at)), 2 | 16));
 
         if (species.bearsFruit()) {
-            hang(species, level, pos, leaves, suited, random, traits);
+            hang(species, level, pos, leaves, suited, random, start);
         }
         return true;
     }
 
-    private static void hang(Species species, ServerLevel level, BlockPos pos, List<BlockPos> leaves, boolean suited, RandomSource random, Traits traits) {
+    private static void hang(Species species, WorldGenLevel level, BlockPos pos, List<BlockPos> leaves, boolean suited, RandomSource random, Start start) {
+        Traits traits = start.traits();
         List<BlockPos> spots = new ArrayList<>();
         for (BlockPos leaf : leaves) {
             BlockPos below = leaf.below();
@@ -99,6 +120,9 @@ public final class Growth {
         int min = Settings.fruitMin.get();
         int count = min + random.nextInt(Math.max(0, Settings.fruitMax.get() - min) + 1);
         count += (int) (Settings.fruitPerYieldStar.get() * (traits.yield() - 1));
+        if (start.size() != TreeBlockEntity.STANDARD) {
+            count = (int) Math.round(count * (start.size() == TreeBlockEntity.DWARF ? Settings.dwarfFruit.get() : Settings.giantFruit.get()));
+        }
         if (!suited) {
             count = (int) Math.round(count * (1 - (1 - Settings.wrongClimateFruit.get()) * Settings.penalty(traits)));
         }
@@ -106,34 +130,53 @@ public final class Growth {
         Species.Fruit fruit = species.fruits[variety];
         BlockState state = block("hanging_" + fruit.block()).defaultBlockState();
         for (int i = 0; i < count && !spots.isEmpty(); i++) {
-            fruit(species, level, spots.remove(random.nextInt(spots.size())), state, traits, pos);
+            fruit(species, level, spots.remove(random.nextInt(spots.size())), state, start, pos);
         }
     }
 
-    /** Places unripe fruit that knows its tree. Ripening is scheduled here, after the traits are set, not by onPlace. */
-    private static void fruit(Species species, ServerLevel level, BlockPos at, BlockState state, Traits traits, BlockPos tree) {
-        level.setBlock(at, state, FLAGS | Block.UPDATE_SKIP_ON_PLACE);
+    /** Places fruit that knows its tree. Ripening is scheduled here, after the traits are set, not by onPlace. */
+    private static void fruit(Species species, WorldGenLevel level, BlockPos at, BlockState state, Start start, BlockPos tree) {
+        level.setBlock(at, start.wild() ? state.setValue(FruitBlock.STAGE, 1) : state, FLAGS | Block.UPDATE_SKIP_ON_PLACE);
         if (level.getBlockEntity(at) instanceof TreeBlockEntity entity) {
-            entity.set(traits, tree.asLong());
+            entity.set(start.traits(), tree.asLong());
+            entity.grown(start.born(), start.size());
         }
-        level.scheduleTick(at, state.getBlock(), Settings.ripenTicks(Settings.firstRipenDays.get(), species, traits, level, at));
+        if (!start.wild()) {
+            FruitBlock block = (FruitBlock) state.getBlock();
+            level.scheduleTick(at, block, block.ripenTicks(Settings.firstRipenDays.get(), level.getLevel(), at));
+            blossom(level, at.above(), true);
+        }
     }
 
-    private static boolean free(ServerLevel level, BlockPos at) {
+    /** Shows or clears blossoms on the leaf over a fruit. */
+    static void blossom(LevelAccessor level, BlockPos pos, boolean flowering) {
+        BlockState state = level.getBlockState(pos);
+        if (!(state.getBlock() instanceof LeavesBlock) || flowering && !Settings.blossoms.get()) {
+            return;
+        }
+        Identifier id = BuiltInRegistries.BLOCK.getKey(state.getBlock());
+        if (!id.getNamespace().equals(ModInfo.ID) || id.getPath().endsWith("_blossom_leaves") == flowering) {
+            return;
+        }
+        String path = flowering ? id.getPath().replace("_leaves", "_blossom_leaves") : id.getPath().replace("_blossom_leaves", "_leaves");
+        level.setBlock(pos, block(path).withPropertiesOf(state), 2 | 16);
+    }
+
+    private static boolean free(LevelAccessor level, BlockPos at) {
         BlockState state = level.getBlockState(at);
         return state.isAir() || state.canBeReplaced() || state.getBlock() instanceof LeavesBlock || state.getBlock() instanceof OrchardSaplingBlock;
     }
 
-    private static Set<BlockPos> ball(BlockPos base, BlockPos top, Species.Shape shape, RandomSource random) {
+    private static Set<BlockPos> ball(BlockPos base, BlockPos top, double radius, double tall, RandomSource random) {
         Set<BlockPos> cells = new LinkedHashSet<>();
-        int r = (int) Math.ceil(shape.radius);
-        int h = (int) Math.ceil(shape.height);
+        int r = (int) Math.ceil(radius);
+        int h = (int) Math.ceil(tall);
         BlockPos center = top.above();
         for (int x = -r; x <= r; x++) {
             for (int y = -h; y <= h; y++) {
                 for (int z = -r; z <= r; z++) {
-                    double wide = (x * x + z * z) / ((shape.radius + 0.4) * (shape.radius + 0.4));
-                    double d = wide + y * y / ((shape.height + 0.4) * (shape.height + 0.4));
+                    double wide = (x * x + z * z) / ((radius + 0.4) * (radius + 0.4));
+                    double d = wide + y * y / ((tall + 0.4) * (tall + 0.4));
                     BlockPos at = center.offset(x, y, z);
                     // the ragged edge: some of the outermost cells stay empty
                     if (d <= 1 && at.getY() > base.getY() && (d < 0.75 || random.nextInt(3) > 0)) {

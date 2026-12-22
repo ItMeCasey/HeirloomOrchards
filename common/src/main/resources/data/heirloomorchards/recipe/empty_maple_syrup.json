@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:glass_bottle",
+  "minecraft:honeycomb"
+ ],
+ "result": {
+  "id": "heirloomorchards:empty_maple_syrup"
+ }
+}

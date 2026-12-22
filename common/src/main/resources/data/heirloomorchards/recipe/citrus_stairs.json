@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "#  ",
+  "## ",
+  "###"
+ ],
+ "key": {
+  "#": "heirloomorchards:citrus_planks"
+ },
+ "result": {
+  "id": "heirloomorchards:citrus_stairs",
+  "count": 4
+ }
+}

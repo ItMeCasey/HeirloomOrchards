@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/template_sign_rot_2",
+ "textures": {
+  "all": "heirloomorchards:block/tropical_sign",
+  "particle": "heirloomorchards:block/tropical_planks"
+ }
+}

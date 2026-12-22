@@ -9,6 +9,7 @@ import net.neoforged.fml.common.Mod;
 public final class NeoForgeClientEntry {
     public NeoForgeClientEntry() {
         BarelyCoreClient.configScreen(ModInfo.ID);
+        WoodsClient.register();
         // the dev camera tour, only in builds made with -PdevTools
         if (System.getenv("HEIRLOOMORCHARDS_TOUR") != null) {
             try {

@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "###"
+ ],
+ "key": {
+  "#": "heirloomorchards:stonefruit_planks"
+ },
+ "result": {
+  "id": "heirloomorchards:stonefruit_slab",
+  "count": 6
+ }
+}

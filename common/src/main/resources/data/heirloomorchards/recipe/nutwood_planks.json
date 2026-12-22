@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  "#heirloomorchards:nutwood_logs"
+ ],
+ "result": {
+  "id": "heirloomorchards:nutwood_planks",
+  "count": 4
+ }
+}

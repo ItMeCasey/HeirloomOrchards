@@ -85,15 +85,32 @@ public final class FruitBlock extends Block implements BonemealableBlock, Entity
     @Override
     protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
         if (!level.isClientSide() && !oldState.is(this) && state.getValue(STAGE) == 0) {
-            level.scheduleTick(pos, this, Settings.ripenTicks(Settings.firstRipenDays.get(), species, TreeBlockEntity.traits(level, pos), level, pos));
+            level.scheduleTick(pos, this, ripenTicks(Settings.firstRipenDays.get(), level, pos));
         }
+    }
+
+    /** Ripening time here: the climate and speed of the tree, its rootstock size and its age. */
+    int ripenTicks(double days, Level level, BlockPos pos) {
+        double factor = 1;
+        if (level.getBlockEntity(pos) instanceof TreeBlockEntity entity) {
+            factor *= entity.size() == TreeBlockEntity.DWARF ? Settings.dwarfRipen.get()
+                    : entity.size() == TreeBlockEntity.GIANT ? Settings.giantRipen.get() : 1;
+            int age = entity.age(level);
+            factor *= age < 0 ? Settings.youngRegrow.get() : age > 0 ? Settings.oldRegrow.get() : 1;
+        }
+        return Settings.ripenTicks(days * factor, species, TreeBlockEntity.traits(level, pos), level, pos);
     }
 
     @Override
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (state.getValue(STAGE) == 0) {
-            level.setBlock(pos, state.setValue(STAGE, 1), 3);
+            ripen(level, pos, state);
         }
+    }
+
+    private void ripen(ServerLevel level, BlockPos pos, BlockState state) {
+        level.setBlock(pos, state.setValue(STAGE, 1), 3);
+        Growth.blossom(level, pos.above(), false);
     }
 
     @Override
@@ -152,11 +169,17 @@ public final class FruitBlock extends Block implements BonemealableBlock, Entity
         if (!kinds.contains(other) && kinds.size() >= Settings.graftMaxKinds.get()) {
             return false;
         }
+        long born = own.born();
+        int size = own.size();
+        long pruned = own.prunedUntil();
         level.setBlock(pos, other.defaultBlockState(), 3 | Block.UPDATE_SKIP_ON_PLACE);
         if (level.getBlockEntity(pos) instanceof TreeBlockEntity entity) {
             entity.set(traits, tree);
+            entity.grown(born, size);
+            entity.prune(pruned);
         }
-        level.scheduleTick(pos, other, Settings.ripenTicks(Settings.graftDays.get(), other.species, traits, level, pos));
+        level.scheduleTick(pos, other, other.ripenTicks(Settings.graftDays.get(), level, pos));
+        Growth.blossom(level, pos.above(), true);
         return true;
     }
 
@@ -165,25 +188,54 @@ public final class FruitBlock extends Block implements BonemealableBlock, Entity
         harvest(level, pos).forEach(stack -> popResource(level, pos, stack));
         level.playSound(null, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, 1.0F, 0.8F + level.getRandom().nextFloat() * 0.4F);
         level.setBlock(pos, state.setValue(STAGE, 0), 3);
-        level.scheduleTick(pos, this, Settings.ripenTicks(Settings.regrowDays.get(), species, TreeBlockEntity.traits(level, pos), level, pos));
+        level.scheduleTick(pos, this, ripenTicks(Settings.regrowDays.get(), level, pos));
+        Growth.blossom(level, pos.above(), true);
     }
 
     /**
-     * What one picking gives: the fruit, and now and then a seeded sapling. With a partner tree near, the seed crosses the two;
-     * alone, it is a copy of its parent.
+     * What one picking gives: the fruit, more of it now and then from a tree in its prime, pruned, pollinated or near bees, and
+     * now and then a seeded sapling. With a partner tree near, the seed crosses the two; alone, it is a copy of its parent.
      */
     public List<ItemStack> harvest(ServerLevel level, BlockPos pos) {
         Traits traits = TreeBlockEntity.traits(level, pos);
+        Traits partner = partner(level, pos);
+        RandomSource random = level.getRandom();
+        int count = Settings.fruitPerPick.get();
+        int flavor = traits.flavor();
+        if (level.getBlockEntity(pos) instanceof TreeBlockEntity entity) {
+            int age = entity.age(level);
+            if (age == 0 && random.nextDouble() < Settings.primeBonusChance.get()) {
+                count++;
+            }
+            if (age > 0) {
+                flavor = Math.min(5, flavor + Settings.oldFlavorStars.get());
+            }
+            if (entity.prunedUntil() > level.getGameTime() && random.nextDouble() < Settings.pruneBonusChance.get()) {
+                count++;
+            }
+        }
+        if (partner != null && random.nextDouble() < Settings.pollinationBonusChance.get()) {
+            count++;
+        }
+        if (random.nextDouble() < Settings.beeBonusChance.get() && beesNear(level, pos)) {
+            count++;
+        }
         List<ItemStack> picked = new ArrayList<>();
-        picked.add(traits.fruit(new ItemStack(Content.item(fruit.item()), Settings.fruitPerPick.get())));
-        if (level.getRandom().nextDouble() < Settings.seedChance.get()) {
-            Traits partner = partner(level, pos);
-            Traits seed = partner == null ? traits : traits.cross(partner, level.getRandom());
+        Traits tasted = new Traits(traits.yield(), traits.speed(), flavor, traits.hardiness(), traits.variety());
+        picked.add(tasted.fruit(new ItemStack(Content.item(fruit.item()), count)));
+        if (random.nextDouble() < Settings.seedChance.get()) {
+            Traits seed = partner == null ? traits : traits.cross(partner, random);
             int variety = java.util.Arrays.asList(species.fruits).indexOf(fruit);
             seed = new Traits(seed.yield(), seed.speed(), seed.flavor(), seed.hardiness(), species.fruits.length > 1 ? variety : -1);
             picked.add(seed.sapling(new ItemStack(Content.item(species.id() + "_sapling"))));
         }
         return picked;
+    }
+
+    private static boolean beesNear(ServerLevel level, BlockPos pos) {
+        int range = Settings.beeRange.get();
+        return BlockPos.betweenClosedStream(pos.offset(-range, -range, -range), pos.offset(range, range, range))
+                .anyMatch(at -> level.getBlockState(at).is(net.minecraft.tags.BlockTags.BEEHIVES));
     }
 
     /** The traits of the nearest fruit of a related tree other than this one, or null. */
@@ -213,7 +265,13 @@ public final class FruitBlock extends Block implements BonemealableBlock, Entity
     protected List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
         List<ItemStack> drops = super.getDrops(state, params);
         if (params.getOptionalParameter(LootContextParams.BLOCK_ENTITY) instanceof TreeBlockEntity entity) {
-            drops.forEach(entity.traits()::fruit);
+            drops.forEach(stack -> {
+                if (stack.is(Content.item(species.id() + "_sapling"))) {
+                    entity.traits().sapling(stack);
+                } else {
+                    entity.traits().fruit(stack);
+                }
+            });
         }
         return drops;
     }
@@ -230,6 +288,6 @@ public final class FruitBlock extends Block implements BonemealableBlock, Entity
 
     @Override
     public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state, BonemealSource source) {
-        level.setBlock(pos, state.setValue(STAGE, 1), 3);
+        ripen(level, pos, state);
     }
 }

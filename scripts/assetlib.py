@@ -116,6 +116,42 @@ class Mod:
                 self.write(f"models/block/{model.replace('oak_', set_name + '_')}.json", json.loads(self._swap(body, planks, door_top, door_bottom, trapdoor)))
             self.block(ident, part, model=f"{self.id}:block/{model.replace('oak_', set_name + '_')}")
 
+    def recolor(self, vanilla_path, name, dark, light):
+        """A vanilla texture repainted in a wood's colors, leaving gray metal (chains) alone. Returns the texture id."""
+        from PIL import Image
+        import colorsys
+        im = Image.open(io.BytesIO(self.jar.read(f"assets/minecraft/textures/{vanilla_path}.png"))).convert("RGBA")
+        px = im.load()
+        dark, light = (tuple(int(h[i:i + 2], 16) for i in (0, 2, 4)) for h in (dark, light))
+        lum = lambda p: .3 * p[0] + .6 * p[1] + .1 * p[2]
+        points = [(x, y) for y in range(im.height) for x in range(im.width)
+                  if px[x, y][3] and colorsys.rgb_to_hsv(*[q / 255 for q in px[x, y][:3]])[1] > .18]
+        low, high = min(lum(px[p]) for p in points), max(lum(px[p]) for p in points)
+        for p in points:
+            t = (lum(px[p]) - low) / (high - low or 1)
+            px[p] = tuple(int(a + (b - a) * t) for a, b in zip(dark, light)) + (px[p][3],)
+        target = self.out / f"textures/{name}.png"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        im.save(target)
+        return f"{self.id}:{name}"
+
+    def signs(self, set_name, colors, sprites):
+        """Standing, wall, hanging and wall hanging signs, copied from vanilla oak's definitions."""
+        for kind in ("sign", "hanging_sign"):
+            tex = self.recolor(f"block/oak_{kind}", f"block/{set_name}_{kind}", *colors)
+            for part, item in ((kind, True), (f"wall_{kind}", False)):
+                raw = self.vanilla(f"blockstates/oak_{part}.json")
+                for model_name in sorted(set(re.findall(r"minecraft:block/(oak_[a-z_0-9]*)", raw))):
+                    body = self.vanilla(f"models/block/{model_name}.json")
+                    body = body.replace(f"minecraft:block/oak_{kind}", tex).replace("minecraft:block/oak_planks", f"{self.id}:block/{set_name}_planks")
+                    self.write(f"models/block/{model_name.replace('oak_', set_name + '_')}.json", json.loads(body))
+                ident = f"{set_name}_{part}"
+                self.variants_from(ident, raw.replace("minecraft:block/oak_", f"{self.id}:block/{set_name}_"))
+                self.block(ident, part, sprite=sprites[kind] if item else None, has_item=item)
+
+    def variants_from(self, ident, text):
+        self.write(f"blockstates/{ident}.json", json.loads(text))
+
     def _swap(self, body, planks, door_top, door_bottom, trapdoor):
         for old, new in (("minecraft:block/oak_planks", planks), ("minecraft:block/oak_door_top", door_top),
                          ("minecraft:block/oak_door_bottom", door_bottom), ("minecraft:block/oak_trapdoor", trapdoor)):

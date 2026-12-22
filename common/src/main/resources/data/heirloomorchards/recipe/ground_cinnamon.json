@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "heirloomorchards:cinnamon_bark",
+  "heirloomorchards:cinnamon_bark",
+  "heirloomorchards:cinnamon_bark",
+  "minecraft:bowl"
+ ],
+ "result": {
+  "id": "heirloomorchards:ground_cinnamon"
+ }
+}

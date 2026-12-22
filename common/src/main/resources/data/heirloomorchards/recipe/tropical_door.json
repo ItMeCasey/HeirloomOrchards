@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "##",
+  "##",
+  "##"
+ ],
+ "key": {
+  "#": "heirloomorchards:tropical_planks"
+ },
+ "result": {
+  "id": "heirloomorchards:tropical_door",
+  "count": 3
+ }
+}

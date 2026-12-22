@@ -33,7 +33,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * game sprinting ({@code /tick sprint}) and short configured times, and it ends on what happens in the world, not on a timer.
  */
 public final class SelfTest {
-    private static final int Y = 200;
+    static final int Y = 200;
     /** Game ticks after which the timed check gives up. */
     private static final int LIMIT = 20000;
     private static int failures;
@@ -66,7 +66,7 @@ public final class SelfTest {
         }
     }
 
-    private static void check(String name, boolean ok) {
+    static void check(String name, boolean ok) {
         if (!ok) {
             failures++;
         }
@@ -77,11 +77,11 @@ public final class SelfTest {
         server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(), line);
     }
 
-    private static Block block(String path) {
+    static Block block(String path) {
         return BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath(ModInfo.ID, path));
     }
 
-    private static void config(String name, Object value) {
+    static void config(String name, Object value) {
         for (ConfigEntry entry : BarelyCoreConfigs.entries(ModInfo.ID)) {
             if (entry.name().endsWith(name)) {
                 if (value == null) {
@@ -95,7 +95,7 @@ public final class SelfTest {
         throw new IllegalStateException("no config value " + name);
     }
 
-    private static List<BlockPos> around(ServerLevel level, BlockPos base, Class<? extends Block> type) {
+    static List<BlockPos> around(ServerLevel level, BlockPos base, Class<? extends Block> type) {
         List<BlockPos> found = new ArrayList<>();
         for (BlockPos pos : BlockPos.betweenClosed(base.offset(-6, 0, -6), base.offset(6, 14, 6))) {
             if (type.isInstance(level.getBlockState(pos).getBlock())) {
@@ -110,9 +110,9 @@ public final class SelfTest {
         ServerLevel level = server.overworld();
         check(Content.BLOCKS.size() + " blocks and " + Content.ITEMS.size() + " items registered",
                 !Content.BLOCKS.isEmpty() && !Content.ITEMS.isEmpty());
-        command(server, "forceload add -16 -64 128 96");
+        command(server, "forceload add -16 -64 160 160");
         // the test world is kept between runs, so last run's trees go first
-        for (BlockPos pos : BlockPos.betweenClosed(new BlockPos(-16, Y - 1, -64), new BlockPos(128, Y + 16, 96))) {
+        for (BlockPos pos : BlockPos.betweenClosed(new BlockPos(-16, Y - 1, -64), new BlockPos(160, Y + 20, 160))) {
             if (!level.getBlockState(pos).isAir()) {
                 level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2 | 16 | 32);
             }
@@ -122,6 +122,7 @@ public final class SelfTest {
         }
         traits(level);
         grafting(level);
+        Later.start(server, level);
         config("saplingChance", 1);
         config("firstRipenDays", 0.05);
         config("regrowDays", 0.05);
@@ -280,6 +281,7 @@ public final class SelfTest {
             check("fruit ripens after its time (tick " + ripe + ")", ripe >= grown + 1199);
             check("picked fruit grows back (" + (again ? age - picked : -1) + " ticks)", again && age - picked >= 1199);
             check("leaves do not decay (" + leaves + " at first)", leaves > 0 && around(level, TIMED, LeavesBlock.class).size() == leaves);
+            Later.end(server, level);
             finish(server);
         }
     }

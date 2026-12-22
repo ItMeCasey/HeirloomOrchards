@@ -9,6 +9,9 @@ public final class NeoForgeEntry {
         Settings.register();
         Content.register();
         OrchardContent.register();
+        Woods.register();
+        Processes.register();
+        Tending.register();
         if (System.getenv("MOD_SELFTEST") != null) {
             try {
                 Class.forName("com.itmecasey.heirloomorchards.neoforge.dev.SelfTest").getMethod("install").invoke(null);

@@ -13,6 +13,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 /** The block entity of saplings and fruit, and the item components that carry stars. */
 public final class OrchardContent {
     public static Supplier<BlockEntityType<TreeBlockEntity>> TREE;
+    public static Supplier<BlockEntityType<StationBlockEntity>> STATION;
     public static Supplier<DataComponentType<Traits>> TRAITS;
     public static Supplier<DataComponentType<Integer>> FLAVOR;
     public static Supplier<DataComponentType<Graft>> GRAFT;
@@ -30,5 +31,10 @@ public final class OrchardContent {
         TREE = BarelyCoreRegistrations.register(ModInfo.ID, Registries.BLOCK_ENTITY_TYPE, "tree",
                 name -> BarelyCoreRegistrations.blockEntityType(TreeBlockEntity::new, Content.BLOCKS.stream().map(Supplier::get)
                         .filter(b -> b instanceof OrchardSaplingBlock || b instanceof FruitBlock).toArray(Block[]::new)));
+        STATION = BarelyCoreRegistrations.register(ModInfo.ID, Registries.BLOCK_ENTITY_TYPE, "station",
+                name -> BarelyCoreRegistrations.blockEntityType(StationBlockEntity::new, Content.BLOCKS.stream().map(Supplier::get)
+                        .filter(b -> b instanceof StationBlock).toArray(Block[]::new)));
+        BarelyCoreRegistrations.register(ModInfo.ID, Registries.FEATURE_TYPE, "wild_tree", name -> WildTreeFeature.CODEC);
+        BarelyCoreRegistrations.register(ModInfo.ID, Registries.CONTEXT_INT_PROVIDER_TYPE, "config", name -> TraderNumber.CODEC);
     }
 }

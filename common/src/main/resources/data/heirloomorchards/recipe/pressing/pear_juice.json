@@ -1,0 +1,9 @@
+{
+ "type": "heirloomorchards:pressing",
+ "ingredient": "heirloomorchards:pear",
+ "count": 2,
+ "container": "minecraft:glass_bottle",
+ "result": {
+  "id": "heirloomorchards:pear_juice"
+ }
+}

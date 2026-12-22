@@ -1,0 +1,9 @@
+{
+ "type": "heirloomorchards:pressing",
+ "ingredient": "heirloomorchards:pear",
+ "count": 4,
+ "container": "heirloomorchards:empty_perry",
+ "result": {
+  "id": "heirloomorchards:perry"
+ }
+}

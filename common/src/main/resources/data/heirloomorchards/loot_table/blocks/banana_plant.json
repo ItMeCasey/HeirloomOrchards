@@ -6,6 +6,15 @@
    "entries": [
     {
      "type": "minecraft:item",
+     "name": "heirloomorchards:banana_sapling"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
      "name": "heirloomorchards:banana_bunch"
     }
    ],

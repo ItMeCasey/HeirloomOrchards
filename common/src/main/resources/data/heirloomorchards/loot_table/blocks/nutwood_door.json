@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "heirloomorchards:nutwood_door",
+     "condition": {
+      "type": "minecraft:match_block",
+      "blocks": "heirloomorchards:nutwood_door",
+      "state": {
+       "half": "lower"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

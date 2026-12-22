@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "##"
+ ],
+ "key": {
+  "#": "heirloomorchards:cinnamon_planks"
+ },
+ "result": {
+  "id": "heirloomorchards:cinnamon_pressure_plate"
+ }
+}

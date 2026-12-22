@@ -1,0 +1,7 @@
+{
+ "type": "heirloomorchards:drying",
+ "ingredient": "heirloomorchards:mango",
+ "result": {
+  "id": "heirloomorchards:dried_mango"
+ }
+}

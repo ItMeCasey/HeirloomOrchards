@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "#  ",
+  "## ",
+  "###"
+ ],
+ "key": {
+  "#": "heirloomorchards:maple_planks"
+ },
+ "result": {
+  "id": "heirloomorchards:maple_stairs",
+  "count": 4
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:stick",
+  "minecraft:stick",
+  "#minecraft:dirt"
+ ],
+ "result": {
+  "id": "heirloomorchards:dwarf_rootstock"
+ }
+}

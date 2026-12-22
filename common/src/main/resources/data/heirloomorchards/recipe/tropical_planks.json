@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  "#heirloomorchards:tropical_logs"
+ ],
+ "result": {
+  "id": "heirloomorchards:tropical_planks",
+  "count": 4
+ }
+}

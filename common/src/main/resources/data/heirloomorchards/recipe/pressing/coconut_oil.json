@@ -1,0 +1,9 @@
+{
+ "type": "heirloomorchards:pressing",
+ "ingredient": "heirloomorchards:coconut",
+ "count": 2,
+ "container": "heirloomorchards:empty_coconut_oil",
+ "result": {
+  "id": "heirloomorchards:coconut_oil"
+ }
+}

@@ -63,6 +63,8 @@ repositories {
 
 dependencies {
     implementation "com.itmecasey:barelycore:${minecraft_version}-neoforge-${barelycore_version}"
+    // optional: only loaded when the mod is installed
+    compileOnly 'com.itmecasey:arceffects:26.3-neoforge-2026.12.3'
     testImplementation platform('org.junit:junit-bom:5.11.4')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'

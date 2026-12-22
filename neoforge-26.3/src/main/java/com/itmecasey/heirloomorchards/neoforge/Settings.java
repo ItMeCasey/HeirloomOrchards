@@ -7,6 +7,7 @@ import java.util.Map;
 import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
 
 /** Every number about tree growth, editable in the config screen. Times are in game days (24000 ticks). */
 public final class Settings {
@@ -29,6 +30,40 @@ public final class Settings {
     public static Supplier<Boolean> climateMatters;
     public static Supplier<Double> wrongClimateFruit;
     public static Supplier<Double> wrongClimateRegrow;
+    public static Supplier<Double> youngDays;
+    public static Supplier<Double> oldDays;
+    public static Supplier<Double> youngRegrow;
+    public static Supplier<Double> oldRegrow;
+    public static Supplier<Double> primeBonusChance;
+    public static Supplier<Integer> oldFlavorStars;
+    public static Supplier<Double> dwarfSize;
+    public static Supplier<Double> giantSize;
+    public static Supplier<Double> dwarfFruit;
+    public static Supplier<Double> giantFruit;
+    public static Supplier<Double> dwarfRipen;
+    public static Supplier<Double> giantRipen;
+    public static Supplier<Double> pruneDays;
+    public static Supplier<Double> pruneBonusChance;
+    public static Supplier<Double> pollinationBonusChance;
+    public static Supplier<Double> beeBonusChance;
+    public static Supplier<Integer> beeRange;
+    public static Supplier<Boolean> blossoms;
+    public static Supplier<Double> pressSeconds;
+    public static Supplier<Double> dryMinutes;
+    public static Supplier<Integer> rackSlots;
+    public static Supplier<Boolean> wildTrees;
+    public static Supplier<Integer> wildRarity;
+    public static Supplier<Integer> ancientRarity;
+    public static Supplier<Integer> ancientStars;
+    public static Supplier<Double> wildAgeDays;
+    public static Supplier<Integer> saplingPrice;
+    public static Supplier<Integer> saplingUses;
+    public static Supplier<Boolean> particles;
+    public static Supplier<Boolean> arcEffects;
+    public static Supplier<Boolean> followSeasons;
+    static final Map<String, Supplier<Double>> SEASON_RIPEN = new java.util.LinkedHashMap<>();
+    static final Map<String, Supplier<Integer>> NUTRITION = new java.util.HashMap<>();
+    static final Map<String, Supplier<Double>> SATURATION = new java.util.HashMap<>();
     private static final Map<Species, Supplier<Double>> MIN = new EnumMap<>(Species.class);
     private static final Map<Species, Supplier<Double>> MAX = new EnumMap<>(Species.class);
 
@@ -62,6 +97,65 @@ public final class Settings {
         builder.push("tapping");
         tapDays = builder.comment("Days a sap tap takes to fill one step; it takes two to fill").define("tapDays", 0.5, 0.01, 100.0);
         builder.pop();
+        builder.push("aging");
+        youngDays = builder.comment("A tree younger than this many days is young").define("youngDays", 10.0, 0.0, 10000.0);
+        oldDays = builder.comment("A tree older than this many days is old").define("oldDays", 60.0, 0.0, 10000.0);
+        youngRegrow = builder.comment("Ripening time multiplier of a young tree").define("youngRegrow", 1.25, 0.1, 10.0);
+        oldRegrow = builder.comment("Ripening time multiplier of an old tree").define("oldRegrow", 1.25, 0.1, 10.0);
+        primeBonusChance = builder.comment("Chance a tree in its prime gives one more fruit at a picking").define("primeBonusChance", 0.25, 0.0, 1.0);
+        oldFlavorStars = builder.comment("Flavor stars an old tree's fruit gains").define("oldFlavorStars", 1, 0, 4);
+        builder.pop();
+        builder.push("sizes");
+        dwarfSize = builder.comment("Size of a tree on a dwarfing rootstock, against a standard one").define("dwarfSize", 0.7, 0.3, 1.0);
+        giantSize = builder.comment("Size of a tree on a giant rootstock").define("giantSize", 1.35, 1.0, 2.0);
+        dwarfFruit = builder.comment("Fruit on a dwarf tree, against a standard one").define("dwarfFruit", 0.5, 0.0, 4.0);
+        giantFruit = builder.comment("Fruit on a giant tree").define("giantFruit", 1.75, 0.0, 4.0);
+        dwarfRipen = builder.comment("Ripening time multiplier of a dwarf tree").define("dwarfRipen", 0.75, 0.1, 10.0);
+        giantRipen = builder.comment("Ripening time multiplier of a giant tree").define("giantRipen", 1.25, 0.1, 10.0);
+        builder.pop();
+        builder.push("tending");
+        pruneDays = builder.comment("Days pruning a trunk lasts").define("pruneDays", 8.0, 0.01, 1000.0);
+        pruneBonusChance = builder.comment("Chance a pruned tree gives one more fruit at a picking").define("pruneBonusChance", 0.5, 0.0, 1.0);
+        pollinationBonusChance = builder.comment("Chance a tree with a partner near gives one more fruit at a picking").define("pollinationBonusChance", 0.25, 0.0, 1.0);
+        beeBonusChance = builder.comment("Chance a tree with a bee hive or nest near gives one more fruit at a picking").define("beeBonusChance", 0.25, 0.0, 1.0);
+        beeRange = builder.comment("How near the hive must be, in blocks").define("beeRange", 8, 1, 24);
+        blossoms = builder.comment("Whether leaves over unripe fruit show blossoms").define("blossoms", true);
+        builder.pop();
+        builder.push("processing");
+        pressSeconds = builder.comment("Seconds the fruit press takes for one batch").define("pressSeconds", 10.0, 0.05, 3600.0);
+        dryMinutes = builder.comment("Minutes a piece takes to dry on the rack").define("dryMinutes", 5.0, 0.001, 1000.0);
+        rackSlots = builder.comment("Pieces one drying rack holds").define("rackSlots", 6, 1, 6);
+        builder.pop();
+        builder.push("world");
+        wildTrees = builder.comment("Whether new chunks grow wild and ancient orchard trees").define("wildTrees", true);
+        wildRarity = builder.comment("A wild tree is tried in one of this many chunks").define("wildRarity", 60, 1, 100000);
+        ancientRarity = builder.comment("An ancient tree is tried in one of this many chunks").define("ancientRarity", 700, 1, 100000);
+        ancientStars = builder.comment("Fewest stars of an ancient tree's traits").define("ancientStars", 3, 1, 5);
+        wildAgeDays = builder.comment("Age in days a wild tree starts at; an ancient one starts past oldDays").define("wildAgeDays", 20.0, 0.0, 10000.0);
+        builder.pop();
+        builder.push("trader");
+        saplingPrice = builder.comment("Emeralds the wandering trader asks for a sapling").define("saplingPrice", 5, 1, 64);
+        saplingUses = builder.comment("Saplings the trader sells of one kind").define("saplingUses", 4, 1, 64);
+        builder.pop();
+        builder.push("visuals");
+        particles = builder.comment("Whether the press, rack, taps and shaken trees show particles").define("particles", true);
+        arcEffects = builder.comment("Use Arc Effects for those, when it is installed").define("arcEffects", true);
+        builder.pop();
+        builder.push("seasons");
+        followSeasons = builder.comment("Follow Serene Seasons' seasons when it is installed").define("followSeasons", true);
+        for (String season : new String[] {"spring", "summer", "autumn", "winter"}) {
+            SEASON_RIPEN.put(season, builder.comment("Ripening time multiplier in " + season)
+                    .define(season + "Ripen", season.equals("winter") ? 2.0 : 1.0, 0.1, 10.0));
+        }
+        builder.pop();
+        builder.push("food");
+        for (Foods.Food food : Foods.ALL) {
+            builder.push(food.id());
+            NUTRITION.put(food.id(), builder.comment("Hunger it restores, in half drumsticks").define(food.id() + "Hunger", food.nutrition(), 0, 20));
+            SATURATION.put(food.id(), builder.comment("Saturation it restores").define(food.id() + "Saturation", (double) food.saturation(), 0.0, 40.0));
+            builder.pop();
+        }
+        builder.pop();
         builder.push("climate");
         climateMatters = builder.comment("Whether a tree in the wrong climate does worse").define("climateMatters", true);
         wrongClimateFruit = builder.comment("Share of the fruit a tree bears in the wrong climate").define("wrongClimateFruit", 0.5, 0.0, 1.0);
@@ -78,7 +172,7 @@ public final class Settings {
         builder.register();
     }
 
-    public static boolean likesClimate(Species species, Level level, BlockPos pos) {
+    public static boolean likesClimate(Species species, LevelReader level, BlockPos pos) {
         if (!climateMatters.get()) {
             return true;
         }
@@ -104,6 +198,6 @@ public final class Settings {
     /** Ripening time at a place: quicker with speed, slower in the wrong climate. */
     static int ripenTicks(double days, Species species, Traits traits, Level level, BlockPos pos) {
         double climate = likesClimate(species, level, pos) ? 1 : 1 + (wrongClimateRegrow.get() - 1) * penalty(traits);
-        return ticks(days * climate * speedFactor(traits));
+        return ticks(days * climate * speedFactor(traits) * Seasons.ripenFactor(level));
     }
 }

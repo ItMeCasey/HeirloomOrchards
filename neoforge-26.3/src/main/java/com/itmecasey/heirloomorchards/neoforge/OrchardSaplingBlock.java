@@ -20,6 +20,12 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.BlockHitResult;
 
 /** A sapling that grows like a vanilla one: in light, on random ticks, hurried by bone meal. The long wait is the fruit's. */
 public final class OrchardSaplingBlock extends VegetationBlock implements BonemealableBlock, EntityBlock {
@@ -66,11 +72,34 @@ public final class OrchardSaplingBlock extends VegetationBlock implements Boneme
         }
     }
 
+    /** A rootstock makes the tree this sapling becomes dwarf or giant. A banana plant takes none. */
+    @Override
+    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+            InteractionHand hand, BlockHitResult hit) {
+        int size = stack.is(Content.item("dwarf_rootstock")) ? TreeBlockEntity.DWARF
+                : stack.is(Content.item("giant_rootstock")) ? TreeBlockEntity.GIANT : TreeBlockEntity.STANDARD;
+        if (size == TreeBlockEntity.STANDARD || species == Species.BANANA) {
+            return super.useItemOn(stack, state, level, pos, player, hand, hit);
+        }
+        if (level.getBlockEntity(pos) instanceof TreeBlockEntity entity) {
+            if (entity.size() != TreeBlockEntity.STANDARD) {
+                return InteractionResult.FAIL;
+            }
+            entity.grown(TreeBlockEntity.UNKNOWN, size);
+            stack.consume(1, player);
+            level.playSound(null, pos, SoundEvents.AXE_STRIP.value(), SoundSource.BLOCKS, 0.8F, 1.1F);
+        }
+        return InteractionResult.SUCCESS;
+    }
+
     @Override
     protected List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
         List<ItemStack> drops = super.getDrops(state, params);
         if (params.getOptionalParameter(LootContextParams.BLOCK_ENTITY) instanceof TreeBlockEntity entity) {
             drops.forEach(entity.traits()::sapling);
+            if (entity.size() != TreeBlockEntity.STANDARD) {
+                drops.add(new ItemStack(Content.item(entity.size() == TreeBlockEntity.DWARF ? "dwarf_rootstock" : "giant_rootstock")));
+            }
         }
         return drops;
     }

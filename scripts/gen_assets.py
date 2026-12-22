@@ -7,6 +7,9 @@ m = Mod("heirloomorchards", "Heirloom Orchards")
 TREES = ("apple pear plum peach apricot cherry orange lemon lime grapefruit fig pomegranate persimmon mulberry olive avocado mango "
          "banana coconut date walnut almond hazelnut pecan chestnut pistachio cacao coffee cinnamon maple rubber carob").split()
 SETS = "pomewood stonefruit citrus nutwood orchardwood tropical palm maple cinnamon rubberwood".split()
+# dark and light of each wood, as art/scripts/vanilla_shapes.py has them
+COLORS = dict(zip(SETS, (("4a302c", "d8a491"), ("321410", "c06c50"), ("5a4820", "ead58a"), ("1c120c", "8a684a"), ("32300f", "bfa95c"),
+                         ("4a220c", "e8a860"), ("4a3a1e", "d8c48c"), ("6a5034", "f0dcb4"), ("2a0a04", "a84430"), ("34302a", "c0b29c"))))
 
 for s in SETS:
     d = f"wood/{s}"
@@ -15,8 +18,13 @@ for s in SETS:
     m.pillar(f"ancient_{s}_log", f"{d}/ancient_bark.png", f"{d}/log_top.png")
     m.cube(f"{s}_planks", f"{d}/planks.png")
     m.wood_parts(s, {k: f"{d}/{k}.png" for k in ("door_top", "door_bottom", "trapdoor")}, {"door": f"items/wood/{s}_door.png"})
-    for kind in ("sign", "hanging_sign", "boat", "chest_boat"):
+    m.signs(s, COLORS[s], {k: f"items/wood/{s}_{k}.png" for k in ("sign", "hanging_sign")})
+    for kind in ("boat", "chest_boat"):
         m.item(f"{s}_{kind}", f"items/wood/{s}_{kind}.png")
+        m.texture(f"entity/{s}_{kind}.png", f"entity/{kind}/{s}")
+        m.lang[f"entity.{m.id}.{s}_{kind}"] = f"{s.title()} {'Boat with Chest' if kind == 'chest_boat' else 'Boat'}"
+    for kind in ("sign", "hanging_sign"):
+        m.texture(f"entity/{s}_{kind}_gui.png", f"gui/{kind}s/{s}")
 
 for t in TREES:
     m.cross(f"{t}_sapling", f"saplings/{t}_sapling.png")
@@ -59,7 +67,9 @@ def station(ident, names, sprite=None):
 
 
 station("fruit_press", ["press_empty", "press_loaded", "press_pressing"])
+m.blocks[-1]["type"] = "press"
 station("drying_rack", ["drying_rack_empty", "drying_rack_fresh", "drying_rack_dried"])
+m.blocks[-1]["type"] = "rack"
 station("sap_tap", ["sap_tap_empty", "sap_tap_half", "sap_tap_full"], sprite="items/processed/sap_tap.png")
 m.blocks[-1]["type"] = "sap_tap"
 m.variants("sap_tap", {f"facing={facing},stage={i}": {"model": f"{m.id}:block/{n}", **({"y": y} if y else {})}
@@ -75,58 +85,9 @@ m.staged("banana_plant", [f"{m.id}:block/banana_plant_unripe", full])
 m.blocks[-1]["type"] = "fruit"
 
 taken = {b["id"] for b in m.blocks}
-for folder, prefix in (("items/harvest", ""), ("items/processed", ""), ("items/empty", "")):
+for folder, prefix in (("items/empty", ""), ("items/harvest", ""), ("items/processed", "")):
     for png in sorted((ART / folder).glob("*.png")):
         if png.stem not in taken:
             m.item(png.stem, f"{folder}/{png.name}")
-# drops and tags
-DATA = ART.parent / "common/src/main/resources/data"
-
-
-def data(path, value):
-    target = DATA / path
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(json.dumps(value, indent=1) + "\n", encoding="utf-8")
-
-
-def drop(name, **extra):
-    return {"type": "minecraft:item", "name": name, **extra}
-
-
-def loot(ident, *entries, condition=None):
-    pool = {"rolls": 1, "entries": list(entries)}
-    if condition:
-        pool["condition"] = condition
-    data(f"{m.id}/loot_table/blocks/{ident}.json", {"type": "minecraft:block", "pools": [pool]})
-
-
-ITEM_OF = {"apple_red": "minecraft:apple", "apple_green": "green_apple", "apple_yellow": "yellow_apple", "apple_russet": "russet_apple",
-           "apple_crab": "crab_apple", "chestnut": "chestnut_burr", "cacao": "minecraft:cocoa_beans", "coffee": "coffee_cherry",
-           "banana": "banana_bunch", "carob": "carob_pod"}
-loot("sap_tap", drop(f"{m.id}:sap_tap"))
-logs = []
-for b in m.blocks:
-    ident = b["id"]
-    if b["type"] == "pillar":
-        logs.append(f"{m.id}:{ident}")
-        loot(ident, drop(f"{m.id}:{ident}"))
-    elif b["type"] == "sapling":
-        loot(ident, drop(f"{m.id}:{ident}"))
-    elif b["type"] == "fruit":
-        fruit = "banana" if ident == "banana_plant" else ident[len("hanging_"):]
-        item = ITEM_OF.get(fruit, fruit)
-        ripe = {"type": "minecraft:match_block", "blocks": f"{m.id}:{ident}", "state": {"stage": "1"}}
-        loot(ident, drop(item if ":" in item else f"{m.id}:{item}"), condition=ripe)
-for t in TREES:
-    if t == "banana":
-        continue
-    for ident in (f"{t}_leaves", f"{t}_blossom_leaves"):
-        shear = {"type": "minecraft:any_of", "terms": ["minecraft:tool/can_shear", "minecraft:tool/can_silk_touch"]}
-        sapling = drop(f"{m.id}:{t}_sapling", condition={"type": "minecraft:table_bonus", "enchantment": "minecraft:fortune",
-                                                         "chances": [0.05, 0.0625, 0.083333336, 0.1]})
-        loot(ident, {"type": "minecraft:alternatives", "children": [drop(f"{m.id}:{ident}", condition=shear), sapling]})
-data("minecraft/tags/block/logs.json", {"values": logs})
-data("minecraft/tags/block/leaves.json", {"values": [f"{m.id}:{b['id']}" for b in m.blocks if b["type"] == "leaves"]})
-for trait in ("yield", "speed", "flavor", "hardiness"):
-    m.lang[f"trait.{m.id}.{trait}"] = f"{trait.title()} %s"
+exec((ART.parent / "scripts/gen_data.py").read_text(encoding="utf-8"))
 m.finish()

@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "###",
+  "###"
+ ],
+ "key": {
+  "#": "heirloomorchards:palm_planks"
+ },
+ "result": {
+  "id": "heirloomorchards:palm_trapdoor",
+  "count": 2
+ }
+}

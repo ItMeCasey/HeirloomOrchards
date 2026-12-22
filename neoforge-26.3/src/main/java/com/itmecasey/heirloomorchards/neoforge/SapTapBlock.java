@@ -106,6 +106,7 @@ public final class SapTapBlock extends Block {
 
     private void emptied(ServerLevel level, BlockPos pos, BlockState state) {
         level.playSound(null, pos, SoundEvents.BUCKET_FILL, SoundSource.BLOCKS, 1.0F, 1.0F);
+        Visuals.tapped(level, pos);
         level.setBlock(pos, state.setValue(STAGE, 0), 3);
         level.scheduleTick(pos, this, Settings.ticks(Settings.tapDays.get()));
     }

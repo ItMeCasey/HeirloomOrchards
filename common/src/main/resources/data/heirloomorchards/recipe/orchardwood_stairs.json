@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "#  ",
+  "## ",
+  "###"
+ ],
+ "key": {
+  "#": "heirloomorchards:orchardwood_planks"
+ },
+ "result": {
+  "id": "heirloomorchards:orchardwood_stairs",
+  "count": 4
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "#  ",
+  "## ",
+  "###"
+ ],
+ "key": {
+  "#": "heirloomorchards:rubberwood_planks"
+ },
+ "result": {
+  "id": "heirloomorchards:rubberwood_stairs",
+  "count": 4
+ }
+}

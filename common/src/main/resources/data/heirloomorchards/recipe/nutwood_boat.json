@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "# #",
+  "###"
+ ],
+ "key": {
+  "#": "heirloomorchards:nutwood_planks"
+ },
+ "result": {
+  "id": "heirloomorchards:nutwood_boat"
+ }
+}

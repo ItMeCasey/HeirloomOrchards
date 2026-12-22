@@ -1,0 +1,9 @@
+{
+ "type": "heirloomorchards:pressing",
+ "ingredient": "heirloomorchards:shelled_almond",
+ "count": 4,
+ "container": "heirloomorchards:empty_olive_oil",
+ "result": {
+  "id": "heirloomorchards:almond_oil"
+ }
+}
