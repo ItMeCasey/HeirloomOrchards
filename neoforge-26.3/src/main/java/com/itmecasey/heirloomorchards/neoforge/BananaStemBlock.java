@@ -23,8 +23,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * the whole plant down. Using it picks the bunch at the top, which may be out of reach.
  */
 public final class BananaStemBlock extends Block {
-    private static final VoxelShape SHAPE = Block.column(8.0, 0.0, 16.0);
-
     public BananaStemBlock(Properties properties) {
         super(properties);
     }
@@ -35,7 +33,7 @@ public final class BananaStemBlock extends Block {
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return SHAPE;
+        return ModelShapes.outline(state);
     }
 
     @Override

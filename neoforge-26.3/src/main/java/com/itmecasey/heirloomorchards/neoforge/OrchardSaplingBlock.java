@@ -33,6 +33,8 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** A sapling that grows like a vanilla one: in light, on random ticks, hurried by bone meal. The long wait is the fruit's. */
 public final class OrchardSaplingBlock extends VegetationBlock implements BonemealableBlock, EntityBlock {
@@ -53,6 +55,11 @@ public final class OrchardSaplingBlock extends VegetationBlock implements Boneme
     protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
         return super.mayPlaceOn(state, level, pos) || species.shape == Species.Shape.PALM && state.is(BlockTags.SAND)
                 || state.is(Blocks.RED_SAND) && defaultBlockState().is(RED_SAND_SAPLINGS);
+    }
+
+    @Override
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return ModelShapes.outline(state);
     }
 
     @Override

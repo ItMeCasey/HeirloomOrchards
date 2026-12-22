@@ -20,10 +20,12 @@ def B(a,b,t): return (a,b,t)
 press=[B([0,0,0],[16,2,16],"dark"),B([1,2,1],[3,16,3],"frame"),B([13,2,1],[15,16,3],"frame"),B([1,2,13],[3,16,15],"frame"),B([13,2,13],[15,16,15],"frame"),
  B([0,13,6],[16,15,10],"wood"),B([3,2,3],[13,3,13],"wood"),B([3,3,3],[4,8,13],"frame"),B([12,3,3],[13,8,13],"frame"),B([4,3,3],[12,8,4],"frame"),B([4,3,12],[12,8,13],"frame"),
  B([3,4,2.8],[13,5,3],"iron"),B([3,7,2.8],[13,8,3],"iron")]
-def screw(y): return [B([4,y,4],[12,y+1.5,12],"wood"),B([7,y+1.5,7],[9,16,9],"iron"),B([3,15,7.5],[13,16,8.5],"iron")]
+# the screw ends inside the handle, clear of the top of the beam
+def screw(y): return [B([4,y,4],[12,y+1.5,12],"wood"),B([7,y+1.5,7],[9,15.5,9],"iron"),B([3,15,7.5],[13,16,8.5],"iron")]
 rack=[B([0,0,0],[2,16,2],"frame"),B([14,0,0],[16,16,2],"frame"),B([0,0,14],[2,16,16],"frame"),B([14,0,14],[16,16,16],"frame")]
 for y in (5,12):
-    rack+=[B([0,y,0],[16,1+y,2],"wood"),B([0,y,14],[16,1+y,16],"wood")]+[B([x,y+1,1],[x+1,y+1.5,15],"dark") for x in range(2,14,3)]
+    # rails run between the posts, so no two faces share a plane
+    rack+=[B([2,y,0],[14,1+y,2],"wood"),B([2,y,14],[14,1+y,16],"wood")]+[B([x,y+1,1],[x+1,y+1.5,15],"dark") for x in range(2,14,3)]
 def slices(t): return [B([x,y+1.5,z],[x+3,y+2.5,z+3],t) for y in (5,12) for x in (2.5,6.5,10.5) for z in (3,9.5)]
 tap=[B([7,11,0],[9,12.5,5],"iron"),B([7.5,9.5,4],[8.5,11,5],"iron")]
 def bucket(level):

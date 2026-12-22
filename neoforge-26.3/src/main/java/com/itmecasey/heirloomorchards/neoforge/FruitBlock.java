@@ -34,6 +34,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
@@ -43,8 +44,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public final class FruitBlock extends Block implements BonemealableBlock, EntityBlock {
     public static final int RIPE = 3;
     public static final IntegerProperty STAGE = IntegerProperty.create("stage", 0, RIPE);
-    private static final VoxelShape HANGING = Block.column(8.0, 4.0, 16.0);
-    private static final VoxelShape PLANT = Block.column(14.0, 0.0, 16.0);
     public final Species species;
     public final Species.Fruit fruit;
 
@@ -66,7 +65,13 @@ public final class FruitBlock extends Block implements BonemealableBlock, Entity
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return plant() ? PLANT : HANGING;
+        return ModelShapes.outline(state);
+    }
+
+    /** Hanging fruit is walked through, as before; the banana plant's stalk is as solid as the stem under it. */
+    @Override
+    protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return plant() ? ModelShapes.solid(state) : Shapes.empty();
     }
 
     @Override

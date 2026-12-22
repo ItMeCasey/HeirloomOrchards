@@ -35,7 +35,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public final class SapTapBlock extends Block implements EntityBlock {
     public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
     public static final IntegerProperty STAGE = IntegerProperty.create("stage", 0, 2);
-    private static final VoxelShape SHAPE = Block.column(10.0, 0.0, 16.0);
 
     public SapTapBlock(Properties properties) {
         super(properties);
@@ -49,7 +48,7 @@ public final class SapTapBlock extends Block implements EntityBlock {
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return SHAPE;
+        return ModelShapes.outline(state);
     }
 
     @Override

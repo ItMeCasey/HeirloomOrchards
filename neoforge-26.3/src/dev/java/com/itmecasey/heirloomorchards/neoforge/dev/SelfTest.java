@@ -118,6 +118,7 @@ public final class SelfTest {
         check(Content.BLOCKS.size() + " blocks and " + Content.ITEMS.size() + " items registered",
                 !Content.BLOCKS.isEmpty() && !Content.ITEMS.isEmpty());
         sounds();
+        ShapeChecks.run();
         command(server, "forceload add -16 -64 160 160");
         // the test world is kept between runs, so last run's trees go first
         for (BlockPos pos : BlockPos.betweenClosed(new BlockPos(-16, Y - 1, -64), new BlockPos(160, Y + 20, 160))) {

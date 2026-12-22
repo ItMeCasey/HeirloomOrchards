@@ -6,10 +6,30 @@ import shutil
 import zipfile
 from pathlib import Path
 
+from check_zfight import separate
+
 ROOT = Path(__file__).resolve().parent.parent
 ART = ROOT / "art"
 JAR = Path.home() / ".gradle/caches/fabric-loom/26.3/minecraft-client.jar"
+# the blocks whose outline is not vanilla's: theirs comes from their own models, in shapes.json
+SHAPED = ("press", "rack", "sap_tap", "fruit", "sapling", "banana_stem")
+# how far an outline may leave its block; the server turns down a click farther than this from the block's middle
+REACH = (-8, 24)
 WOOD_PARTS = ("stairs", "slab", "fence", "fence_gate", "button", "pressure_plate", "door", "trapdoor")
+
+
+def boxes(elements, turn, reach):
+    """Model elements as [x0, y0, z0, x1, y1, z1] sixteenths, turned as a blockstate's y turns the model."""
+    out = []
+    for element in elements:
+        low, high = list(element["from"]), list(element["to"])
+        for _ in range(turn // 90):
+            low, high = [16 - high[2], low[1], low[0]], [16 - low[2], high[1], high[0]]
+        # to a tenth, which undoes the nudges that keep faces from clashing
+        box = [round(min(max(v, reach[0]), reach[1]), 1) for v in low + high]
+        if all(box[i + 3] > box[i] for i in range(3)) and box not in out:
+            out.append(box)
+    return out
 
 
 class Mod:
@@ -24,6 +44,8 @@ class Mod:
     def write(self, path, data):
         target = self.out / path
         target.parent.mkdir(parents=True, exist_ok=True)
+        if path.startswith("models/") and "elements" in data:
+            separate(data["elements"])
         target.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
 
     def texture(self, source, name):
@@ -158,7 +180,44 @@ class Mod:
             body = body.replace(f'"{old}"', f'"{new}"')
         return body
 
+    def read(self, ident, folder):
+        """One of the written files, by resource id."""
+        return json.loads((self.out / folder / f"{ident.split(':')[1]}.json").read_text(encoding="utf-8"))
+
+    def shapes(self):
+        """Every shaped block's boxes for each blockstate variant, taken from the model that variant shows."""
+        shapes = {}
+        for block in self.blocks:
+            if block["type"] not in SHAPED:
+                continue
+            variants = self.read(f"{self.id}:{block['id']}", "blockstates")["variants"]
+            states = shapes[block["id"]] = {}
+            for key, variant in variants.items():
+                model = self.read(variant["model"], "models")
+                if block["type"] == "sapling":
+                    states[key] = [self.plant_box(model["textures"]["cross"])]
+                    continue
+                # flat or tilted elements are the banana's blades, which nothing bumps into or points at
+                solid = [e for e in model["elements"] if "rotation" not in e]
+                states[key] = boxes(solid, variant.get("y", 0), REACH)
+                if block["id"] == "banana_plant":
+                    # only the stalk through the middle of the crown is solid
+                    stalk = [e for e in solid if all(f["texture"] == "#stem" for f in e["faces"].values())
+                             and all(e["from"][i] <= 8 <= e["to"][i] for i in (0, 2))]
+                    shapes.setdefault("banana_plant#collision", {})[key] = boxes(stalk, 0, REACH)
+        return shapes
+
+    def plant_box(self, texture):
+        """The box around what a cross model draws: its two planes reach 0.9 of a sixteenth for each sixteenth of texture."""
+        from PIL import Image
+        image = Image.open(self.out / f"textures/{texture.split(':')[1]}.png").convert("RGBA")
+        left, top, right, bottom = image.getchannel("A").point(lambda a: 255 if a > 127 else 0).getbbox()
+        scale = 16 / image.width
+        half = round(max(abs(left * scale - 8), abs(right * scale - 8)) * .9, 1)
+        return [8 - half, round(16 - bottom * scale, 1), 8 - half, 8 + half, round(16 - top * scale, 1), 8 + half]
+
     def finish(self):
+        self.write("shapes.json", self.shapes())
         self.write("lang/en_us.json", dict(sorted(self.lang.items())))
         self.write("content.json", {"blocks": self.blocks, "items": self.items})
         ids = [b["id"] for b in self.blocks] + self.items
