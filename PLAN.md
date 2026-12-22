@@ -15,6 +15,11 @@ Fruit and nut trees with inherited traits, grafting, pollination, aging and size
 ## How it plays
 Plant a sapling, wait 4 to 5 days for first fruit, pick visible fruit. Graft related fruit, up to 3 per tree. Wrong climate yields less. Traits: Yield, Speed, Flavor, Hardiness. Press and rack work in the world with no screen.
 
+Decided 2026-12-22:
+- Traits show as 1 to 5 stars. They rise by pollination between good trees (better seeds and cuttings) and by grafting.
+- Grafting: knife on a grown tree; a cutting from a related tree always takes and needs time to fruit.
+- Harvest: fruit regrows every few days; climate affects yield. No seasons by default, built so seasons can be added later, and following a seasons mod (such as Serene Seasons) when one is installed. Season behavior is always configurable.
+
 ## First iteration
 Tonight: project scaffold with blocks and items registered with their art. No mechanics.
 
