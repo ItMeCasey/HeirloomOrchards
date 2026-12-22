@@ -122,7 +122,7 @@ public final class FruitBlock extends Block implements BonemealableBlock, Entity
                 server.playSound(null, pos, SoundEvents.SHEEP_SHEAR, SoundSource.BLOCKS, 0.8F, 1.3F);
             } else if (graft(server, pos, graft, stack.getOrDefault(OrchardContent.TRAITS.get(), Traits.WILD))) {
                 stack.consume(1, player);
-                server.playSound(null, pos, SoundEvents.AXE_STRIP, SoundSource.BLOCKS, 0.8F, 1.3F);
+                server.playSound(null, pos, SoundEvents.AXE_STRIP.value(), SoundSource.BLOCKS, 0.8F, 1.3F);
             } else {
                 return InteractionResult.FAIL;
             }
