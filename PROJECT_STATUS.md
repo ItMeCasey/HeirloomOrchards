@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-22
-Summary: Scaffold on NeoForge 26.3 registers every block and item; trees grow from saplings and fruit can be picked and regrows.
+Summary: Every planned feature is built on NeoForge 26.3 and self tested on the server; Casey has not played it yet, and release work is left.
 Spend: none
 
 ## Design
@@ -24,8 +24,9 @@ Spend: none
 - [x] Traits and pollination, self tested (w:3)
 - [x] Harvesting sap, bark and resin, self tested (w:2)
 - [x] Grafting, self tested (w:2)
-- [ ] Aging and sizes (w:2)
-- [ ] Press, drying rack and tools (w:3)
-- [ ] World generation and sapling sources (w:3)
-- [ ] Recipe viewers, ModJS and KubeJS (w:4)
+- [x] Aging and sizes, self tested (w:2)
+- [x] Press, drying rack, nut cracker, shears and shaking, self tested (w:3)
+- [x] Wild and ancient trees, wandering trader saplings, self tested (w:3)
+- [x] Crafting, cooking and processing recipes, wood signs and boats, self tested (w:3)
+- [x] BEI, JEI and REI pages, SMWTI lines, ModJS global and KubeJS helper, checked in a dev client and self test (w:4)
 - [ ] Wiki, listing and release (w:2)

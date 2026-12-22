@@ -4,6 +4,10 @@ import com.itmecasey.barelycore.api.client.BarelyCoreClient;
 import com.itmecasey.barelycore.api.config.BarelyCoreConfigs;
 import com.itmecasey.barelycore.api.config.ConfigEntry;
 import com.itmecasey.heirloomorchards.ModInfo;
+import com.itmecasey.heirloomorchards.neoforge.StationBlockEntity;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.ItemStack;
 import java.io.IOException;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
@@ -48,7 +52,7 @@ public final class OrchardTour {
             return;
         }
         var server = mc.getSingleplayerServer();
-        if (mc.level == null || mc.player == null || mc.gui.screen() != null || server == null) {
+        if (mc.level == null || mc.player == null || mc.gui.screen() != null && step < 8 || server == null) {
             return;
         }
         ticks++;
@@ -100,6 +104,45 @@ public final class OrchardTour {
             }
             case 5 -> {
                 if (ticks > 2) {
+                    setUp();
+                    next();
+                }
+            }
+            case 6 -> {
+                if (ticks > 60 && mc.levelRenderer.hasRenderedAllSections()) {
+                    shot(mc, "blocks");
+                    next();
+                }
+            }
+            case 7 -> {
+                if (ticks > 10) {
+                    for (String category : new String[] {"pressing"}) {
+                        open(category);
+                    }
+                    next();
+                }
+            }
+            case 8 -> {
+                if (ticks > 40) {
+                    System.out.println("ORCHARD-TOUR screen " + (mc.gui.screen() == null ? "none" : mc.gui.screen().getClass().getName()));
+                    shot(mc, "viewer_" + System.getProperty("orchardViewer", System.getenv("ORCHARD_VIEWER")));
+                    next();
+                }
+            }
+            case 9 -> {
+                if (ticks > 5) {
+                    lookAtRack(mc);
+                    next();
+                }
+            }
+            case 10 -> {
+                if (ticks > 60) {
+                    shot(mc, "looking_at_rack");
+                    next();
+                }
+            }
+            case 11 -> {
+                if (ticks > 5) {
                     days(null);
                     System.out.println("ORCHARD-TOUR DONE");
                     mc.stop();
@@ -108,6 +151,61 @@ public final class OrchardTour {
             }
             default -> {
             }
+        }
+    }
+
+    /** Shows the HUD and looks at a filled drying rack, so an installed tooltip mod draws its lines. */
+    private static void lookAtRack(Minecraft mc) {
+        mc.gui.setScreen(null);
+        mc.gui.hud.toggle();
+        var server = mc.getSingleplayerServer();
+        BlockPos rack = new BlockPos(0, y, -8);
+        server.execute(() -> {
+            var level = server.overworld();
+            level.setBlockAndUpdate(rack, BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath(ModInfo.ID, "drying_rack"))
+                    .defaultBlockState());
+            ((StationBlockEntity) level.getBlockEntity(rack)).put(level, null,
+                    new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath(ModInfo.ID, "plum")), 3));
+        });
+        run("tp @p 0.5 " + y + " -9.7 0 32");
+    }
+
+    private static void setUp() {
+        int z = -4;
+        run("tp @p 0 " + y + " -11 0 6",
+                "fill -8 " + y + " -6 8 " + (y + 5) + " -2 air",
+                "setblock -6 " + y + " " + z + " heirloomorchards:fruit_press[stage=1]",
+                "setblock -5 " + y + " " + z + " heirloomorchards:drying_rack[stage=2]",
+                "setblock -3 " + y + " " + z + " heirloomorchards:pomewood_sign[rotation=8]{front_text:{messages:['Pome','wood','','']}}",
+                "setblock -1 " + y + " " + z + " heirloomorchards:citrus_sign[rotation=8]",
+                "setblock 1 " + (y + 3) + " " + z + " stone",
+                "setblock 1 " + (y + 2) + " " + z + " heirloomorchards:stonefruit_hanging_sign[rotation=8]",
+                "setblock 3 " + y + " " + z + " heirloomorchards:maple_log",
+                "setblock 3 " + y + " " + (z - 1) + " heirloomorchards:sap_tap[facing=south,stage=2]",
+                "summon heirloomorchards:pomewood_boat 5 " + y + " " + z,
+                "summon heirloomorchards:palm_chest_boat 7 " + y + " " + z,
+                "give @p heirloomorchards:apple_juice", "give @p heirloomorchards:pomewood_sign",
+                "give @p heirloomorchards:pruning_shears", "give @p heirloomorchards:empty_apple_cider");
+    }
+
+    /** Opens a press page in whichever viewer is installed, through its own call. */
+    private static void open(String category) {
+        String viewer = System.getenv("ORCHARD_VIEWER");
+        try {
+            String plugin = "com.itmecasey.heirloomorchards.neoforge.compat.";
+            if ("jei".equals(viewer)) {
+                Class.forName(plugin + "OrchardJeiPlugin").getMethod("show", String.class).invoke(null, category);
+            } else if ("rei".equals(viewer)) {
+                Class.forName(plugin + "OrchardReiPlugin").getMethod("show", String.class).invoke(null, category);
+            } else if ("bei".equals(viewer)) {
+                // BEI draws its recipe popup over an open inventory
+                Minecraft mc = Minecraft.getInstance();
+                mc.gui.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(mc.player));
+                Class.forName("com.itmecasey.bei.client.ViewerFacade").getMethod("showCategories", java.util.List.class)
+                        .invoke(null, java.util.List.of("heirloomorchards:" + category));
+            }
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            System.out.println("ORCHARD-TOUR could not open " + viewer + ": " + e + " " + e.getCause());
         }
     }
 

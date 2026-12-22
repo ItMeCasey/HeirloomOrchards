@@ -30,6 +30,11 @@ public class OrchardReiPlugin implements REIClientPlugin {
         return CategoryIdentifier.of(Pages.category(name));
     }
 
+    /** For the dev check: opens a category's pages. */
+    public static void show(String name) {
+        me.shedaniel.rei.api.client.view.ViewSearchBuilder.builder().addCategory(id(name)).open();
+    }
+
     @Override
     public void registerCategories(CategoryRegistry registry) {
         for (String name : Pages.CATEGORIES) {

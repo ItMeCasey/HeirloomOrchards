@@ -20,6 +20,23 @@ Decided 2026-12-22:
 - Grafting: knife on a grown tree; a cutting from a related tree always takes and needs time to fruit.
 - Harvest: fruit regrows every few days; climate affects yield. No seasons by default, built so seasons can be added later, and following a seasons mod (such as Serene Seasons) when one is installed. Season behavior is always configurable.
 
+## How the first release works (decided while building, 2026-12-22)
+
+- Age: a tree is young for 10 days and old after 60. Young and old trees regrow fruit 25% slower; a tree in its prime may give one more fruit; old trees' fruit has one more flavor star.
+- Sizes: right click a sapling with a dwarf or giant rootstock before it grows (not bananas). Dwarf trees are smaller, bear half as much and ripen sooner; giant trees are bigger, bear more and ripen slower.
+- Pruning shears: on leaves they clip them away; on the trunk they prune the tree, which can give extra fruit for 8 days.
+- Shaking: sneak and use an empty hand on a trunk to drop every ripe fruit.
+- Pollination partners and bees near the tree can each add fruit.
+- Press: put fruit or seeds in, then the empty container if the recipe needs one. Rack: put fruit in and wait. An empty hand takes things back. No screen.
+- Juice comes from apples in an empty apple juice bottle and cider in an empty cider bottle; the other containers work the same way.
+- Nut cracker: a crafting tool that stays in the grid. Maple syrup: sap bucket and fuel in the crafting grid.
+- Wild trees grow in matching biomes (rarity configurable); ancient trees are rare, gnarled, giant and well bred. No new biomes.
+- The wandering trader can sell any sapling; price and stock are config options.
+- Seasons: with Serene Seasons installed, ripening speed follows the season (winter is slower). Not checked against Serene Seasons itself.
+- Arc Effects replaces the press, rack, tap and shake particles when installed.
+- There is no EMI build for NeoForge 26.3.
+- KubeJS has no NeoForge 26.3 build: recipes and drops are datapack JSON, and a helper script exposes the same object if KubeJS is installed.
+
 ## First iteration
 Tonight: project scaffold with blocks and items registered with their art. No mechanics.
 
@@ -49,6 +66,6 @@ Detailed 32px textures on normal blocks; vanilla shapes for anything vanilla alr
 
 ## Compatibility (required for the first release)
 
-- [ ] BEI, JEI, REI, EMI (whatever this Minecraft version and loader has), or "adds no items, blocks, fluids or recipes"
-- [ ] SMWTI or Jade, or "adds no blocks or entities"
-- [ ] ModJS global, then the KubeJS bridge and datapack JSON
+- [x] BEI, JEI, REI, EMI (whatever this Minecraft version and loader has), or "adds no items, blocks, fluids or recipes"
+- [x] SMWTI or Jade, or "adds no blocks or entities"
+- [x] ModJS global, then the KubeJS bridge and datapack JSON

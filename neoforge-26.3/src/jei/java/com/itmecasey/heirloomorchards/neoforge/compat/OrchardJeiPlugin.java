@@ -24,6 +24,18 @@ import net.minecraft.resources.Identifier;
 public class OrchardJeiPlugin implements IModPlugin {
     private static final Map<String, IRecipeType<Pages.Page>> TYPES = new LinkedHashMap<>();
 
+    private static mezz.jei.api.runtime.IJeiRuntime runtime;
+
+    @Override
+    public void onRuntimeAvailable(mezz.jei.api.runtime.IJeiRuntime jeiRuntime) {
+        runtime = jeiRuntime;
+    }
+
+    /** For the dev check: opens a category's pages. */
+    public static void show(String name) {
+        runtime.getRecipesGui().showTypes(List.of(TYPES.get(name)));
+    }
+
     static {
         for (String name : Pages.CATEGORIES) {
             TYPES.put(name, IRecipeType.create(Pages.category(name), Pages.Page.class));
