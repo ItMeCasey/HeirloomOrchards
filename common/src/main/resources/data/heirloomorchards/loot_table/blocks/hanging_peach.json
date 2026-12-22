@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "heirloomorchards:peach"
+    }
+   ],
+   "condition": {
+    "type": "minecraft:match_block",
+    "blocks": "heirloomorchards:hanging_peach",
+    "state": {
+     "stage": "1"
+    }
+   }
+  }
+ ]
+}

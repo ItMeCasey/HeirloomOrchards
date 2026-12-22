@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "heirloomorchards:chestnut_burr"
+    }
+   ],
+   "condition": {
+    "type": "minecraft:match_block",
+    "blocks": "heirloomorchards:hanging_chestnut",
+    "state": {
+     "stage": "1"
+    }
+   }
+  }
+ ]
+}

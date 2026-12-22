@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "heirloomorchards:crab_apple"
+    }
+   ],
+   "condition": {
+    "type": "minecraft:match_block",
+    "blocks": "heirloomorchards:hanging_apple_crab",
+    "state": {
+     "stage": "1"
+    }
+   }
+  }
+ ]
+}

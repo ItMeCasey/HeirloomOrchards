@@ -602,7 +602,7 @@
   },
   {
    "id": "apple_sapling",
-   "type": "plant",
+   "type": "sapling",
    "item": true
   },
   {
@@ -617,7 +617,7 @@
   },
   {
    "id": "pear_sapling",
-   "type": "plant",
+   "type": "sapling",
    "item": true
   },
   {
@@ -632,7 +632,7 @@
   },
   {
    "id": "plum_sapling",
-   "type": "plant",
+   "type": "sapling",
    "item": true
   },
   {
@@ -647,7 +647,7 @@
   },
   {
    "id": "peach_sapling",
-   "type": "plant",
+   "type": "sapling",
    "item": true
   },
   {
@@ -662,7 +662,7 @@
   },
   {
    "id": "apricot_sapling",
-   "type": "plant",
+   "type": "sapling",
    "item": true
   },
   {
@@ -677,7 +677,7 @@
   },
   {
    "id": "cherry_sapling",
-   "type": "plant",
+   "type": "sapling",
    "item": true
   },
   {
@@ -692,7 +692,7 @@
   },
   {
    "id": "orange_sapling",
-   "type": "plant",
+   "type": "sapling",
    "item": true
   },
   {
@@ -707,7 +707,7 @@
   },
   {
    "id": "lemon_sapling",
-   "type": "plant",
+   "type": "sapling",
    "item": true
   },
   {
@@ -722,7 +722,7 @@
   },
   {
    "id": "lime_sapling",
-   "type": "plant",
+   "type": "sapling",
    "item": true
   },
   {
@@ -737,7 +737,7 @@
   },
   {
    "id": "grapefruit_sapling",
-   "type": "plant",
+   "type": "sapling",
    "item": true
   },
   {
@@ -752,7 +752,7 @@
   },
   {
    "id": "fig_sapling",
-   "type": "plant",
+   "type": "sapling",
    "item": true
   },
   {
@@ -767,7 +767,7 @@
   },
   {
    "id": "pomegranate_sapling",
-   "type": "plant",
+   "type": "sapling",
    "item": true
   },
   {
@@ -782,7 +782,7 @@
   },
   {
    "id": "persimmon_sapling",
-   "type": "plant",
+   "type": "sapling",
    "item": true
   },
   {
@@ -797,7 +797,7 @@
   },
   {
    "id": "mulberry_sapling",
-   "type": "plant",
+   "type": "sapling",
    "item": true
   },
   {
@@ -812,7 +812,7 @@
   },
   {
    "id": "olive_sapling",
-   "type": "plant",
+   "type": "sapling",
    "item": true
   },
   {
@@ -827,7 +827,7 @@
   },
   {
    "id": "avocado_sapling",
-   "type": "plant",
+   "type": "sapling",
    "item": true
   },
   {
@@ -842,7 +842,7 @@
   },
   {
    "id": "mango_sapling",
-   "type": "plant",
+   "type": "sapling",
    "item": true
   },
   {
@@ -857,12 +857,12 @@
   },
   {
    "id": "banana_sapling",
-   "type": "plant",
+   "type": "sapling",
    "item": true
   },
   {
    "id": "coconut_sapling",
-   "type": "plant",
+   "type": "sapling",
    "item": true
   },
   {
@@ -877,7 +877,7 @@
   },
   {
    "id": "date_sapling",
-   "type": "plant",
+   "type": "sapling",
    "item": true
   },
   {
@@ -892,7 +892,7 @@
   },
   {
    "id": "walnut_sapling",
-   "type": "plant",
+   "type": "sapling",
    "item": true
   },
   {
@@ -907,7 +907,7 @@
   },
   {
    "id": "almond_sapling",
-   "type": "plant",
+   "type": "sapling",
    "item": true
   },
   {
@@ -922,7 +922,7 @@
   },
   {
    "id": "hazelnut_sapling",
-   "type": "plant",
+   "type": "sapling",
    "item": true
   },
   {
@@ -937,7 +937,7 @@
   },
   {
    "id": "pecan_sapling",
-   "type": "plant",
+   "type": "sapling",
    "item": true
   },
   {
@@ -952,7 +952,7 @@
   },
   {
    "id": "chestnut_sapling",
-   "type": "plant",
+   "type": "sapling",
    "item": true
   },
   {
@@ -967,7 +967,7 @@
   },
   {
    "id": "pistachio_sapling",
-   "type": "plant",
+   "type": "sapling",
    "item": true
   },
   {
@@ -982,7 +982,7 @@
   },
   {
    "id": "cacao_sapling",
-   "type": "plant",
+   "type": "sapling",
    "item": true
   },
   {
@@ -997,7 +997,7 @@
   },
   {
    "id": "coffee_sapling",
-   "type": "plant",
+   "type": "sapling",
    "item": true
   },
   {
@@ -1012,7 +1012,7 @@
   },
   {
    "id": "cinnamon_sapling",
-   "type": "plant",
+   "type": "sapling",
    "item": true
   },
   {
@@ -1027,7 +1027,7 @@
   },
   {
    "id": "maple_sapling",
-   "type": "plant",
+   "type": "sapling",
    "item": true
   },
   {
@@ -1042,7 +1042,7 @@
   },
   {
    "id": "rubber_sapling",
-   "type": "plant",
+   "type": "sapling",
    "item": true
   },
   {
@@ -1057,7 +1057,7 @@
   },
   {
    "id": "carob_sapling",
-   "type": "plant",
+   "type": "sapling",
    "item": true
   },
   {
@@ -1072,205 +1072,205 @@
   },
   {
    "id": "hanging_almond",
-   "type": "staged",
+   "type": "fruit",
    "item": false,
    "stages": 2
   },
   {
    "id": "hanging_apple_crab",
-   "type": "staged",
+   "type": "fruit",
    "item": false,
    "stages": 2
   },
   {
    "id": "hanging_apple_green",
-   "type": "staged",
+   "type": "fruit",
    "item": false,
    "stages": 2
   },
   {
    "id": "hanging_apple_red",
-   "type": "staged",
+   "type": "fruit",
    "item": false,
    "stages": 2
   },
   {
    "id": "hanging_apple_russet",
-   "type": "staged",
+   "type": "fruit",
    "item": false,
    "stages": 2
   },
   {
    "id": "hanging_apple_yellow",
-   "type": "staged",
+   "type": "fruit",
    "item": false,
    "stages": 2
   },
   {
    "id": "hanging_apricot",
-   "type": "staged",
+   "type": "fruit",
    "item": false,
    "stages": 2
   },
   {
    "id": "hanging_avocado",
-   "type": "staged",
+   "type": "fruit",
    "item": false,
    "stages": 2
   },
   {
    "id": "hanging_banana",
-   "type": "staged",
+   "type": "fruit",
    "item": false,
    "stages": 2
   },
   {
    "id": "hanging_cacao",
-   "type": "staged",
+   "type": "fruit",
    "item": false,
    "stages": 2
   },
   {
    "id": "hanging_carob",
-   "type": "staged",
+   "type": "fruit",
    "item": false,
    "stages": 2
   },
   {
    "id": "hanging_chestnut",
-   "type": "staged",
+   "type": "fruit",
    "item": false,
    "stages": 2
   },
   {
    "id": "hanging_coconut",
-   "type": "staged",
+   "type": "fruit",
    "item": false,
    "stages": 2
   },
   {
    "id": "hanging_coffee",
-   "type": "staged",
+   "type": "fruit",
    "item": false,
    "stages": 2
   },
   {
    "id": "hanging_date",
-   "type": "staged",
+   "type": "fruit",
    "item": false,
    "stages": 2
   },
   {
    "id": "hanging_fig",
-   "type": "staged",
+   "type": "fruit",
    "item": false,
    "stages": 2
   },
   {
    "id": "hanging_grapefruit",
-   "type": "staged",
+   "type": "fruit",
    "item": false,
    "stages": 2
   },
   {
    "id": "hanging_hazelnut",
-   "type": "staged",
+   "type": "fruit",
    "item": false,
    "stages": 2
   },
   {
    "id": "hanging_lemon",
-   "type": "staged",
+   "type": "fruit",
    "item": false,
    "stages": 2
   },
   {
    "id": "hanging_lime",
-   "type": "staged",
+   "type": "fruit",
    "item": false,
    "stages": 2
   },
   {
    "id": "hanging_mango",
-   "type": "staged",
+   "type": "fruit",
    "item": false,
    "stages": 2
   },
   {
    "id": "hanging_mulberry",
-   "type": "staged",
+   "type": "fruit",
    "item": false,
    "stages": 2
   },
   {
    "id": "hanging_olive",
-   "type": "staged",
+   "type": "fruit",
    "item": false,
    "stages": 2
   },
   {
    "id": "hanging_orange",
-   "type": "staged",
+   "type": "fruit",
    "item": false,
    "stages": 2
   },
   {
    "id": "hanging_peach",
-   "type": "staged",
+   "type": "fruit",
    "item": false,
    "stages": 2
   },
   {
    "id": "hanging_pear",
-   "type": "staged",
+   "type": "fruit",
    "item": false,
    "stages": 2
   },
   {
    "id": "hanging_pecan",
-   "type": "staged",
+   "type": "fruit",
    "item": false,
    "stages": 2
   },
   {
    "id": "hanging_persimmon",
-   "type": "staged",
+   "type": "fruit",
    "item": false,
    "stages": 2
   },
   {
    "id": "hanging_pistachio",
-   "type": "staged",
+   "type": "fruit",
    "item": false,
    "stages": 2
   },
   {
    "id": "hanging_plum",
-   "type": "staged",
+   "type": "fruit",
    "item": false,
    "stages": 2
   },
   {
    "id": "hanging_pomegranate",
-   "type": "staged",
+   "type": "fruit",
    "item": false,
    "stages": 2
   },
   {
    "id": "hanging_sour_cherry",
-   "type": "staged",
+   "type": "fruit",
    "item": false,
    "stages": 2
   },
   {
    "id": "hanging_sweet_cherry",
-   "type": "staged",
+   "type": "fruit",
    "item": false,
    "stages": 2
   },
   {
    "id": "hanging_walnut",
-   "type": "staged",
+   "type": "fruit",
    "item": false,
    "stages": 2
   },
@@ -1294,9 +1294,9 @@
   },
   {
    "id": "banana_plant",
-   "type": "staged",
+   "type": "fruit",
    "item": true,
-   "stages": 1
+   "stages": 2
   }
  ],
  "items": [

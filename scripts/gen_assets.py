@@ -20,6 +20,7 @@ for s in SETS:
 
 for t in TREES:
     m.cross(f"{t}_sapling", f"saplings/{t}_sapling.png")
+    m.blocks[-1]["type"] = "sapling"
     if t != "banana":
         m.leaves(f"{t}_leaves", f"trees/{t}/leaves.png")
         m.leaves(f"{t}_blossom_leaves", f"trees/{t}/leaves_blossom.png")
@@ -41,6 +42,7 @@ for sheet in sorted((ART / "models/fruit").glob("*_ripe.json")):
         tex = m.texture(f"models/fruit/{fruit}_{stage}.png", f"block/fruit/{fruit}_{stage}")
         models.append(art_model(f"models/fruit/{fruit}_{stage}.json", f"fruit/{fruit}_{stage}", {f"{m.id}:block/fruit/{fruit}_{stage}": tex}))
     m.staged(f"hanging_{fruit}", models, has_item=False)
+    m.blocks[-1]["type"] = "fruit"
 
 STATION_TEXTURES = {
     f"{m.id}:block/pomewood_planks": f"{m.id}:block/pomewood_planks",
@@ -59,11 +61,65 @@ def station(ident, names, sprite=None):
 station("fruit_press", ["press_empty", "press_loaded", "press_pressing"])
 station("drying_rack", ["drying_rack_empty", "drying_rack_fresh", "drying_rack_dried"])
 station("sap_tap", ["sap_tap_empty", "sap_tap_half", "sap_tap_full"], sprite="items/processed/sap_tap.png")
-station("banana_plant", ["banana_plant"])
+# the unripe banana plant is the same model without its bunch
+plant = json.loads((ART / "models/station/banana_plant.json").read_text(encoding="utf-8"))
+plant["elements"] = [e for e in plant["elements"] if not any(f.get("texture") == "#fruit" for f in e["faces"].values())]
+plant["textures"] = {k: STATION_TEXTURES.get(v, v) for k, v in plant["textures"].items()}
+m.write("models/block/banana_plant_unripe.json", plant)
+full = art_model("models/station/banana_plant.json", "banana_plant", STATION_TEXTURES)
+m.staged("banana_plant", [f"{m.id}:block/banana_plant_unripe", full])
+m.blocks[-1]["type"] = "fruit"
 
 taken = {b["id"] for b in m.blocks}
 for folder, prefix in (("items/harvest", ""), ("items/processed", ""), ("items/empty", "")):
     for png in sorted((ART / folder).glob("*.png")):
         if png.stem not in taken:
             m.item(png.stem, f"{folder}/{png.name}")
+# drops and tags
+DATA = ART.parent / "common/src/main/resources/data"
+
+
+def data(path, value):
+    target = DATA / path
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(json.dumps(value, indent=1) + "\n", encoding="utf-8")
+
+
+def drop(name, **extra):
+    return {"type": "minecraft:item", "name": name, **extra}
+
+
+def loot(ident, *entries, condition=None):
+    pool = {"rolls": 1, "entries": list(entries)}
+    if condition:
+        pool["condition"] = condition
+    data(f"{m.id}/loot_table/blocks/{ident}.json", {"type": "minecraft:block", "pools": [pool]})
+
+
+ITEM_OF = {"apple_red": "minecraft:apple", "apple_green": "green_apple", "apple_yellow": "yellow_apple", "apple_russet": "russet_apple",
+           "apple_crab": "crab_apple", "chestnut": "chestnut_burr", "cacao": "minecraft:cocoa_beans", "coffee": "coffee_cherry",
+           "banana": "banana_bunch", "carob": "carob_pod"}
+logs = []
+for b in m.blocks:
+    ident = b["id"]
+    if b["type"] == "pillar":
+        logs.append(f"{m.id}:{ident}")
+        loot(ident, drop(f"{m.id}:{ident}"))
+    elif b["type"] == "sapling":
+        loot(ident, drop(f"{m.id}:{ident}"))
+    elif b["type"] == "fruit":
+        fruit = "banana" if ident == "banana_plant" else ident[len("hanging_"):]
+        item = ITEM_OF.get(fruit, fruit)
+        ripe = {"type": "minecraft:match_block", "blocks": f"{m.id}:{ident}", "state": {"stage": "1"}}
+        loot(ident, drop(item if ":" in item else f"{m.id}:{item}"), condition=ripe)
+for t in TREES:
+    if t == "banana":
+        continue
+    for ident in (f"{t}_leaves", f"{t}_blossom_leaves"):
+        shear = {"type": "minecraft:any_of", "terms": ["minecraft:tool/can_shear", "minecraft:tool/can_silk_touch"]}
+        sapling = drop(f"{m.id}:{t}_sapling", condition={"type": "minecraft:table_bonus", "enchantment": "minecraft:fortune",
+                                                         "chances": [0.05, 0.0625, 0.083333336, 0.1]})
+        loot(ident, {"type": "minecraft:alternatives", "children": [drop(f"{m.id}:{ident}", condition=shear), sapling]})
+data("minecraft/tags/block/logs.json", {"values": logs})
+data("minecraft/tags/block/leaves.json", {"values": [f"{m.id}:{b['id']}" for b in m.blocks if b["type"] == "leaves"]})
 m.finish()

@@ -39,7 +39,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.WoodType;
 
-/** Registers everything listed in {@code content.json}, which scripts/gen_assets.py writes from the art. Looks only; no mechanics. */
+/** Registers everything listed in {@code content.json}, which scripts/gen_assets.py writes from the art. Saplings and fruit grow; the rest is looks. */
 public final class Content {
     public static final List<Supplier<Block>> BLOCKS = new ArrayList<>();
     public static final List<Supplier<Item>> ITEMS = new ArrayList<>();
@@ -55,7 +55,7 @@ public final class Content {
             String type = entry.get("type").getAsString();
             int stages = entry.has("stages") ? entry.get("stages").getAsInt() : 1;
             Supplier<Block> block = BarelyCoreRegistrations.register(ModInfo.ID, Registries.BLOCK, id,
-                    name -> create(type, stages, BlockBehaviour.Properties.of().setId(ResourceKey.create(Registries.BLOCK, name))));
+                    name -> create(id, type, stages, BlockBehaviour.Properties.of().setId(ResourceKey.create(Registries.BLOCK, name))));
             BLOCKS.add(block);
             if (entry.get("item").getAsBoolean()) {
                 item(id, properties -> new BlockItem(block.get(), properties.useBlockDescriptionPrefix()));
@@ -73,14 +73,16 @@ public final class Content {
                 name -> factory.apply(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, name)))));
     }
 
-    private static Block create(String type, int stages, BlockBehaviour.Properties base) {
+    private static Block create(String id, String type, int stages, BlockBehaviour.Properties base) {
         BlockBehaviour.Properties wood = base.strength(2.0F, 3.0F).sound(SoundType.WOOD);
         return switch (type) {
             case "cube" -> new Block(wood);
             case "pillar" -> new RotatedPillarBlock(wood);
             case "leaves" -> new UntintedParticleLeavesBlock(0.0F, ParticleTypes.CHERRY_LEAVES, AmbientLeavesBlockSoundPlayer.noAmbientSound(),
                     base.strength(0.2F).sound(SoundType.GRASS).randomTicks().noOcclusion());
-            case "plant" -> new PlantBlock(base.noCollision().instabreak().sound(SoundType.GRASS).noOcclusion());
+            case "sapling" -> new OrchardSaplingBlock(Species.valueOf(id.replace("_sapling", "").toUpperCase(java.util.Locale.ROOT)),
+                    base.noCollision().instabreak().sound(SoundType.GRASS).noOcclusion());
+            case "fruit" -> fruit(id, base.strength(0.2F).sound(SoundType.GRASS).noCollision().noOcclusion());
             case "stairs" -> new StairBlock(Blocks.OAK_PLANKS.defaultBlockState(), wood) { };
             case "slab" -> new SlabBlock(wood);
             case "fence" -> new FenceBlock(wood);
@@ -93,6 +95,25 @@ public final class Content {
             case "crop" -> StagedBlock.of(stages, base.noCollision().instabreak().sound(SoundType.GRASS).noOcclusion());
             default -> throw new IllegalStateException("content.json has an unknown block type: " + type);
         };
+    }
+
+    private static Block fruit(String id, BlockBehaviour.Properties properties) {
+        String name = id.equals("banana_plant") ? "banana" : id.substring("hanging_".length());
+        for (Species species : Species.values()) {
+            for (Species.Fruit fruit : species.fruits) {
+                if (fruit.block().equals(name)) {
+                    return new FruitBlock(species, fruit, properties);
+                }
+            }
+        }
+        throw new IllegalStateException("no tree bears " + id);
+    }
+
+    /** An item by name: this mod's, or with a namespace any other. */
+    public static Item item(String name) {
+        return net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(name.contains(":")
+                ? net.minecraft.resources.Identifier.parse(name)
+                : net.minecraft.resources.Identifier.fromNamespaceAndPath(ModInfo.ID, name));
     }
 
     private static JsonObject read() {

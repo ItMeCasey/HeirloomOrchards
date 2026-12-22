@@ -1,6 +1,6 @@
 {
  "model": {
   "type": "minecraft:model",
-  "model": "heirloomorchards:block/banana_plant"
+  "model": "heirloomorchards:block/banana_plant_unripe"
  }
 }
