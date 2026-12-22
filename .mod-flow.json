@@ -1,5 +1,5 @@
 {
-  "stage": "curseforge",
+  "stage": "ci",
   "id": "heirloomorchards",
   "name": "Heirloom Orchards",
   "repo": "ItMeCasey/HeirloomOrchards",
