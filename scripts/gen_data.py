@@ -110,7 +110,7 @@ for s in SETS:
     shapeless(f"{s}_chest_boat", ["minecraft:chest", own(f"{s}_boat")], f"{s}_chest_boat")
 
 IRON, STICK = "minecraft:iron_ingot", "minecraft:stick"
-shaped("grafting_knife", [" I", "S "], {"I": IRON, "S": STICK}, category="equipment")
+shaped("grafting_knife", ["I", "S"], {"I": IRON, "S": STICK}, category="equipment")
 shaped("pruning_shears", ["I I", " I ", "S S"], {"I": IRON, "S": STICK}, category="equipment")
 shaped("nut_cracker", ["I I", "I I", " S "], {"I": IRON, "S": STICK}, category="equipment")
 shaped("sap_tap", ["SI", " B"], {"S": STICK, "I": IRON, "B": "minecraft:bucket"})
