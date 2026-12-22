@@ -81,7 +81,7 @@ public final class Content {
             case "leaves" -> new UntintedParticleLeavesBlock(0.0F, ParticleTypes.CHERRY_LEAVES, AmbientLeavesBlockSoundPlayer.noAmbientSound(),
                     base.strength(0.2F).sound(SoundType.GRASS).randomTicks().noOcclusion());
             case "sapling" -> new OrchardSaplingBlock(Species.valueOf(id.replace("_sapling", "").toUpperCase(java.util.Locale.ROOT)),
-                    base.noCollision().instabreak().sound(SoundType.GRASS).noOcclusion());
+                    base.noCollision().instabreak().sound(SoundType.GRASS).noOcclusion().randomTicks());
             case "fruit" -> fruit(id, base.strength(0.2F).sound(SoundType.GRASS).noCollision().noOcclusion());
             case "stairs" -> new StairBlock(Blocks.OAK_PLANKS.defaultBlockState(), wood) { };
             case "slab" -> new SlabBlock(wood);

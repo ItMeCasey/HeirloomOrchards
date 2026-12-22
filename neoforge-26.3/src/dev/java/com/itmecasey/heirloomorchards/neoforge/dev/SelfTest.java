@@ -107,12 +107,15 @@ public final class SelfTest {
         for (Species species : Species.values()) {
             tree(level, species, new BlockPos(species.ordinal() % 8 * 16, Y, species.ordinal() / 8 * 16 - 16));
         }
-        config("saplingDaysMin", 0.1);
-        config("saplingDaysMax", 0.1);
+        config("saplingChance", 1);
         config("firstRipenDays", 0.05);
         config("regrowDays", 0.05);
         level.setBlockAndUpdate(TIMED.below(), Blocks.DIRT.defaultBlockState());
         level.setBlockAndUpdate(TIMED, block("apple_sapling").defaultBlockState());
+        // two random ticks, as a vanilla sapling needs, take it to a tree
+        level.getBlockState(TIMED).randomTick(level, TIMED, level.getRandom());
+        check("a sapling is still a sapling after one growth step", level.getBlockState(TIMED).is(block("apple_sapling")));
+        level.getBlockState(TIMED).randomTick(level, TIMED, level.getRandom());
         started = level.getGameTime();
         command(server, "tick sprint " + LIMIT + "t");
     }
@@ -178,7 +181,7 @@ public final class SelfTest {
         }
         boolean again = picked >= 0 && fruit.stream().allMatch(p -> level.getBlockState(p).getValue(FruitBlock.STAGE) == 1);
         if (again || age >= LIMIT - 1) {
-            check("a sapling grows after its time (tick " + grown + ")", grown >= 2399 && grown <= 2500);
+            check("a sapling grows on its second step", grown >= 0 && grown <= 1);
             check("fruit ripens after its time (tick " + ripe + ")", ripe >= grown + 1199);
             check("picked fruit grows back (" + (again ? age - picked : -1) + " ticks)", again && age - picked >= 1199);
             check("leaves do not decay (" + leaves + " at first)", leaves > 0 && around(level, TIMED, LeavesBlock.class).size() == leaves);
@@ -188,7 +191,7 @@ public final class SelfTest {
 
     private static void finish(MinecraftServer server) {
         started = -1;
-        for (String name : new String[] {"saplingDaysMin", "saplingDaysMax", "firstRipenDays", "regrowDays"}) {
+        for (String name : new String[] {"saplingChance", "firstRipenDays", "regrowDays"}) {
             config(name, null);
         }
         System.out.println("SELFTEST DONE failures=" + failures);

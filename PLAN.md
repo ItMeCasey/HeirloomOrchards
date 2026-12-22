@@ -13,7 +13,7 @@ Fruit and nut trees with inherited traits, grafting, pollination, aging and size
 32 trees, 10 wood sets, 3D hanging fruit, saplings, produce and processed items, grafting tools, fruit press, drying rack, sap tap.
 
 ## How it plays
-Plant a sapling, wait 4 to 5 days for first fruit, pick visible fruit. Graft related fruit, up to 3 per tree. Wrong climate yields less. Traits: Yield, Speed, Flavor, Hardiness. Press and rack work in the world with no screen.
+Plant a sapling, which grows into a tree as fast as a vanilla one; its first fruit takes 4 days to ripen, pick visible fruit. Graft related fruit, up to 3 per tree. Wrong climate yields less. Traits: Yield, Speed, Flavor, Hardiness. Press and rack work in the world with no screen.
 
 Decided 2026-12-22:
 - Traits show as 1 to 5 stars. They rise by pollination between good trees (better seeds and cuttings) and by grafting.

@@ -5,33 +5,44 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.VegetationBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 
-/** A sapling that becomes its tree after the configured number of days. Bone meal hurries it, as with vanilla saplings. */
+/** A sapling that grows like a vanilla one: in light, on random ticks, hurried by bone meal. The long wait is the fruit's. */
 public final class OrchardSaplingBlock extends VegetationBlock implements BonemealableBlock {
-    private static final int RETRY_TICKS = 1200;
+    public static final IntegerProperty STAGE = BlockStateProperties.STAGE;
     public final Species species;
 
     public OrchardSaplingBlock(Species species, Properties properties) {
         super(properties);
         this.species = species;
+        registerDefaultState(defaultBlockState().setValue(STAGE, 0));
     }
 
     @Override
-    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
-        if (!level.isClientSide() && !oldState.is(this)) {
-            level.scheduleTick(pos, this, Settings.saplingTicks(level.getRandom()));
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(STAGE);
+    }
+
+    @Override
+    protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        if (level.isAreaLoaded(pos, 1) && level.getMaxLocalRawBrightness(pos.above()) >= 9 && random.nextInt(Settings.saplingChance.get()) == 0) {
+            advance(level, pos, state, random);
         }
     }
 
-    @Override
-    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        // raw brightness, so a sapling whose time comes at night still grows under open sky
-        if (level.getRawBrightness(pos.above(), 0) < 9 || !Growth.grow(species, level, pos, random)) {
-            level.scheduleTick(pos, this, RETRY_TICKS);
+    /** One step, as vanilla saplings take two to become a tree. A tree with no room stays a sapling and tries again. */
+    private void advance(ServerLevel level, BlockPos pos, BlockState state, RandomSource random) {
+        if (state.getValue(STAGE) == 0) {
+            level.setBlock(pos, state.setValue(STAGE, 1), 260);
+        } else {
+            Growth.grow(species, level, pos, random);
         }
     }
 
@@ -47,6 +58,6 @@ public final class OrchardSaplingBlock extends VegetationBlock implements Boneme
 
     @Override
     public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state, BonemealSource source) {
-        Growth.grow(species, level, pos, random);
+        advance(level, pos, state, random);
     }
 }
