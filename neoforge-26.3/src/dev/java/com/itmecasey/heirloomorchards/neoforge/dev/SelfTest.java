@@ -110,9 +110,9 @@ public final class SelfTest {
         ServerLevel level = server.overworld();
         check(Content.BLOCKS.size() + " blocks and " + Content.ITEMS.size() + " items registered",
                 !Content.BLOCKS.isEmpty() && !Content.ITEMS.isEmpty());
-        command(server, "forceload add -16 -64 128 48");
+        command(server, "forceload add -16 -64 128 96");
         // the test world is kept between runs, so last run's trees go first
-        for (BlockPos pos : BlockPos.betweenClosed(new BlockPos(-16, Y - 1, -64), new BlockPos(128, Y + 16, 56))) {
+        for (BlockPos pos : BlockPos.betweenClosed(new BlockPos(-16, Y - 1, -64), new BlockPos(128, Y + 16, 96))) {
             if (!level.getBlockState(pos).isAir()) {
                 level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2 | 16 | 32);
             }
@@ -167,7 +167,7 @@ public final class SelfTest {
         Traits best = new Traits(5, 5, 5, 5, -1);
         config("fruitMin", 6);
         config("fruitMax", 6);
-        BlockPos pos = new BlockPos(0, Y, 40);
+        BlockPos pos = new BlockPos(0, Y, 80);
         level.setBlockAndUpdate(pos.below(), Blocks.DIRT.defaultBlockState());
         boolean suited = Settings.likesClimate(Species.APPLE, level, pos);
         Growth.grow(Species.APPLE, level, pos, level.getRandom(), best);
@@ -207,7 +207,7 @@ public final class SelfTest {
     }
 
     private static void grafting(ServerLevel level) {
-        BlockPos pos = new BlockPos(48, Y, 40);
+        BlockPos pos = new BlockPos(48, Y, 80);
         level.setBlockAndUpdate(pos.below(), Blocks.DIRT.defaultBlockState());
         config("fruitMin", 6);
         config("fruitMax", 6);
@@ -225,7 +225,7 @@ public final class SelfTest {
         check("a cutting carries the grafted fruit and its stars", cutting.get(OrchardContent.GRAFT.get()).fruit().equals("peach")
                 && fine.equals(cutting.get(OrchardContent.TRAITS.get())) && level.getBlockTicks().hasScheduledTick(fruit.get(0), grafted.getBlock()));
 
-        BlockPos log = new BlockPos(64, Y, 40);
+        BlockPos log = new BlockPos(64, Y, 80);
         level.setBlockAndUpdate(log, block("maple_log").defaultBlockState());
         BlockPos tap = log.south();
         level.setBlockAndUpdate(tap, block("sap_tap").defaultBlockState());
