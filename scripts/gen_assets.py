@@ -122,4 +122,6 @@ for t in TREES:
         loot(ident, {"type": "minecraft:alternatives", "children": [drop(f"{m.id}:{ident}", condition=shear), sapling]})
 data("minecraft/tags/block/logs.json", {"values": logs})
 data("minecraft/tags/block/leaves.json", {"values": [f"{m.id}:{b['id']}" for b in m.blocks if b["type"] == "leaves"]})
+for trait in ("yield", "speed", "flavor", "hardiness"):
+    m.lang[f"trait.{m.id}.{trait}"] = f"{trait.title()} %s"
 m.finish()

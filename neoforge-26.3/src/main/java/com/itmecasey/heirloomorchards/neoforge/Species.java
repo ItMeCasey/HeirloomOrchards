@@ -79,6 +79,17 @@ public enum Species {
         return name().toLowerCase(java.util.Locale.ROOT);
     }
 
+    /** Trees of one family pollinate each other; the rest only their own kind. */
+    public String family() {
+        return switch (this) {
+            case APPLE, PEAR -> "pome";
+            case PLUM, PEACH, APRICOT, CHERRY -> "stone";
+            case ORANGE, LEMON, LIME, GRAPEFRUIT -> "citrus";
+            case WALNUT, PECAN, HAZELNUT, CHESTNUT -> "nut";
+            default -> id();
+        };
+    }
+
     public boolean bearsFruit() {
         return fruits.length > 0;
     }

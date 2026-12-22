@@ -30,9 +30,13 @@ public final class Growth {
 
     /** Grows the tree at the sapling's place. False, changing nothing, when there is no room. */
     public static boolean grow(Species species, ServerLevel level, BlockPos pos, RandomSource random) {
+        return grow(species, level, pos, random, TreeBlockEntity.traits(level, pos));
+    }
+
+    public static boolean grow(Species species, ServerLevel level, BlockPos pos, RandomSource random, Traits traits) {
         boolean suited = Settings.likesClimate(species, level, pos);
         if (species.shape == Species.Shape.BANANA) {
-            level.setBlock(pos, block("banana_plant").defaultBlockState(), FLAGS);
+            fruit(species, level, pos, block("banana_plant").defaultBlockState(), traits, pos);
             return true;
         }
         Species.Shape shape = species.shape;
@@ -79,12 +83,12 @@ public final class Growth {
         leaves.forEach(at -> level.setBlock(at, leaf.setValue(LeavesBlock.DISTANCE, distance.get(at)), 2 | 16));
 
         if (species.bearsFruit()) {
-            hang(species, level, pos, leaves, suited, random);
+            hang(species, level, pos, leaves, suited, random, traits);
         }
         return true;
     }
 
-    private static void hang(Species species, ServerLevel level, BlockPos pos, List<BlockPos> leaves, boolean suited, RandomSource random) {
+    private static void hang(Species species, ServerLevel level, BlockPos pos, List<BlockPos> leaves, boolean suited, RandomSource random, Traits traits) {
         List<BlockPos> spots = new ArrayList<>();
         for (BlockPos leaf : leaves) {
             BlockPos below = leaf.below();
@@ -94,14 +98,25 @@ public final class Growth {
         }
         int min = Settings.fruitMin.get();
         int count = min + random.nextInt(Math.max(0, Settings.fruitMax.get() - min) + 1);
+        count += (int) (Settings.fruitPerYieldStar.get() * (traits.yield() - 1));
         if (!suited) {
-            count = (int) Math.round(count * Settings.wrongClimateFruit.get());
+            count = (int) Math.round(count * (1 - (1 - Settings.wrongClimateFruit.get()) * Settings.penalty(traits)));
         }
-        Species.Fruit fruit = species.fruits[random.nextInt(species.fruits.length)];
+        int variety = traits.variety() >= 0 && traits.variety() < species.fruits.length ? traits.variety() : random.nextInt(species.fruits.length);
+        Species.Fruit fruit = species.fruits[variety];
         BlockState state = block("hanging_" + fruit.block()).defaultBlockState();
         for (int i = 0; i < count && !spots.isEmpty(); i++) {
-            level.setBlock(spots.remove(random.nextInt(spots.size())), state, FLAGS);
+            fruit(species, level, spots.remove(random.nextInt(spots.size())), state, traits, pos);
         }
+    }
+
+    /** Places unripe fruit that knows its tree. Ripening is scheduled here, after the traits are set, not by onPlace. */
+    private static void fruit(Species species, ServerLevel level, BlockPos at, BlockState state, Traits traits, BlockPos tree) {
+        level.setBlock(at, state, FLAGS | Block.UPDATE_SKIP_ON_PLACE);
+        if (level.getBlockEntity(at) instanceof TreeBlockEntity entity) {
+            entity.set(traits, tree.asLong());
+        }
+        level.scheduleTick(at, state.getBlock(), Settings.ripenTicks(Settings.firstRipenDays.get(), species, traits, level, at));
     }
 
     private static boolean free(ServerLevel level, BlockPos at) {

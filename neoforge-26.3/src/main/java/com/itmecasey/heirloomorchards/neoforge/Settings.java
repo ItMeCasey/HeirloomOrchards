@@ -16,6 +16,13 @@ public final class Settings {
     public static Supplier<Integer> fruitMin;
     public static Supplier<Integer> fruitMax;
     public static Supplier<Integer> fruitPerPick;
+    public static Supplier<Double> speedPerStar;
+    public static Supplier<Double> fruitPerYieldStar;
+    public static Supplier<Double> hardinessPerStar;
+    public static Supplier<Double> starUpChance;
+    public static Supplier<Double> starDownChance;
+    public static Supplier<Double> seedChance;
+    public static Supplier<Integer> pollinationRange;
     public static Supplier<Boolean> climateMatters;
     public static Supplier<Double> wrongClimateFruit;
     public static Supplier<Double> wrongClimateRegrow;
@@ -35,6 +42,15 @@ public final class Settings {
         fruitMin = builder.comment("Fewest fruit on a tree").define("fruitMin", 6, 0, 32);
         fruitMax = builder.comment("Most fruit on a tree").define("fruitMax", 10, 0, 32);
         fruitPerPick = builder.comment("Items from one picked fruit").define("fruitPerPick", 1, 1, 16);
+        builder.pop();
+        builder.push("traits");
+        speedPerStar = builder.comment("How much faster each speed star above the first makes growth and ripening").define("speedPerStar", 0.1, 0.0, 0.24);
+        fruitPerYieldStar = builder.comment("Extra fruit on a tree for each yield star above the first, rounded down").define("fruitPerYieldStar", 0.5, 0.0, 8.0);
+        hardinessPerStar = builder.comment("Share of the wrong climate penalty each hardiness star above the first removes").define("hardinessPerStar", 0.25, 0.0, 0.25);
+        starUpChance = builder.comment("Chance a seed's trait is a star better than the parent's").define("starUpChance", 0.15, 0.0, 1.0);
+        starDownChance = builder.comment("Chance a seed's trait is a star worse").define("starDownChance", 0.1, 0.0, 1.0);
+        seedChance = builder.comment("Chance that picking a fruit also gives a seeded sapling").define("seedChance", 0.1, 0.0, 1.0);
+        pollinationRange = builder.comment("How near a partner tree must be to pollinate, in blocks").define("pollinationRange", 8, 1, 24);
         builder.pop();
         builder.push("climate");
         climateMatters = builder.comment("Whether a tree in the wrong climate does worse").define("climateMatters", true);
@@ -65,8 +81,19 @@ public final class Settings {
         return Math.max(1, (int) Math.round(days * 24000));
     }
 
-    /** Ripening time at a place, slower in the wrong climate. */
-    static int ripenTicks(double days, Species species, Level level, BlockPos pos) {
-        return ticks(days * (likesClimate(species, level, pos) ? 1 : wrongClimateRegrow.get()));
+    /** How much of the normal time a tree with this speed needs. */
+    static double speedFactor(Traits traits) {
+        return 1 - speedPerStar.get() * (traits.speed() - 1);
+    }
+
+    /** How much of the wrong climate penalty still applies to a tree with this hardiness. */
+    static double penalty(Traits traits) {
+        return Math.max(0, 1 - hardinessPerStar.get() * (traits.hardiness() - 1));
+    }
+
+    /** Ripening time at a place: quicker with speed, slower in the wrong climate. */
+    static int ripenTicks(double days, Species species, Traits traits, Level level, BlockPos pos) {
+        double climate = likesClimate(species, level, pos) ? 1 : 1 + (wrongClimateRegrow.get() - 1) * penalty(traits);
+        return ticks(days * climate * speedFactor(traits));
     }
 }

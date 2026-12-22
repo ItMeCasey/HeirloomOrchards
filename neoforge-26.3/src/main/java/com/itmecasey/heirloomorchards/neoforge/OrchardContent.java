@@ -1,0 +1,31 @@
+package com.itmecasey.heirloomorchards.neoforge;
+
+import com.itmecasey.barelycore.api.registration.BarelyCoreRegistrations;
+import com.itmecasey.heirloomorchards.ModInfo;
+import com.mojang.serialization.Codec;
+import java.util.function.Supplier;
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+
+/** The block entity of saplings and fruit, and the item components that carry stars. */
+public final class OrchardContent {
+    public static Supplier<BlockEntityType<TreeBlockEntity>> TREE;
+    public static Supplier<DataComponentType<Traits>> TRAITS;
+    public static Supplier<DataComponentType<Integer>> FLAVOR;
+
+    private OrchardContent() {
+    }
+
+    static void register() {
+        TRAITS = BarelyCoreRegistrations.register(ModInfo.ID, Registries.DATA_COMPONENT_TYPE, "traits",
+                name -> DataComponentType.<Traits>builder().persistent(Traits.CODEC).networkSynchronized(Traits.STREAM_CODEC).build());
+        FLAVOR = BarelyCoreRegistrations.register(ModInfo.ID, Registries.DATA_COMPONENT_TYPE, "flavor",
+                name -> DataComponentType.<Integer>builder().persistent(Codec.intRange(1, 5)).networkSynchronized(ByteBufCodecs.VAR_INT).build());
+        TREE = BarelyCoreRegistrations.register(ModInfo.ID, Registries.BLOCK_ENTITY_TYPE, "tree",
+                name -> BarelyCoreRegistrations.blockEntityType(TreeBlockEntity::new, Content.BLOCKS.stream().map(Supplier::get)
+                        .filter(b -> b instanceof OrchardSaplingBlock || b instanceof FruitBlock).toArray(Block[]::new)));
+    }
+}

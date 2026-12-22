@@ -1,6 +1,12 @@
 package com.itmecasey.heirloomorchards.neoforge;
 
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -30,7 +36,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * Fruit hanging under leaves, or the banana plant holding its bunch. Stage 0 ripens after a while; right clicking stage 1 picks
  * it and the ripening starts over.
  */
-public final class FruitBlock extends Block implements BonemealableBlock {
+public final class FruitBlock extends Block implements BonemealableBlock, EntityBlock {
     public static final IntegerProperty STAGE = IntegerProperty.create("stage", 0, 1);
     private static final VoxelShape HANGING = Block.column(8.0, 4.0, 16.0);
     private static final VoxelShape PLANT = Block.column(8.0, 0.0, 16.0);
@@ -76,7 +82,7 @@ public final class FruitBlock extends Block implements BonemealableBlock {
     @Override
     protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
         if (!level.isClientSide() && !oldState.is(this) && state.getValue(STAGE) == 0) {
-            level.scheduleTick(pos, this, Settings.ripenTicks(Settings.firstRipenDays.get(), species, level, pos));
+            level.scheduleTick(pos, this, Settings.ripenTicks(Settings.firstRipenDays.get(), species, TreeBlockEntity.traits(level, pos), level, pos));
         }
     }
 
@@ -100,10 +106,60 @@ public final class FruitBlock extends Block implements BonemealableBlock {
 
     /** Drops the ripe fruit and starts it growing back. */
     public void pick(ServerLevel level, BlockPos pos, BlockState state) {
-        popResource(level, pos, new ItemStack(Content.item(fruit.item()), Settings.fruitPerPick.get()));
+        harvest(level, pos).forEach(stack -> popResource(level, pos, stack));
         level.playSound(null, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, 1.0F, 0.8F + level.getRandom().nextFloat() * 0.4F);
         level.setBlock(pos, state.setValue(STAGE, 0), 3);
-        level.scheduleTick(pos, this, Settings.ripenTicks(Settings.regrowDays.get(), species, level, pos));
+        level.scheduleTick(pos, this, Settings.ripenTicks(Settings.regrowDays.get(), species, TreeBlockEntity.traits(level, pos), level, pos));
+    }
+
+    /**
+     * What one picking gives: the fruit, and now and then a seeded sapling. With a partner tree near, the seed crosses the two;
+     * alone, it is a copy of its parent.
+     */
+    public List<ItemStack> harvest(ServerLevel level, BlockPos pos) {
+        Traits traits = TreeBlockEntity.traits(level, pos);
+        List<ItemStack> picked = new ArrayList<>();
+        picked.add(traits.fruit(new ItemStack(Content.item(fruit.item()), Settings.fruitPerPick.get())));
+        if (level.getRandom().nextDouble() < Settings.seedChance.get()) {
+            Traits partner = partner(level, pos);
+            Traits seed = partner == null ? traits : traits.cross(partner, level.getRandom());
+            int variety = java.util.Arrays.asList(species.fruits).indexOf(fruit);
+            seed = new Traits(seed.yield(), seed.speed(), seed.flavor(), seed.hardiness(), species.fruits.length > 1 ? variety : -1);
+            picked.add(seed.sapling(new ItemStack(Content.item(species.id() + "_sapling"))));
+        }
+        return picked;
+    }
+
+    /** The traits of the nearest fruit of a related tree other than this one, or null. */
+    private Traits partner(ServerLevel level, BlockPos pos) {
+        if (!(level.getBlockEntity(pos) instanceof TreeBlockEntity own)) {
+            return null;
+        }
+        int range = Settings.pollinationRange.get();
+        Traits found = null;
+        double nearest = Double.MAX_VALUE;
+        for (BlockPos at : BlockPos.betweenClosed(pos.offset(-range, -range, -range), pos.offset(range, range, range))) {
+            if (level.getBlockState(at).getBlock() instanceof FruitBlock other && other.species.family().equals(species.family())
+                    && level.getBlockEntity(at) instanceof TreeBlockEntity entity && entity.tree() != own.tree() && at.distSqr(pos) < nearest) {
+                nearest = at.distSqr(pos);
+                found = entity.traits();
+            }
+        }
+        return found;
+    }
+
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new TreeBlockEntity(pos, state);
+    }
+
+    @Override
+    protected List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
+        List<ItemStack> drops = super.getDrops(state, params);
+        if (params.getOptionalParameter(LootContextParams.BLOCK_ENTITY) instanceof TreeBlockEntity entity) {
+            drops.forEach(entity.traits()::fruit);
+        }
+        return drops;
     }
 
     @Override

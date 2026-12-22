@@ -380,5 +380,9 @@
  "item.heirloomorchards.walnut": "Walnut",
  "item.heirloomorchards.walnut_oil": "Walnut Oil",
  "item.heirloomorchards.yellow_apple": "Yellow Apple",
- "itemGroup.heirloomorchards": "Heirloom Orchards"
+ "itemGroup.heirloomorchards": "Heirloom Orchards",
+ "trait.heirloomorchards.flavor": "Flavor %s",
+ "trait.heirloomorchards.hardiness": "Hardiness %s",
+ "trait.heirloomorchards.speed": "Speed %s",
+ "trait.heirloomorchards.yield": "Yield %s"
 }

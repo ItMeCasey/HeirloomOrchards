@@ -9,6 +9,9 @@ import com.itmecasey.heirloomorchards.neoforge.FruitBlock;
 import com.itmecasey.heirloomorchards.neoforge.Growth;
 import com.itmecasey.heirloomorchards.neoforge.Settings;
 import com.itmecasey.heirloomorchards.neoforge.Species;
+import com.itmecasey.heirloomorchards.neoforge.Traits;
+import com.itmecasey.heirloomorchards.neoforge.TreeBlockEntity;
+import com.itmecasey.heirloomorchards.neoforge.OrchardContent;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -16,6 +19,8 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LeavesBlock;
@@ -107,6 +112,7 @@ public final class SelfTest {
         for (Species species : Species.values()) {
             tree(level, species, new BlockPos(species.ordinal() % 8 * 16, Y, species.ordinal() / 8 * 16 - 16));
         }
+        traits(level);
         config("saplingChance", 1);
         config("firstRipenDays", 0.05);
         config("regrowDays", 0.05);
@@ -146,6 +152,49 @@ public final class SelfTest {
                     none.isEmpty() && one.size() == 1 && one.getFirst().is(Content.item(wanted)));
             break;
         }
+    }
+
+    private static void traits(ServerLevel level) {
+        Traits best = new Traits(5, 5, 5, 5, -1);
+        config("fruitMin", 6);
+        config("fruitMax", 6);
+        BlockPos pos = new BlockPos(0, Y, 40);
+        level.setBlockAndUpdate(pos.below(), Blocks.DIRT.defaultBlockState());
+        boolean suited = Settings.likesClimate(Species.APPLE, level, pos);
+        Growth.grow(Species.APPLE, level, pos, level.getRandom(), best);
+        List<BlockPos> fruit = around(level, pos, FruitBlock.class);
+        check("five yield stars add two fruit (" + fruit.size() + ")", !suited || fruit.size() == 8);
+        BlockPos partner = pos.offset(8, 0, 0);
+        level.setBlockAndUpdate(partner.below(), Blocks.DIRT.defaultBlockState());
+        Growth.grow(Species.PEAR, level, partner, level.getRandom(), new Traits(3, 3, 3, 3, -1));
+        BlockPos at = fruit.getFirst();
+        TreeBlockEntity entity = (TreeBlockEntity) level.getBlockEntity(at);
+        check("fruit remembers its tree's traits", entity.traits().equals(best) && entity.tree() == pos.asLong());
+        check("traits survive saving", ((TreeBlockEntity) BlockEntity.loadStatic(at, level.getBlockState(at),
+                entity.saveWithFullMetadata(level.registryAccess()), level.registryAccess())).traits().equals(best));
+        config("seedChance", 1.0);
+        FruitBlock block = (FruitBlock) level.getBlockState(at).getBlock();
+        boolean stars = true;
+        boolean crossed = false;
+        for (int i = 0; i < 100; i++) {
+            List<ItemStack> picked = block.harvest(level, at);
+            stars &= picked.size() == 2 && picked.getFirst().getOrDefault(OrchardContent.FLAVOR.get(), 1) == 5;
+            Traits seed = picked.get(1).getOrDefault(OrchardContent.TRAITS.get(), Traits.WILD);
+            crossed |= seed.speed() < 5;
+        }
+        check("picking gives flavor stars and a seeded sapling", stars);
+        check("a partner tree of the family crosses the seed", crossed);
+        config("seedChance", null);
+        config("fruitMin", null);
+        config("fruitMax", null);
+        ItemStack sapling = best.sapling(new ItemStack(Content.item("apple_sapling")));
+        BlockPos planted = pos.offset(-8, 0, 0);
+        level.setBlockAndUpdate(planted.below(), Blocks.DIRT.defaultBlockState());
+        BlockState state = block("apple_sapling").defaultBlockState();
+        level.setBlockAndUpdate(planted, state);
+        state.getBlock().setPlacedBy(level, planted, state, null, sapling);
+        List<ItemStack> back = Block.getDrops(state, level, planted, level.getBlockEntity(planted));
+        check("a planted sapling keeps its stars", back.size() == 1 && best.equals(back.getFirst().get(OrchardContent.TRAITS.get())));
     }
 
     private static String speciesLog(Species species) {
