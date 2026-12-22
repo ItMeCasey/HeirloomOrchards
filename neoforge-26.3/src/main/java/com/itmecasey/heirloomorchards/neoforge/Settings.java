@@ -23,6 +23,9 @@ public final class Settings {
     public static Supplier<Double> starDownChance;
     public static Supplier<Double> seedChance;
     public static Supplier<Integer> pollinationRange;
+    public static Supplier<Double> graftDays;
+    public static Supplier<Integer> graftMaxKinds;
+    public static Supplier<Double> tapDays;
     public static Supplier<Boolean> climateMatters;
     public static Supplier<Double> wrongClimateFruit;
     public static Supplier<Double> wrongClimateRegrow;
@@ -51,6 +54,13 @@ public final class Settings {
         starDownChance = builder.comment("Chance a seed's trait is a star worse").define("starDownChance", 0.1, 0.0, 1.0);
         seedChance = builder.comment("Chance that picking a fruit also gives a seeded sapling").define("seedChance", 0.1, 0.0, 1.0);
         pollinationRange = builder.comment("How near a partner tree must be to pollinate, in blocks").define("pollinationRange", 8, 1, 24);
+        builder.pop();
+        builder.push("grafting");
+        graftDays = builder.comment("Days a grafted fruit takes to ripen the first time").define("graftDays", 3.0, 0.01, 100.0);
+        graftMaxKinds = builder.comment("Most kinds of fruit one tree can carry").define("graftMaxKinds", 3, 1, 8);
+        builder.pop();
+        builder.push("tapping");
+        tapDays = builder.comment("Days a sap tap takes to fill one step; it takes two to fill").define("tapDays", 0.5, 0.01, 100.0);
         builder.pop();
         builder.push("climate");
         climateMatters = builder.comment("Whether a tree in the wrong climate does worse").define("climateMatters", true);

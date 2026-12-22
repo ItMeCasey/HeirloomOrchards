@@ -61,6 +61,10 @@ def station(ident, names, sprite=None):
 station("fruit_press", ["press_empty", "press_loaded", "press_pressing"])
 station("drying_rack", ["drying_rack_empty", "drying_rack_fresh", "drying_rack_dried"])
 station("sap_tap", ["sap_tap_empty", "sap_tap_half", "sap_tap_full"], sprite="items/processed/sap_tap.png")
+m.blocks[-1]["type"] = "sap_tap"
+m.variants("sap_tap", {f"facing={facing},stage={i}": {"model": f"{m.id}:block/{n}", **({"y": y} if y else {})}
+                       for y, facing in zip((0, 90, 180, 270), ("north", "east", "south", "west"))
+                       for i, n in enumerate(("sap_tap_empty", "sap_tap_half", "sap_tap_full"))})
 # the unripe banana plant is the same model without its bunch
 plant = json.loads((ART / "models/station/banana_plant.json").read_text(encoding="utf-8"))
 plant["elements"] = [e for e in plant["elements"] if not any(f.get("texture") == "#fruit" for f in e["faces"].values())]
@@ -99,6 +103,7 @@ def loot(ident, *entries, condition=None):
 ITEM_OF = {"apple_red": "minecraft:apple", "apple_green": "green_apple", "apple_yellow": "yellow_apple", "apple_russet": "russet_apple",
            "apple_crab": "crab_apple", "chestnut": "chestnut_burr", "cacao": "minecraft:cocoa_beans", "coffee": "coffee_cherry",
            "banana": "banana_bunch", "carob": "carob_pod"}
+loot("sap_tap", drop(f"{m.id}:sap_tap"))
 logs = []
 for b in m.blocks:
     ident = b["id"]

@@ -9,6 +9,8 @@ import com.itmecasey.heirloomorchards.neoforge.FruitBlock;
 import com.itmecasey.heirloomorchards.neoforge.Growth;
 import com.itmecasey.heirloomorchards.neoforge.Settings;
 import com.itmecasey.heirloomorchards.neoforge.Species;
+import com.itmecasey.heirloomorchards.neoforge.SapTapBlock;
+import com.itmecasey.heirloomorchards.neoforge.Graft;
 import com.itmecasey.heirloomorchards.neoforge.Traits;
 import com.itmecasey.heirloomorchards.neoforge.TreeBlockEntity;
 import com.itmecasey.heirloomorchards.neoforge.OrchardContent;
@@ -113,6 +115,7 @@ public final class SelfTest {
             tree(level, species, new BlockPos(species.ordinal() % 8 * 16, Y, species.ordinal() / 8 * 16 - 16));
         }
         traits(level);
+        grafting(level);
         config("saplingChance", 1);
         config("firstRipenDays", 0.05);
         config("regrowDays", 0.05);
@@ -195,6 +198,43 @@ public final class SelfTest {
         state.getBlock().setPlacedBy(level, planted, state, null, sapling);
         List<ItemStack> back = Block.getDrops(state, level, planted, level.getBlockEntity(planted));
         check("a planted sapling keeps its stars", back.size() == 1 && best.equals(back.getFirst().get(OrchardContent.TRAITS.get())));
+    }
+
+    private static void grafting(ServerLevel level) {
+        BlockPos pos = new BlockPos(48, Y, 40);
+        level.setBlockAndUpdate(pos.below(), Blocks.DIRT.defaultBlockState());
+        config("fruitMin", 6);
+        config("fruitMax", 6);
+        Growth.grow(Species.PLUM, level, pos, level.getRandom(), Traits.WILD);
+        config("fruitMin", null);
+        config("fruitMax", null);
+        List<BlockPos> fruit = around(level, pos, FruitBlock.class);
+        Traits fine = new Traits(4, 4, 4, 4, -1);
+        check("a cutting will not take on an unrelated tree", !graft(level, fruit.get(0), "orange", fine));
+        boolean three = graft(level, fruit.get(0), "peach", fine) && graft(level, fruit.get(1), "apricot", fine);
+        check("related cuttings graft, three kinds on one tree", three);
+        check("a fourth kind does not", !graft(level, fruit.get(2), "sweet_cherry", fine));
+        BlockState grafted = level.getBlockState(fruit.get(0));
+        ItemStack cutting = ((FruitBlock) grafted.getBlock()).cutting(level, fruit.get(0));
+        check("a cutting carries the grafted fruit and its stars", cutting.get(OrchardContent.GRAFT.get()).fruit().equals("peach")
+                && fine.equals(cutting.get(OrchardContent.TRAITS.get())) && level.getBlockTicks().hasScheduledTick(fruit.get(0), grafted.getBlock()));
+
+        BlockPos log = new BlockPos(64, Y, 40);
+        level.setBlockAndUpdate(log, block("maple_log").defaultBlockState());
+        BlockPos tap = log.south();
+        level.setBlockAndUpdate(tap, block("sap_tap").defaultBlockState());
+        for (int i = 0; i < 2; i++) {
+            level.getBlockState(tap).tick(level, tap, level.getRandom());
+        }
+        check("a tap on a maple fills in two steps", level.getBlockState(tap).getValue(SapTapBlock.STAGE) == 2);
+        check("every log strips", BuiltInRegistries.BLOCK.keySet().stream()
+                .filter(k -> k.getNamespace().equals(ModInfo.ID) && k.getPath().endsWith("_log") && !k.getPath().startsWith("stripped_"))
+                .allMatch(k -> BuiltInRegistries.BLOCK.containsKey(Identifier.fromNamespaceAndPath(ModInfo.ID,
+                        "stripped_" + k.getPath().replace("ancient_", "")))));
+    }
+
+    private static boolean graft(ServerLevel level, BlockPos at, String fruit, Traits traits) {
+        return ((FruitBlock) level.getBlockState(at).getBlock()).graft(level, at, new Graft(fruit), traits);
     }
 
     private static String speciesLog(Species species) {

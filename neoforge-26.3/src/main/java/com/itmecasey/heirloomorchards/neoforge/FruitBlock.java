@@ -1,6 +1,9 @@
 package com.itmecasey.heirloomorchards.neoforge;
 
 import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Set;
+import net.minecraft.world.InteractionHand;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.EntityBlock;
@@ -102,6 +105,59 @@ public final class FruitBlock extends Block implements BonemealableBlock, Entity
             pick(server, pos, state);
         }
         return InteractionResult.SUCCESS;
+    }
+
+    /** A grafting knife takes a cutting; a cutting from a related tree turns this spot into its fruit. */
+    @Override
+    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+            InteractionHand hand, BlockHitResult hit) {
+        boolean knife = stack.is(Content.item("grafting_knife"));
+        Graft graft = stack.get(OrchardContent.GRAFT.get());
+        if (plant() || !knife && graft == null) {
+            return super.useItemOn(stack, state, level, pos, player, hand, hit);
+        }
+        if (level instanceof ServerLevel server) {
+            if (knife) {
+                popResource(server, pos, cutting(server, pos));
+                server.playSound(null, pos, SoundEvents.SHEEP_SHEAR, SoundSource.BLOCKS, 0.8F, 1.3F);
+            } else if (graft(server, pos, graft, stack.getOrDefault(OrchardContent.TRAITS.get(), Traits.WILD))) {
+                stack.consume(1, player);
+                server.playSound(null, pos, SoundEvents.AXE_STRIP, SoundSource.BLOCKS, 0.8F, 1.3F);
+            } else {
+                return InteractionResult.FAIL;
+            }
+        }
+        return InteractionResult.SUCCESS;
+    }
+
+    public ItemStack cutting(ServerLevel level, BlockPos pos) {
+        return Graft.cutting(fruit, TreeBlockEntity.traits(level, pos));
+    }
+
+    /** Grafts a cutting here. False when the trees are not related or this one already carries its fill of fruit kinds. */
+    public boolean graft(ServerLevel level, BlockPos pos, Graft graft, Traits traits) {
+        if (!(Growth.block("hanging_" + graft.fruit()) instanceof FruitBlock other) || other == this
+                || !other.species.family().equals(species.family()) || !(level.getBlockEntity(pos) instanceof TreeBlockEntity own)) {
+            return false;
+        }
+        long tree = own.tree();
+        int range = 8;
+        Set<Block> kinds = new HashSet<>();
+        for (BlockPos at : BlockPos.betweenClosed(pos.offset(-range, -range, -range), pos.offset(range, range, range))) {
+            if (level.getBlockState(at).getBlock() instanceof FruitBlock hanging
+                    && level.getBlockEntity(at) instanceof TreeBlockEntity entity && entity.tree() == tree) {
+                kinds.add(hanging);
+            }
+        }
+        if (!kinds.contains(other) && kinds.size() >= Settings.graftMaxKinds.get()) {
+            return false;
+        }
+        level.setBlock(pos, other.defaultBlockState(), 3 | Block.UPDATE_SKIP_ON_PLACE);
+        if (level.getBlockEntity(pos) instanceof TreeBlockEntity entity) {
+            entity.set(traits, tree);
+        }
+        level.scheduleTick(pos, other, Settings.ripenTicks(Settings.graftDays.get(), other.species, traits, level, pos));
+        return true;
     }
 
     /** Drops the ripe fruit and starts it growing back. */

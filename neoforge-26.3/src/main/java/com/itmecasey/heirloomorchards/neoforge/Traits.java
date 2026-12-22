@@ -53,12 +53,15 @@ public record Traits(int yield, int speed, int flavor, int hardiness, int variet
                 .withStyle(style -> style.withItalic(false).withColor(ChatFormatting.GRAY));
     }
 
+    List<Component> lines() {
+        return List.of(line("yield", yield), line("speed", speed), line("flavor", flavor), line("hardiness", hardiness));
+    }
+
     /** Marks a sapling with these traits. A one star sapling stays plain, so wild ones stack. */
     public ItemStack sapling(ItemStack stack) {
         if (!plain()) {
             stack.set(OrchardContent.TRAITS.get(), this);
-            stack.set(DataComponents.LORE, new ItemLore(List.of(line("yield", yield), line("speed", speed), line("flavor", flavor),
-                    line("hardiness", hardiness))));
+            stack.set(DataComponents.LORE, new ItemLore(lines()));
         }
         return stack;
     }

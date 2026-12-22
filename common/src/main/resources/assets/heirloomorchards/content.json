@@ -1288,7 +1288,7 @@
   },
   {
    "id": "sap_tap",
-   "type": "staged",
+   "type": "sap_tap",
    "item": true,
    "stages": 3
   },

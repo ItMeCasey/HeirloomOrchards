@@ -3,6 +3,7 @@ package com.itmecasey.heirloomorchards.neoforge;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.itmecasey.barelycore.api.flora.BarelyCoreFlora;
 import com.itmecasey.barelycore.api.registration.BarelyCoreRegistrations;
 import com.itmecasey.barelycore.api.registration.BarelyCoreTabs;
 import com.itmecasey.heirloomorchards.ModInfo;
@@ -64,6 +65,14 @@ public final class Content {
         for (JsonElement element : content.getAsJsonArray("items")) {
             item(element.getAsString(), Item::new);
         }
+        // an axe strips every log, as it does vanilla ones
+        for (JsonElement element : content.getAsJsonArray("blocks")) {
+            String id = element.getAsJsonObject().get("id").getAsString();
+            if (id.endsWith("_log") && !id.startsWith("stripped_")) {
+                String stripped = "stripped_" + id.replace("ancient_", "");
+                BarelyCoreFlora.strippable(() -> Growth.block(id), () -> Growth.block(stripped));
+            }
+        }
         BarelyCoreTabs.register(ModInfo.ID, "main", Component.translatable("itemGroup." + ModInfo.ID),
                 () -> ITEMS.get(0).get(), output -> ITEMS.forEach(item -> output.accept(item.get())));
     }
@@ -77,7 +86,8 @@ public final class Content {
         BlockBehaviour.Properties wood = base.strength(2.0F, 3.0F).sound(SoundType.WOOD);
         return switch (type) {
             case "cube" -> new Block(wood);
-            case "pillar" -> new RotatedPillarBlock(wood);
+            case "pillar" -> id.equals("cinnamon_log") ? new CinnamonLogBlock(wood) : new RotatedPillarBlock(wood);
+            case "sap_tap" -> new SapTapBlock(wood.noOcclusion());
             case "leaves" -> new UntintedParticleLeavesBlock(0.0F, ParticleTypes.CHERRY_LEAVES, AmbientLeavesBlockSoundPlayer.noAmbientSound(),
                     base.strength(0.2F).sound(SoundType.GRASS).randomTicks().noOcclusion());
             case "sapling" -> new OrchardSaplingBlock(Species.valueOf(id.replace("_sapling", "").toUpperCase(java.util.Locale.ROOT)),
