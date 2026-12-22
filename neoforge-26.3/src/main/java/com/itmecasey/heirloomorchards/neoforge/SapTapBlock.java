@@ -16,7 +16,11 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
@@ -29,7 +33,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * A tap on a maple or rubber trunk; {@code facing} points at the log. It fills in two steps. Full, a maple tap fills a bucket
  * with sap and a rubber tap gives resin.
  */
-public final class SapTapBlock extends Block {
+public final class SapTapBlock extends Block implements EntityBlock {
     public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
     public static final IntegerProperty STAGE = IntegerProperty.create("stage", 0, 2);
     private static final VoxelShape SHAPE = Block.column(10.0, 0.0, 16.0);
@@ -57,12 +61,24 @@ public final class SapTapBlock extends Block {
     }
 
     /** "maple", "rubber" or null: what the trunk behind this tap gives. */
-    private static String tree(BlockState state, Level level, BlockPos pos) {
+    static String tree(BlockState state, Level level, BlockPos pos) {
         Block log = level.getBlockState(pos.relative(state.getValue(FACING))).getBlock();
         if (log == Growth.block("maple_log") || log == Growth.block("ancient_maple_log")) {
             return "maple";
         }
         return log == Growth.block("rubberwood_log") || log == Growth.block("ancient_rubberwood_log") ? "rubber" : null;
+    }
+
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new SapTapBlockEntity(pos, state);
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+        return level.isClientSide() || type != OrchardContent.SAP_TAP.get() ? null
+                : (BlockEntityTicker<T>) (BlockEntityTicker<SapTapBlockEntity>) SapTapBlockEntity::serverTick;
     }
 
     @Override
@@ -97,9 +113,22 @@ public final class SapTapBlock extends Block {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        // a sap bucket a hopper's bucket filled and nothing has taken yet
+        if (level.getBlockEntity(pos) instanceof SapTapBlockEntity tap && tap.holdsSap()) {
+            if (level instanceof ServerLevel) {
+                ItemStack sap = tap.removeItemNoUpdate(SapTapBlockEntity.OUTPUT);
+                if (!player.getInventory().add(sap)) {
+                    popResource(level, pos, sap);
+                }
+            }
+            return InteractionResult.SUCCESS;
+        }
         if (state.getValue(STAGE) == 2 && "rubber".equals(tree(state, level, pos))) {
             if (level instanceof ServerLevel server) {
-                popResource(server, pos, new ItemStack(Content.item("rubber_resin")));
+                // a hopper may have just taken this filling's resin
+                if (!(level.getBlockEntity(pos) instanceof SapTapBlockEntity tap && tap.resinTaken())) {
+                    popResource(server, pos, new ItemStack(Content.item("rubber_resin")));
+                }
                 emptied(server, pos, state);
             }
             return InteractionResult.SUCCESS;
@@ -107,10 +136,13 @@ public final class SapTapBlock extends Block {
         return InteractionResult.PASS;
     }
 
-    private void emptied(ServerLevel level, BlockPos pos, BlockState state) {
+    void emptied(ServerLevel level, BlockPos pos, BlockState state) {
         level.playSound(null, pos, SoundEvents.BUCKET_FILL, SoundSource.BLOCKS, 1.0F, 1.0F);
         Visuals.tapped(level, pos);
         level.setBlock(pos, state.setValue(STAGE, 0), 3);
+        if (level.getBlockEntity(pos) instanceof SapTapBlockEntity tap) {
+            tap.drained();
+        }
         level.scheduleTick(pos, this, Settings.ticks(Settings.tapDays.get()));
     }
 }

@@ -6,6 +6,7 @@ import static com.itmecasey.heirloomorchards.neoforge.dev.SelfTest.block;
 import static com.itmecasey.heirloomorchards.neoforge.dev.SelfTest.check;
 import static com.itmecasey.heirloomorchards.neoforge.dev.SelfTest.config;
 
+import com.itmecasey.barelycore.api.compat.BarelyCoreTransfers;
 import com.itmecasey.heirloomorchards.ModInfo;
 import com.itmecasey.heirloomorchards.neoforge.Content;
 import com.itmecasey.heirloomorchards.neoforge.FoodItem;
@@ -38,6 +39,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
@@ -49,6 +51,7 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.HopperBlock;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -67,6 +70,8 @@ final class Later {
         sizes(level);
         ageAndTending(level);
         stations(level);
+        hoppers(level);
+        pipeRackFill(level);
         drops(level);
         woods(level);
         world(server, level);
@@ -179,6 +184,122 @@ final class Later {
                 && level.getBlockState(RACK).getValue(StationBlock.STAGE) == 1);
     }
 
+    private static final BlockPos HOPPER_PRESS = new BlockPos(96, Y + 1, 124);
+    private static final BlockPos HOPPER_RACK = new BlockPos(100, Y + 1, 124);
+    private static final BlockPos HOPPER_MAPLE = new BlockPos(104, Y + 1, 124);
+    private static final BlockPos HOPPER_RUBBER = new BlockPos(108, Y + 1, 124);
+
+    private static void hopper(ServerLevel level, BlockPos pos, Direction facing, ItemStack... load) {
+        level.setBlockAndUpdate(pos, Blocks.HOPPER.defaultBlockState().setValue(HopperBlock.FACING, facing));
+        for (int i = 0; i < load.length; i++) {
+            ((Container) level.getBlockEntity(pos)).setItem(i, load[i]);
+        }
+    }
+
+    /** Real hoppers: fed from above and the side, emptied from below. The sprint gives them the time. */
+    private static void hoppers(ServerLevel level) {
+        for (BlockPos station : new BlockPos[] {HOPPER_PRESS, HOPPER_RACK, HOPPER_MAPLE, HOPPER_RUBBER}) {
+            level.setBlockAndUpdate(station.below(2), Blocks.STONE.defaultBlockState());
+            hopper(level, station.below(), Direction.DOWN);
+        }
+        level.setBlockAndUpdate(HOPPER_PRESS, block("fruit_press").defaultBlockState());
+        hopper(level, HOPPER_PRESS.above(), Direction.DOWN, new ItemStack(Content.item("pear"), 4));
+        hopper(level, HOPPER_PRESS.east(), Direction.WEST, new ItemStack(Items.GLASS_BOTTLE, 2));
+        level.setBlockAndUpdate(HOPPER_RACK, block("drying_rack").defaultBlockState());
+        hopper(level, HOPPER_RACK.above(), Direction.DOWN, new ItemStack(Content.item("plum"), 3));
+        level.setBlockAndUpdate(HOPPER_MAPLE.north(), block("maple_log").defaultBlockState());
+        level.setBlockAndUpdate(HOPPER_MAPLE, block("sap_tap").defaultBlockState().setValue(SapTapBlock.STAGE, 2));
+        hopper(level, HOPPER_MAPLE.east(), Direction.WEST, new ItemStack(Items.BUCKET));
+        level.setBlockAndUpdate(HOPPER_RUBBER.north(), block("rubberwood_log").defaultBlockState());
+        level.setBlockAndUpdate(HOPPER_RUBBER, block("sap_tap").defaultBlockState().setValue(SapTapBlock.STAGE, 2));
+    }
+
+    private static int held(ServerLevel level, BlockPos pos, net.minecraft.world.item.Item item) {
+        return ((Container) level.getBlockEntity(pos)).countItem(item);
+    }
+
+    private static void hopperResults(ServerLevel level) {
+        int juice = held(level, HOPPER_PRESS.below(), Content.item("pear_juice"));
+        check("hoppers run the press and take the juice (" + juice + ")", juice == 2
+                && held(level, HOPPER_PRESS.above(), Content.item("pear")) == 0
+                && held(level, HOPPER_PRESS.east(), Items.GLASS_BOTTLE) == 0
+                && held(level, HOPPER_PRESS.below(), Content.item("pear")) == 0);
+        int prunes = held(level, HOPPER_RACK.below(), Content.item("prune"));
+        check("hoppers fill the rack and take the dried fruit (" + prunes + ")", prunes == 3
+                && held(level, HOPPER_RACK.below(), Content.item("plum")) == 0);
+        check("a hopper's bucket fills with sap and comes out below", held(level, HOPPER_MAPLE.below(), Content.item("maple_sap_bucket")) == 1
+                && level.getBlockState(HOPPER_MAPLE).getValue(SapTapBlock.STAGE) < 2);
+        int resin = held(level, HOPPER_RUBBER.below(), Content.item("rubber_resin"));
+        check("a hopper takes one resin from a full rubber tap (" + resin + ")", resin == 1
+                && level.getBlockState(HOPPER_RUBBER).getValue(SapTapBlock.STAGE) < 2);
+    }
+
+    /** The item capability itself, which is what other mods' pipes use. */
+    private static void pipes(ServerLevel level) {
+        BlockPos pos = new BlockPos(116, Y, 124);
+        StationBlockEntity press = station(level, pos, "fruit_press");
+        var side = BarelyCoreTransfers.items(level, pos, Direction.NORTH);
+        var below = BarelyCoreTransfers.items(level, pos, Direction.DOWN);
+        check("a press offers pipes its sides", side != null && below != null);
+        check("a pipe cannot push in from below", below.insert(new ItemStack(Content.item("pear"), 4), false).getCount() == 4);
+        check("a pipe cannot push other things in", side.insert(new ItemStack(Items.STICK), false).getCount() == 1);
+        int left = side.insert(new ItemStack(Content.item("pear"), 10), false).getCount();
+        check("a press takes one batch of fruit ahead (" + left + " left over)", left == 6 && press.contents().getFirst().getCount() == 4);
+        config("pressSeconds", 600.0);
+        side.insert(new ItemStack(Items.GLASS_BOTTLE), false);
+        press.setItem(2, new ItemStack(Content.item("pear_juice"), 3));
+        ItemStack out = ItemStack.EMPTY;
+        for (int slot = 0; slot < below.size(); slot++) {
+            ItemStack seen = below.extract(slot, 64, true);
+            if (!seen.isEmpty()) {
+                out = seen;
+            }
+        }
+        check("a pipe only looking takes nothing", out.getCount() == 3 && press.output().getCount() == 3);
+        for (int slot = 0; slot < below.size(); slot++) {
+            below.extract(slot, 64, false);
+        }
+        check("a pipe takes the output from below and no fruit", press.output().isEmpty() && press.contents().getFirst().getCount() >= 2);
+        level.removeBlock(pos, false);
+        config("pressSeconds", null);
+
+    }
+
+    private static final BlockPos PIPE_RACK = new BlockPos(120, Y, 124);
+
+    /** Loaded through the capability before the sprint, so its pieces dry on their own. */
+    private static void pipeRackFill(ServerLevel level) {
+        StationBlockEntity rack = station(level, PIPE_RACK, "drying_rack");
+        var in = BarelyCoreTransfers.items(level, PIPE_RACK, Direction.UP);
+        var out = BarelyCoreTransfers.items(level, PIPE_RACK, Direction.DOWN);
+        check("a pipe fills the rack, a piece to a slot", in.insert(new ItemStack(Content.item("plum"), 2), false).isEmpty()
+                && rack.contents().size() == 2 && rack.contents().getFirst().getCount() == 1);
+        boolean drying = true;
+        for (int slot = 0; slot < out.size(); slot++) {
+            drying &= out.extract(slot, 64, false).isEmpty();
+        }
+        check("a pipe cannot take a piece that is still drying", drying);
+    }
+
+    private static void pipeRackEmpty(ServerLevel level) {
+        StationBlockEntity rack = (StationBlockEntity) level.getBlockEntity(PIPE_RACK);
+        var out = BarelyCoreTransfers.items(level, PIPE_RACK, Direction.DOWN);
+        int seen = 0;
+        int still = 0;
+        int got = 0;
+        for (int slot = 0; slot < out.size(); slot++) {
+            seen += out.extract(slot, 64, true).getCount();
+        }
+        for (int slot = 0; slot < out.size(); slot++) {
+            still += out.extract(slot, 64, true).getCount();
+        }
+        for (int slot = 0; slot < out.size(); slot++) {
+            got += out.extract(slot, 64, false).getCount();
+        }
+        check("a pipe takes each dried piece once (" + seen + ", " + still + ", " + got + ")", seen == 2 && still == 2 && got == 2
+                && rack.contents().isEmpty());
+    }
+
     private static int count(ServerLevel level, BlockPos pos, ItemStack of) {
         return level.getEntities(EntityTypes.ITEM, e -> e.getItem().is(of.getItem()) && e.blockPosition().closerThan(pos, 4)).stream()
                 .mapToInt(e -> e.getItem().getCount()).sum();
@@ -209,15 +330,20 @@ final class Later {
     /** The ancient logs at an ancient tree's foot give what the plain ones do. */
     private static void ancientLogs(ServerLevel level) {
         BlockPos pos = new BlockPos(112, Y, 112);
-        level.setBlockAndUpdate(pos, block("ancient_cinnamon_log").defaultBlockState());
-        var hit = new BlockHitResult(Vec3.atCenterOf(pos), Direction.SOUTH, pos, false);
         // core-bypass: dev-only self test; the game's use call needs a player and Core has no fake one
         var player = net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(level);
-        ItemStack axe = new ItemStack(Items.IRON_AXE);
-        player.setItemInHand(InteractionHand.MAIN_HAND, axe);
-        level.getBlockState(pos).useItemOn(axe, level, player, InteractionHand.MAIN_HAND, hit);
-        player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
-        check("an ancient cinnamon log gives bark", count(level, pos, "cinnamon_bark") == 1);
+        for (String name : new String[] {"cinnamon_log", "ancient_cinnamon_log"}) {
+            level.getEntities(EntityTypes.ITEM, e -> true).forEach(e -> e.discard());
+            level.setBlockAndUpdate(pos, block(name).defaultBlockState());
+            var hit = new BlockHitResult(Vec3.atCenterOf(pos), Direction.SOUTH, pos, false);
+            ItemStack axe = new ItemStack(Items.IRON_AXE);
+            player.setItemInHand(InteractionHand.MAIN_HAND, axe);
+            // the whole right click, as a player's goes, so whatever takes it before the block is in the check
+            player.gameMode.useItemOn(player, level, axe, InteractionHand.MAIN_HAND, hit);
+            player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+            check("an axe on " + name + " strips it and gives bark", count(level, pos, "cinnamon_bark") == 1
+                    && level.getBlockState(pos).is(block("stripped_cinnamon_log")));
+        }
         for (String wood : new String[] {"maple", "rubberwood"}) {
             BlockPos log = new BlockPos(wood.equals("maple") ? 116 : 120, Y, 112);
             level.setBlockAndUpdate(log, block("ancient_" + wood + "_log").defaultBlockState());
@@ -265,7 +391,10 @@ final class Later {
         StationBlockEntity press = (StationBlockEntity) level.getBlockEntity(PRESS);
         check("the press finishes its batch and keeps the spare pear", press.making().isEmpty() && press.contents().size() == 1
                 && press.contents().getFirst().getCount() == 1 && level.getBlockState(PRESS).getValue(StationBlock.STAGE) == 1);
-        check("juice drops from the press", !level.getEntities(EntityTypes.ITEM, e -> e.getItem().is(Content.item("pear_juice"))).isEmpty());
+        check("juice waits in the press until taken", press.output().is(Content.item("pear_juice")));
+        press.take(level, null);
+        check("an empty hand takes the juice and leaves the pear", press.output().isEmpty() && press.contents().size() == 1
+                && !level.getEntities(EntityTypes.ITEM, e -> e.getItem().is(Content.item("pear_juice"))).isEmpty());
         check("the plum on the rack is dried", level.getBlockState(RACK).getValue(StationBlock.STAGE) == 2);
         StationBlockEntity rack = (StationBlockEntity) level.getBlockEntity(RACK);
         rack.take(level, null);
@@ -274,6 +403,9 @@ final class Later {
         config("pressSeconds", null);
         config("dryMinutes", null);
         level.getEntities(EntityTypes.ITEM, e -> true).forEach(e -> e.discard());
+        hopperResults(level);
+        pipes(level);
+        pipeRackEmpty(level);
         brokenPress(level);
         ancientLogs(level);
     }

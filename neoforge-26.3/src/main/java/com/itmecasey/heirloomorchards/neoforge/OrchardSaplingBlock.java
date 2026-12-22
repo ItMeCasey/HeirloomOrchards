@@ -1,8 +1,12 @@
 package com.itmecasey.heirloomorchards.neoforge;
 
+import com.itmecasey.heirloomorchards.ModInfo;
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
@@ -17,6 +21,7 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.BonemealableBlock;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.VegetationBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -32,6 +37,9 @@ import net.minecraft.world.phys.BlockHitResult;
 /** A sapling that grows like a vanilla one: in light, on random ticks, hurried by bone meal. The long wait is the fruit's. */
 public final class OrchardSaplingBlock extends VegetationBlock implements BonemealableBlock, EntityBlock {
     public static final IntegerProperty STAGE = BlockStateProperties.STAGE;
+    /** The warm-climate trees that grow wild in savannas and badlands. */
+    private static final TagKey<Block> RED_SAND_SAPLINGS = TagKey.create(Registries.BLOCK,
+            Identifier.fromNamespaceAndPath(ModInfo.ID, "red_sand_saplings"));
     public final Species species;
 
     public OrchardSaplingBlock(Species species, Properties properties) {
@@ -40,10 +48,11 @@ public final class OrchardSaplingBlock extends VegetationBlock implements Boneme
         registerDefaultState(defaultBlockState().setValue(STAGE, 0));
     }
 
-    /** Palms grow wild on beaches and in deserts, so their saplings take sand too. */
+    /** Palms grow wild on beaches and in deserts, so their saplings take sand too, and badlands trees take red sand. */
     @Override
     protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
-        return super.mayPlaceOn(state, level, pos) || species.shape == Species.Shape.PALM && state.is(BlockTags.SAND);
+        return super.mayPlaceOn(state, level, pos) || species.shape == Species.Shape.PALM && state.is(BlockTags.SAND)
+                || state.is(Blocks.RED_SAND) && defaultBlockState().is(RED_SAND_SAPLINGS);
     }
 
     @Override

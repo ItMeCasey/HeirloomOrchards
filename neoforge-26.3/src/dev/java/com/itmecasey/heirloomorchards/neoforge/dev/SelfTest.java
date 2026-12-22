@@ -13,6 +13,7 @@ import com.itmecasey.heirloomorchards.neoforge.SapTapBlock;
 import com.itmecasey.heirloomorchards.neoforge.Graft;
 import com.itmecasey.heirloomorchards.neoforge.Traits;
 import com.itmecasey.heirloomorchards.neoforge.TreeBlockEntity;
+import com.itmecasey.heirloomorchards.neoforge.WildTreeFeature;
 import com.itmecasey.heirloomorchards.neoforge.OrchardContent;
 import java.util.ArrayList;
 import java.util.List;
@@ -235,6 +236,27 @@ public final class SelfTest {
             boolean stands = block(palm + "_sapling").defaultBlockState().canSurvive(level, pos);
             check(palm + " sapling " + (palm.equals("apple") ? "does not stand" : "stands") + " on sand", stands != palm.equals("apple"));
         }
+        redSand(level);
+    }
+
+    /** What can grow wild on red or plain sand can be planted there again, and nothing else grows wild on it. */
+    private static void redSand(ServerLevel level) {
+        BlockPos pos = new BlockPos(80, Y, 140);
+        level.setBlockAndUpdate(pos.below(), Blocks.RED_SAND.defaultBlockState());
+        for (String tree : new String[] {"orange", "lemon", "fig", "pomegranate", "olive", "almond", "pistachio", "carob", "date"}) {
+            check(tree + " sapling stands on red sand", block(tree + "_sapling").defaultBlockState().canSurvive(level, pos));
+        }
+        check("an apple sapling does not stand on red sand", !block("apple_sapling").defaultBlockState().canSurvive(level, pos));
+        config("climateMatters", false);
+        boolean apple = new WildTreeFeature(List.of("apple"), false).plant(level, level.getRandom(), pos);
+        boolean fig = new WildTreeFeature(List.of("apple", "fig"), false).plant(level, level.getRandom(), pos);
+        check("only a tree that can be replanted grows wild on red sand", !apple && fig
+                && level.getBlockState(pos).is(block("orchardwood_log")));
+        BlockPos sand = pos.offset(20, 0, 0);
+        level.setBlockAndUpdate(sand.below(), Blocks.SAND.defaultBlockState());
+        check("an orange does not grow wild on plain sand", !new WildTreeFeature(List.of("orange"), false)
+                .plant(level, level.getRandom(), sand));
+        config("climateMatters", null);
     }
 
     private static void grafting(ServerLevel level) {

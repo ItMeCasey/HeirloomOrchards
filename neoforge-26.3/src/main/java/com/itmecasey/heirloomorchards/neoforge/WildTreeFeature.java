@@ -1,11 +1,14 @@
 package com.itmecasey.heirloomorchards.neoforge;
 
+import com.itmecasey.heirloomorchards.ModInfo;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.mojang.serialization.Codec;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
@@ -14,7 +17,7 @@ import net.minecraft.world.level.levelgen.feature.Feature;
 
 /**
  * A wild orchard tree, or with {@code ancient} a rare giant one with better traits. The datapack's feature lists which kinds
- * grow in a place; of those, only the ones that like its climate do. How often it is tried is in the config.
+ * grow in a place; of those, only the ones that like its climate and whose sapling could be planted there do. How often it is tried is in the config.
  */
 public record WildTreeFeature(List<String> species, boolean ancient) implements Feature {
     public static final MapCodec<WildTreeFeature> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
@@ -34,6 +37,12 @@ public record WildTreeFeature(List<String> species, boolean ancient) implements 
         return plant(level, random, origin);
     }
 
+    /** Whether the tree's sapling takes this ground, so a wild tree can always be replanted where it stood. */
+    private static boolean plantable(Species kind, WorldGenLevel level, BlockPos origin) {
+        return BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath(ModInfo.ID, kind.id() + "_sapling"))
+                .defaultBlockState().canSurvive(level, origin);
+    }
+
     /** Grows one tree here without the rarity roll. */
     public boolean plant(WorldGenLevel level, RandomSource random, BlockPos origin) {
         if (!level.getBlockState(origin.below()).is(BlockTags.SUPPORTS_VEGETATION) && !level.getBlockState(origin.below()).is(BlockTags.SAND)
@@ -43,7 +52,7 @@ public record WildTreeFeature(List<String> species, boolean ancient) implements 
         List<Species> suited = new ArrayList<>();
         for (String name : species) {
             for (Species kind : Species.values()) {
-                if (kind.id().equals(name) && Settings.likesClimate(kind, level, origin)) {
+                if (kind.id().equals(name) && Settings.likesClimate(kind, level, origin) && plantable(kind, level, origin)) {
                     suited.add(kind);
                 }
             }

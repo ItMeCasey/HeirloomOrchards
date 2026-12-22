@@ -32,6 +32,9 @@ public class OrchardSmwtiPlugin implements ISmwtiPlugin {
                 for (ItemStack stack : station.contents()) {
                     tooltip.item(stack, stack.getHoverName());
                 }
+                if (!station.output().isEmpty()) {
+                    tooltip.item(station.output(), station.output().getHoverName());
+                }
                 if (!station.making().isEmpty()) {
                     tooltip.item(station.making(), station.making().getHoverName());
                 }

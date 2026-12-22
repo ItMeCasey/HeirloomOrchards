@@ -31,6 +31,9 @@ Spend: none
 - [x] BEI, JEI and REI pages, SMWTI lines, ModJS global and KubeJS helper, checked in a dev client and self test (w:4)
 - [x] First playthrough fixes: angled block item icons, fruit growth sizes, tall banana plant, sap tap post, checked in a hidden client and self test (w:3)
 
+- [x] Hoppers and pipes on the press, rack and sap tap, self tested with real hoppers (w:2)
+- [x] Cinnamon bark, sand and red sand planting, ancient logs, broken press and recipe viewer harvest pages checked in a hidden client (w:2)
+
 ## Branding and listing
 - [x] Banners, CurseForge description and listing kit (w:2)
 - [x] Gallery pictures rendered with Diorama and captured in game (w:2)

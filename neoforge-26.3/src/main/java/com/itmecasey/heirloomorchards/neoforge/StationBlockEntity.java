@@ -7,14 +7,18 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.Container;
+import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemLore;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -22,19 +26,43 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
 /**
- * What a press or a rack holds. The press keeps one kind of fruit until a container is brought, then runs one batch. The rack
- * holds single pieces, each drying on its own clock. Ingredient stars carry over to what comes out.
+ * What a press or a rack holds. The press keeps one kind of fruit until a container is brought, then runs one batch and keeps
+ * what comes out until it is taken. The rack holds single pieces, each drying on its own clock. Ingredient stars carry over to
+ * what comes out.
+ *
+ * <p>Hoppers and pipes put things in from the top and sides and take what is made from the bottom. The press's slots are
+ * fruit, container and output; the rack has one slot for each piece.
  */
-public final class StationBlockEntity extends BlockEntity {
+public final class StationBlockEntity extends BlockEntity implements WorldlyContainer {
+    private static final int FRUIT = 0;
+    private static final int BOTTLE = 1;
+    private static final int OUTPUT = 2;
+    private static final int[] PRESS_IN = {FRUIT, BOTTLE};
+    private static final int[] PRESS_OUT = {OUTPUT};
+
     /** A stack on the station: when it is ready (game time, 0 for not running) and what it turns into (empty for nothing yet). */
     private record Held(ItemStack item, long ready, ItemStack result) {
+        static final Held NONE = new Held(ItemStack.EMPTY, 0, ItemStack.EMPTY);
+
+        /** Nothing left: never filled, or its dried piece has been taken. */
+        boolean free() {
+            return item.isEmpty() || ready > 0 && result.isEmpty();
+        }
+
         static final Codec<Held> CODEC = RecordCodecBuilder.create(i -> i.group(
-                ItemStack.CODEC.fieldOf("item").forGetter(Held::item),
+                ItemStack.OPTIONAL_CODEC.fieldOf("item").forGetter(Held::item),
                 Codec.LONG.fieldOf("ready").forGetter(Held::ready),
                 ItemStack.OPTIONAL_CODEC.fieldOf("result").forGetter(Held::result)).apply(i, Held::new));
     }
 
+    /** The press's fruit, or the rack's pieces. A rack slot keeps its place, so hoppers and pipes can count on it. */
     private final List<Held> held = new ArrayList<>();
+    /** Containers a hopper or pipe has left for the press. */
+    private ItemStack bottles = ItemStack.EMPTY;
+    /** What the press has made and nobody has taken yet. */
+    private ItemStack output = ItemStack.EMPTY;
+    /** Set when the contents may have changed from outside, for the next tick to act on. */
+    private boolean dirty = true;
     /** The press's running batch. */
     private ItemStack making = ItemStack.EMPTY;
     /** What went into the running batch, given back if the press is broken before it is done. */
@@ -51,7 +79,12 @@ public final class StationBlockEntity extends BlockEntity {
 
     /** What the station holds, for tooltips, scripts and tests. */
     public List<ItemStack> contents() {
-        return held.stream().map(h -> h.item().copy()).toList();
+        return held.stream().filter(h -> !h.free()).map(h -> h.item().copy()).toList();
+    }
+
+    /** What the press has finished and still holds. */
+    public ItemStack output() {
+        return output.copy();
     }
 
     public ItemStack making() {
@@ -62,7 +95,7 @@ public final class StationBlockEntity extends BlockEntity {
     public long remaining() {
         long next = -1;
         long now = level.getGameTime();
-        if (!making.isEmpty()) {
+        if (!making.isEmpty() && (done > now || fits(making))) {
             next = Math.max(0, done - now);
         }
         for (Held h : held) {
@@ -83,7 +116,7 @@ public final class StationBlockEntity extends BlockEntity {
             return false;
         }
         List<ProcessRecipe> recipes = Processes.of(level, true);
-        ItemStack in = held.isEmpty() ? ItemStack.EMPTY : held.getFirst().item();
+        ItemStack in = fruit();
         // a container for what is already loaded starts the batch
         if (!in.isEmpty()) {
             for (ProcessRecipe recipe : recipes) {
@@ -92,10 +125,7 @@ public final class StationBlockEntity extends BlockEntity {
                     ItemStack result = graded(recipe.result().create(), List.of(in));
                     List<ItemStack> batch = List.of(in.copyWithCount(recipe.count()), stack.copyWithCount(1));
                     stack.consume(1, player);
-                    in.shrink(recipe.count());
-                    if (in.isEmpty()) {
-                        held.clear();
-                    }
+                    spend(in, recipe.count());
                     start(level, recipe, result, batch);
                     return true;
                 }
@@ -143,7 +173,8 @@ public final class StationBlockEntity extends BlockEntity {
 
     private boolean putRack(ServerLevel level, Player player, ItemStack stack) {
         var recipe = Processes.drying(level, stack);
-        if (recipe.isEmpty() || held.size() >= Settings.rackSlots.get()) {
+        int slot = freeSlot();
+        if (recipe.isEmpty() || slot < 0) {
             return false;
         }
         ProcessRecipe r = recipe.get();
@@ -151,34 +182,81 @@ public final class StationBlockEntity extends BlockEntity {
         if (stack.getCount() < r.count()) {
             return false;
         }
-        int ticks = r.time() > 0 ? r.time() : Math.max(1, (int) Math.round(Settings.dryMinutes.get() * 1200));
         stack.consume(r.count(), player);
-        held.add(new Held(piece, level.getGameTime() + ticks, graded(r.result().create(), List.of(piece))));
+        set(slot, drying(level, r, piece));
         sound(level, SoundEvents.WOOD_PLACE);
-        level.scheduleTick(worldPosition, getBlockState().getBlock(), (int) remaining());
+        schedule(level);
         update(level);
         return true;
     }
 
-    /** Takes out what an empty hand can: dried pieces first, else what has not been used yet. */
-    public boolean take(ServerLevel level, Player player) {
-        if (held.isEmpty()) {
-            return false;
-        }
-        long now = level.getGameTime();
-        List<Held> ready = held.stream().filter(h -> !h.result().isEmpty() && h.ready() <= now).toList();
-        List<ItemStack> out = new ArrayList<>();
-        if (!ready.isEmpty()) {
-            ready.forEach(h -> out.add(h.result().copy()));
-            held.removeAll(ready);
-        } else {
-            out.add(held.removeLast().item().copy());
-        }
-        for (ItemStack stack : out) {
-            if (player == null || !player.getInventory().add(stack)) {
-                Block.popResource(level, worldPosition.above(), stack);
+    private static Held drying(ServerLevel level, ProcessRecipe r, ItemStack piece) {
+        int ticks = r.time() > 0 ? r.time() : Math.max(1, (int) Math.round(Settings.dryMinutes.get() * 1200));
+        return new Held(piece, level.getGameTime() + ticks, graded(r.result().create(), List.of(piece)));
+    }
+
+    private int freeSlot() {
+        for (int i = 0; i < Settings.rackSlots.get(); i++) {
+            if (i >= held.size() || held.get(i).free()) {
+                return i;
             }
         }
+        return -1;
+    }
+
+    private void set(int slot, Held piece) {
+        while (held.size() <= slot) {
+            held.add(Held.NONE);
+        }
+        held.set(slot, piece);
+    }
+
+    /** One scheduled tick is pending for a block at most, so this asks for the soonest. */
+    private void schedule(ServerLevel level) {
+        long left = remaining();
+        if (left >= 0) {
+            level.scheduleTick(worldPosition, getBlockState().getBlock(), (int) Math.clamp(left, 1, Integer.MAX_VALUE));
+        }
+    }
+
+    /** Takes out what an empty hand can: what is made first, else what has not been used yet. */
+    public boolean take(ServerLevel level, Player player) {
+        long now = level.getGameTime();
+        List<ItemStack> out = new ArrayList<>();
+        if (!output.isEmpty()) {
+            out.add(output);
+            output = ItemStack.EMPTY;
+        } else {
+            for (int i = 0; i < held.size(); i++) {
+                Held h = held.get(i);
+                if (!h.free() && !h.result().isEmpty() && h.ready() <= now) {
+                    out.add(h.result());
+                    held.set(i, Held.NONE);
+                }
+            }
+        }
+        if (out.isEmpty()) {
+            for (int i = held.size() - 1; i >= 0 && out.isEmpty(); i--) {
+                if (!held.get(i).free()) {
+                    out.add(held.get(i).item());
+                    held.set(i, Held.NONE);
+                }
+            }
+        }
+        if (out.isEmpty() && !bottles.isEmpty()) {
+            out.add(bottles);
+            bottles = ItemStack.EMPTY;
+        }
+        if (out.isEmpty()) {
+            return false;
+        }
+        for (ItemStack stack : out) {
+            ItemStack given = stack.copy();
+            if (player == null || !player.getInventory().add(given)) {
+                Block.popResource(level, worldPosition.above(), given);
+            }
+        }
+        dirty = true;
         sound(level, SoundEvents.ITEM_PICKUP);
         update(level);
         return true;
@@ -186,33 +264,110 @@ public final class StationBlockEntity extends BlockEntity {
 
     void tick(ServerLevel level) {
         long now = level.getGameTime();
-        if (!making.isEmpty() && done <= now) {
-            ScriptEvents.fire("press", "x", worldPosition.getX(), "y", worldPosition.getY(), "z", worldPosition.getZ(), "result",
-                    BuiltInRegistries.ITEM.getKey(making.getItem()).toString(), "count", making.getCount());
-            Block.popResource(level, worldPosition.above(), making);
-            making = ItemStack.EMPTY;
-            used.clear();
-            sound(level, SoundEvents.BOTTLE_FILL);
-        }
-        if (!press() && held.stream().anyMatch(h -> h.ready() <= now)) {
+        finish(level);
+        if (!press() && held.stream().anyMatch(h -> !h.free() && h.ready() > 0 && h.ready() <= now)) {
             Visuals.dried(level, worldPosition);
             ScriptEvents.fire("dry", "x", worldPosition.getX(), "y", worldPosition.getY(), "z", worldPosition.getZ());
         }
-        long left = remaining();
-        if (left > 0) {
-            level.scheduleTick(worldPosition, getBlockState().getBlock(), (int) Math.min(left, Integer.MAX_VALUE));
-        }
+        schedule(level);
         update(level);
+    }
+
+    /** Moves a finished batch to the output, once there is room for it. */
+    private void finish(ServerLevel level) {
+        if (making.isEmpty() || done > level.getGameTime() || !fits(making)) {
+            return;
+        }
+        ScriptEvents.fire("press", "x", worldPosition.getX(), "y", worldPosition.getY(), "z", worldPosition.getZ(), "result",
+                BuiltInRegistries.ITEM.getKey(making.getItem()).toString(), "count", making.getCount());
+        if (output.isEmpty()) {
+            output = making;
+        } else {
+            output.grow(making.getCount());
+        }
+        making = ItemStack.EMPTY;
+        used.clear();
+        dirty = true;
+        sound(level, SoundEvents.BOTTLE_FILL);
+        setChanged();
+    }
+
+    private boolean fits(ItemStack result) {
+        return output.isEmpty() || ItemStack.isSameItemSameComponents(output, result)
+                && output.getCount() + result.getCount() <= output.getMaxStackSize();
+    }
+
+    /** Acts on what hoppers and pipes did: they only move stacks, so work starts here. */
+    static void serverTick(Level level, BlockPos pos, BlockState state, StationBlockEntity station) {
+        if (station.dirty && level instanceof ServerLevel server) {
+            station.automate(server);
+            // what automating changed itself is already seen to
+            station.dirty = false;
+        }
+    }
+
+    private void automate(ServerLevel level) {
+        finish(level);
+        if (press()) {
+            ItemStack in = fruit();
+            if (making.isEmpty() && !in.isEmpty() && !bottles.isEmpty()) {
+                for (ProcessRecipe recipe : Processes.of(level, true)) {
+                    if (recipe.ingredient().test(in) && in.getCount() >= recipe.count()
+                            && recipe.container().map(c -> c.test(bottles)).orElse(false)) {
+                        ItemStack result = graded(recipe.result().create(), List.of(in));
+                        List<ItemStack> batch = List.of(in.copyWithCount(recipe.count()), bottles.copyWithCount(1));
+                        bottles.shrink(1);
+                        spend(in, recipe.count());
+                        start(level, recipe, result, batch);
+                        return;
+                    }
+                }
+            } else if (making.isEmpty() && !in.isEmpty()) {
+                Processes.of(level, true).stream()
+                        .filter(r -> r.container().isEmpty() && r.ingredient().test(in) && in.getCount() >= r.count()).findFirst()
+                        .ifPresent(r -> {
+                            ItemStack result = graded(r.result().create(), List.of(in));
+                            List<ItemStack> batch = List.of(in.copyWithCount(r.count()));
+                            spend(in, r.count());
+                            start(level, r, result, batch);
+                        });
+            }
+        } else {
+            for (int i = 0; i < held.size(); i++) {
+                Held h = held.get(i);
+                if (!h.free() && h.ready() == 0) {
+                    var recipe = Processes.drying(level, h.item());
+                    if (recipe.isPresent() && h.item().getCount() >= recipe.get().count()) {
+                        held.set(i, drying(level, recipe.get(), h.item()));
+                        sound(level, SoundEvents.WOOD_PLACE);
+                    }
+                }
+            }
+        }
+        schedule(level);
+        update(level);
+    }
+
+    private ItemStack fruit() {
+        return held.isEmpty() ? ItemStack.EMPTY : held.getFirst().item();
+    }
+
+    private void spend(ItemStack in, int count) {
+        in.shrink(count);
+        if (in.isEmpty()) {
+            held.clear();
+        }
     }
 
     private void update(ServerLevel level) {
         setChanged();
         int stage;
         if (press()) {
-            stage = !making.isEmpty() ? 2 : held.isEmpty() ? 0 : 1;
+            stage = !making.isEmpty() ? 2 : held.isEmpty() && output.isEmpty() ? 0 : 1;
         } else {
             long now = level.getGameTime();
-            stage = held.isEmpty() ? 0 : held.stream().anyMatch(h -> h.ready() > now) ? 1 : 2;
+            List<Held> pieces = held.stream().filter(h -> !h.free()).toList();
+            stage = pieces.isEmpty() ? 0 : pieces.stream().anyMatch(h -> h.ready() == 0 || h.ready() > now) ? 1 : 2;
         }
         BlockState state = level.getBlockState(worldPosition);
         if (state.getBlock() instanceof StationBlock && state.getValue(StationBlock.STAGE) != stage) {
@@ -222,6 +377,156 @@ public final class StationBlockEntity extends BlockEntity {
 
     private void sound(ServerLevel level, SoundEvent sound) {
         level.playSound(null, worldPosition, sound, SoundSource.BLOCKS, 0.8F, 1.0F);
+    }
+
+    @Override
+    public int getContainerSize() {
+        return press() ? 3 : Math.max(Settings.rackSlots.get(), held.size());
+    }
+
+    @Override
+    public boolean isEmpty() {
+        return output.isEmpty() && bottles.isEmpty() && held.stream().allMatch(Held::free);
+    }
+
+    /** The live stack, as a hopper grows it in place. A rack slot shows the dried piece once it is ready. */
+    @Override
+    public ItemStack getItem(int slot) {
+        if (press()) {
+            return slot == FRUIT ? fruit() : slot == BOTTLE ? bottles : slot == OUTPUT ? output : ItemStack.EMPTY;
+        }
+        if (slot >= held.size() || held.get(slot).free()) {
+            return ItemStack.EMPTY;
+        }
+        Held h = held.get(slot);
+        return level != null && h.ready() > 0 && h.ready() <= level.getGameTime() ? h.result() : h.item();
+    }
+
+    @Override
+    public ItemStack removeItem(int slot, int count) {
+        ItemStack stack = getItem(slot);
+        ItemStack taken = stack.isEmpty() || count <= 0 ? ItemStack.EMPTY : stack.split(count);
+        if (!taken.isEmpty()) {
+            if (press() && slot == FRUIT && stack.isEmpty()) {
+                held.clear();
+            }
+            setChanged();
+        }
+        return taken;
+    }
+
+    @Override
+    public ItemStack removeItemNoUpdate(int slot) {
+        return removeItem(slot, Integer.MAX_VALUE);
+    }
+
+    @Override
+    public void setItem(int slot, ItemStack stack) {
+        if (press()) {
+            if (slot == FRUIT) {
+                held.clear();
+                if (!stack.isEmpty()) {
+                    held.add(new Held(stack, 0, ItemStack.EMPTY));
+                }
+            } else if (slot == BOTTLE) {
+                bottles = stack;
+            } else if (slot == OUTPUT) {
+                output = stack;
+            }
+        } else if (stack.isEmpty()) {
+            if (slot < held.size()) {
+                Held h = held.get(slot);
+                // a dried piece taken leaves its slot spent; anything else leaves it empty
+                boolean dried = level != null && h.ready() > 0 && h.ready() <= level.getGameTime();
+                held.set(slot, dried ? new Held(h.item(), h.ready(), ItemStack.EMPTY) : Held.NONE);
+            }
+        } else if (slot < held.size() && held.get(slot).ready() > 0 && level instanceof ServerLevel server
+                && Processes.drying(server, stack).isEmpty()) {
+            // a pipe putting a dried piece back after only trying to take it
+            Held h = held.get(slot);
+            set(slot, new Held(h.item(), h.ready(), stack));
+        } else {
+            set(slot, new Held(stack, 0, ItemStack.EMPTY));
+        }
+        setChanged();
+    }
+
+    @Override
+    public void setChanged() {
+        super.setChanged();
+        dirty = true;
+    }
+
+    /** The press holds one batch of fruit ahead; a rack slot holds one piece's worth. */
+    @Override
+    public int getMaxStackSize(ItemStack stack) {
+        if (level instanceof ServerLevel server) {
+            int batch = Processes.of(server, press()).stream().filter(r -> r.ingredient().test(stack)).mapToInt(ProcessRecipe::count)
+                    .max().orElse(0);
+            if (batch > 0) {
+                return batch;
+            }
+        }
+        return stack.getMaxStackSize();
+    }
+
+    @Override
+    public boolean canPlaceItem(int slot, ItemStack stack) {
+        if (!(level instanceof ServerLevel server)) {
+            return false;
+        }
+        // a vanilla hopper asks this before topping a stack up, but not getMaxStackSize, so the limits are kept here
+        if (!press()) {
+            var recipe = Processes.drying(server, stack);
+            return recipe.isPresent() && slot < Settings.rackSlots.get() && (slot >= held.size() || held.get(slot).free()
+                    || held.get(slot).ready() == 0 && held.get(slot).item().getCount() < recipe.get().count());
+        }
+        List<ProcessRecipe> recipes = Processes.of(server, true);
+        return slot == FRUIT ? (fruit().isEmpty() || fruit().getCount() < getMaxStackSize(stack))
+                && recipes.stream().anyMatch(r -> r.ingredient().test(stack))
+                : slot == BOTTLE && recipes.stream().anyMatch(r -> r.container().map(c -> c.test(stack)).orElse(false));
+    }
+
+    @Override
+    public int[] getSlotsForFace(Direction side) {
+        if (press()) {
+            return side == Direction.DOWN ? PRESS_OUT.clone() : PRESS_IN.clone();
+        }
+        return java.util.stream.IntStream.range(0, getContainerSize()).toArray();
+    }
+
+    @Override
+    public boolean canPlaceItemThroughFace(int slot, ItemStack stack, Direction side) {
+        return side != Direction.DOWN && canPlaceItem(slot, stack);
+    }
+
+    @Override
+    public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction side) {
+        if (side != Direction.DOWN) {
+            return false;
+        }
+        if (press()) {
+            return slot == OUTPUT;
+        }
+        return level != null && slot < held.size() && !held.get(slot).free() && held.get(slot).ready() > 0
+                && held.get(slot).ready() <= level.getGameTime();
+    }
+
+    @Override
+    public boolean canTakeItem(Container into, int slot, ItemStack stack) {
+        return canTakeItemThroughFace(slot, stack, Direction.DOWN);
+    }
+
+    @Override
+    public boolean stillValid(Player player) {
+        return Container.stillValidBlockEntity(this, player);
+    }
+
+    @Override
+    public void clearContent() {
+        held.clear();
+        bottles = ItemStack.EMPTY;
+        output = ItemStack.EMPTY;
     }
 
     /** Gives the result the average flavor stars of what went in. */
@@ -244,8 +549,12 @@ public final class StationBlockEntity extends BlockEntity {
     public void preRemoveSideEffects(BlockPos pos, BlockState state) {
         long now = level.getGameTime();
         for (Held h : held) {
-            Block.popResource(level, pos, !h.result().isEmpty() && h.ready() <= now ? h.result().copy() : h.item().copy());
+            if (!h.free()) {
+                Block.popResource(level, pos, h.ready() > 0 && h.ready() <= now ? h.result().copy() : h.item().copy());
+            }
         }
+        Block.popResource(level, pos, bottles.copy());
+        Block.popResource(level, pos, output.copy());
         // a finished batch comes out; one under way gives back what went into it
         if (!making.isEmpty()) {
             if (done <= now) {
@@ -254,7 +563,7 @@ public final class StationBlockEntity extends BlockEntity {
                 used.forEach(stack -> Block.popResource(level, pos, stack.copy()));
             }
         }
-        held.clear();
+        clearContent();
         used.clear();
         making = ItemStack.EMPTY;
     }
@@ -264,6 +573,9 @@ public final class StationBlockEntity extends BlockEntity {
         super.loadAdditional(input);
         held.clear();
         input.read("held", Held.CODEC.listOf()).ifPresent(held::addAll);
+        bottles = input.read("bottles", ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY);
+        this.output = input.read("output", ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY);
+        dirty = true;
         making = input.read("making", ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY);
         used.clear();
         input.read("used", ItemStack.CODEC.listOf()).ifPresent(used::addAll);
@@ -274,6 +586,8 @@ public final class StationBlockEntity extends BlockEntity {
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
         output.store("held", Held.CODEC.listOf(), List.copyOf(held));
+        output.store("bottles", ItemStack.OPTIONAL_CODEC, bottles);
+        output.store("output", ItemStack.OPTIONAL_CODEC, this.output);
         output.store("making", ItemStack.OPTIONAL_CODEC, making);
         output.store("used", ItemStack.CODEC.listOf(), List.copyOf(used));
         output.putLong("done", done);

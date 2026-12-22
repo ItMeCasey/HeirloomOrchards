@@ -240,6 +240,7 @@ GROUPS = {
     "beach": (["#minecraft:is_beach"], "coconut"),
     "desert": (["#c:is_desert"], "date"),
 }
+tag("block", "red_sand_saplings", [own(f"{t}_sapling") for t in GROUPS["warm"][1].split()], ID)
 for group, (biomes, species) in GROUPS.items():
     for prefix, ancient in (("wild", False), ("ancient", True)):
         name = f"{prefix}_{group}"

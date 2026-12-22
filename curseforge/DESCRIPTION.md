@@ -20,7 +20,7 @@ Thirty-two kinds of tree, with fruit that hangs where you can see it and is pick
 - **Tending:** pruning shears, pollination partners and nearby bees can each add fruit.
 - **Age and size:** young, prime and old trees differ, and rootstocks make dwarf or giant trees.
 - **Climate:** a tree in the wrong biome bears less.
-- **Processing:** a fruit press for juice, cider, perry and oil, a drying rack, a sap tap for maple sap and rubber resin, and a nut cracker. None of them opens a screen.
+- **Processing:** a fruit press for juice, cider, perry and oil, a drying rack, a sap tap for maple sap and rubber resin, and a nut cracker. None of them opens a screen, and hoppers and pipes work with the press, the rack and the tap.
 
 ![Settings](https://raw.githubusercontent.com/ItMeCasey/HeirloomOrchards/main/branding/banners/h_settings.png)
 
