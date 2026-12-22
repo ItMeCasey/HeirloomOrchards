@@ -75,7 +75,7 @@ public final class Tending {
             return;
         }
         BlockState below = level.getBlockState(pos.below());
-        if (below.getBlock() instanceof FruitBlock fruit && below.getValue(FruitBlock.STAGE) == 1) {
+        if (below.getBlock() instanceof FruitBlock fruit && below.getValue(FruitBlock.STAGE) == FruitBlock.RIPE) {
             fruit.pick(level, pos.below(), below);
         }
         level.removeBlock(pos, false);
@@ -124,7 +124,7 @@ public final class Tending {
         int dropped = 0;
         for (BlockPos at : fruitOf(level, log)) {
             BlockState state = level.getBlockState(at);
-            if (state.getValue(FruitBlock.STAGE) == 1) {
+            if (state.getValue(FruitBlock.STAGE) == FruitBlock.RIPE) {
                 ((FruitBlock) state.getBlock()).pick(level, at, state);
                 dropped++;
             }

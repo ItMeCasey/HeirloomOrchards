@@ -1,9 +1,15 @@
 {
  "variants": {
   "stage=0": {
-   "model": "heirloomorchards:block/banana_plant_unripe"
+   "model": "heirloomorchards:block/banana_plant_0"
   },
   "stage=1": {
+   "model": "heirloomorchards:block/banana_plant_1"
+  },
+  "stage=2": {
+   "model": "heirloomorchards:block/banana_plant_2"
+  },
+  "stage=3": {
    "model": "heirloomorchards:block/banana_plant"
   }
  }

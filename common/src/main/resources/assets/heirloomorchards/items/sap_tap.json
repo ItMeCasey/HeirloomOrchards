@@ -1,6 +1,6 @@
 {
  "model": {
   "type": "minecraft:model",
-  "model": "heirloomorchards:item/sap_tap"
+  "model": "heirloomorchards:block/sap_tap_empty"
  }
 }

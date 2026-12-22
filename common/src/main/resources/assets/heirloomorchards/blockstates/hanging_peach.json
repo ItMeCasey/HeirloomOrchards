@@ -1,10 +1,16 @@
 {
  "variants": {
   "stage=0": {
-   "model": "heirloomorchards:block/fruit/peach_unripe"
+   "model": "heirloomorchards:block/fruit/peach_0"
   },
   "stage=1": {
-   "model": "heirloomorchards:block/fruit/peach_ripe"
+   "model": "heirloomorchards:block/fruit/peach_1"
+  },
+  "stage=2": {
+   "model": "heirloomorchards:block/fruit/peach_2"
+  },
+  "stage=3": {
+   "model": "heirloomorchards:block/fruit/peach_3"
   }
  }
 }

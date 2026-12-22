@@ -52,7 +52,17 @@ public final class Growth {
     public static boolean grow(Species species, WorldGenLevel level, BlockPos pos, RandomSource random, Start start) {
         boolean suited = Settings.likesClimate(species, level, pos);
         if (species.shape == Species.Shape.BANANA) {
-            fruit(species, level, pos, block("banana_plant").defaultBlockState(), start, pos);
+            // a tall stem with the fruiting crown on top
+            int height = Settings.bananaStemHeight.get();
+            for (int y = 1; y <= height; y++) {
+                if (!free(level, pos.above(y))) {
+                    return false;
+                }
+            }
+            for (int y = 0; y < height; y++) {
+                level.setBlock(pos.above(y), block("banana_stem").defaultBlockState(), 2 | 16);
+            }
+            fruit(species, level, pos.above(height), block("banana_plant").defaultBlockState(), start, pos);
             return true;
         }
         Species.Shape shape = species.shape;
@@ -136,14 +146,14 @@ public final class Growth {
 
     /** Places fruit that knows its tree. Ripening is scheduled here, after the traits are set, not by onPlace. */
     private static void fruit(Species species, WorldGenLevel level, BlockPos at, BlockState state, Start start, BlockPos tree) {
-        level.setBlock(at, start.wild() ? state.setValue(FruitBlock.STAGE, 1) : state, FLAGS | Block.UPDATE_SKIP_ON_PLACE);
+        level.setBlock(at, start.wild() ? state.setValue(FruitBlock.STAGE, FruitBlock.RIPE) : state, FLAGS | Block.UPDATE_SKIP_ON_PLACE);
         if (level.getBlockEntity(at) instanceof TreeBlockEntity entity) {
             entity.set(start.traits(), tree.asLong());
             entity.grown(start.born(), start.size());
         }
         if (!start.wild()) {
             FruitBlock block = (FruitBlock) state.getBlock();
-            level.scheduleTick(at, block, block.ripenTicks(Settings.firstRipenDays.get(), level.getLevel(), at));
+            level.scheduleTick(at, block, block.stageTicks(Settings.firstRipenDays.get(), level.getLevel(), at));
             blossom(level, at.above(), true);
         }
     }

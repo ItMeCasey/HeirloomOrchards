@@ -1,6 +1,6 @@
 {
  "model": {
   "type": "minecraft:model",
-  "model": "heirloomorchards:item/citrus_sign"
+  "model": "heirloomorchards:block/citrus_sign_rot_0"
  }
 }

@@ -1,6 +1,6 @@
 {
  "model": {
   "type": "minecraft:model",
-  "model": "heirloomorchards:item/rubberwood_door"
+  "model": "heirloomorchards:block/rubberwood_door_inventory"
  }
 }

@@ -42,6 +42,7 @@ public final class SelfTest {
     private static long ripe = -1;
     private static long picked = -1;
     private static int leaves;
+    private static int sizes;
     private static final BlockPos TIMED = new BlockPos(0, Y, -48);
 
     private SelfTest() {
@@ -122,6 +123,7 @@ public final class SelfTest {
         }
         traits(level);
         grafting(level);
+        bananaFalls(level);
         Later.start(server, level);
         config("saplingChance", 1);
         config("firstRipenDays", 0.05);
@@ -145,7 +147,8 @@ public final class SelfTest {
         boolean ok = grew;
         String about = leafs.size() + " leaves, " + fruit.size() + " fruit" + (suited ? "" : " (wrong climate)");
         if (species == Species.BANANA) {
-            ok &= fruit.size() == 1;
+            ok &= fruit.size() == 1 && fruit.getFirst().equals(pos.above(Settings.bananaStemHeight.get()))
+                    && level.getBlockState(pos).is(block("banana_stem")) && level.getBlockState(pos.above()).is(block("banana_stem"));
         } else {
             ok &= leafs.size() >= 8 && level.getBlockState(pos).is(block(speciesLog(species)))
                     && leafs.stream().allMatch(p -> level.getBlockState(p).getValue(LeavesBlock.DISTANCE) < 7);
@@ -156,7 +159,7 @@ public final class SelfTest {
         for (BlockPos at : fruit) {
             BlockState state = level.getBlockState(at);
             List<net.minecraft.world.item.ItemStack> none = Block.getDrops(state, level, at, null);
-            List<net.minecraft.world.item.ItemStack> one = Block.getDrops(state.setValue(FruitBlock.STAGE, 1), level, at, null);
+            List<net.minecraft.world.item.ItemStack> one = Block.getDrops(state.setValue(FruitBlock.STAGE, FruitBlock.RIPE), level, at, null);
             String wanted = ((FruitBlock) state.getBlock()).fruit.item();
             // a broken banana plant also gives its sapling back, ripe or not
             int extra = species == Species.BANANA ? 1 : 0;
@@ -164,6 +167,15 @@ public final class SelfTest {
                     && one.stream().anyMatch(s -> s.is(Content.item(wanted))) && none.stream().noneMatch(s -> s.is(Content.item(wanted))));
             break;
         }
+    }
+
+    private static void bananaFalls(ServerLevel level) {
+        BlockPos pos = new BlockPos(120, Y, 80);
+        level.setBlockAndUpdate(pos.below(), Blocks.DIRT.defaultBlockState());
+        Growth.grow(Species.BANANA, level, pos, level.getRandom(), Traits.WILD);
+        BlockPos crown = pos.above(Settings.bananaStemHeight.get());
+        level.destroyBlock(pos.above(), true);
+        check("breaking a banana stem takes the whole plant down", level.getBlockState(pos).isAir() && level.getBlockState(crown).isAir());
     }
 
     private static void traits(ServerLevel level) {
@@ -270,17 +282,21 @@ public final class SelfTest {
             grown = age;
             leaves = around(level, TIMED, LeavesBlock.class).size();
         }
-        if (grown >= 0 && ripe < 0 && !fruit.isEmpty() && fruit.stream().allMatch(p -> level.getBlockState(p).getValue(FruitBlock.STAGE) == 1)) {
+        if (grown >= 0 && ripe < 0 && !fruit.isEmpty()) {
+            fruit.forEach(p -> sizes |= 1 << level.getBlockState(p).getValue(FruitBlock.STAGE));
+        }
+        if (grown >= 0 && ripe < 0 && !fruit.isEmpty() && fruit.stream().allMatch(p -> level.getBlockState(p).getValue(FruitBlock.STAGE) == FruitBlock.RIPE)) {
             ripe = age;
             BlockState state = level.getBlockState(fruit.getFirst());
             ((FruitBlock) state.getBlock()).pick(level, fruit.getFirst(), state);
             picked = age;
             return;
         }
-        boolean again = picked >= 0 && fruit.stream().allMatch(p -> level.getBlockState(p).getValue(FruitBlock.STAGE) == 1);
+        boolean again = picked >= 0 && fruit.stream().allMatch(p -> level.getBlockState(p).getValue(FruitBlock.STAGE) == FruitBlock.RIPE);
         if (again || age >= LIMIT - 1) {
             check("a sapling grows on its second step", grown >= 0 && grown <= 1);
             check("fruit ripens after its time (tick " + ripe + ")", ripe >= grown + 1199);
+            check("fruit passes through every size before ripe", sizes == 0b1111);
             check("picked fruit grows back (" + (again ? age - picked : -1) + " ticks)", again && age - picked >= 1199);
             check("leaves do not decay (" + leaves + " at first)", leaves > 0 && around(level, TIMED, LeavesBlock.class).size() == leaves);
             Later.end(server, level);

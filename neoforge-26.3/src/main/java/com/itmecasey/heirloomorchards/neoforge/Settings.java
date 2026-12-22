@@ -17,6 +17,7 @@ public final class Settings {
     public static Supplier<Integer> fruitMin;
     public static Supplier<Integer> fruitMax;
     public static Supplier<Integer> fruitPerPick;
+    public static Supplier<Integer> bananaStemHeight;
     public static Supplier<Double> speedPerStar;
     public static Supplier<Double> fruitPerYieldStar;
     public static Supplier<Double> hardinessPerStar;
@@ -80,6 +81,7 @@ public final class Settings {
         fruitMin = builder.comment("Fewest fruit on a tree").define("fruitMin", 6, 0, 32);
         fruitMax = builder.comment("Most fruit on a tree").define("fruitMax", 10, 0, 32);
         fruitPerPick = builder.comment("Items from one picked fruit").define("fruitPerPick", 1, 1, 16);
+        bananaStemHeight = builder.comment("Blocks of stem under a banana plant's crown").define("bananaStemHeight", 3, 0, 8);
         builder.pop();
         builder.push("traits");
         speedPerStar = builder.comment("How much faster each speed star above the first makes growth and ripening").define("speedPerStar", 0.1, 0.0, 0.24);

@@ -1164,5 +1164,6 @@
     }
    }
   }
- ]
+ ],
+ "parent": "minecraft:block/block"
 }

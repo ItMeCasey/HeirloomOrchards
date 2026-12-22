@@ -1,78 +1,9 @@
 {
  "textures": {
-  "frame": "heirloomorchards:block/stripped_pomewood_log",
   "iron": "minecraft:block/iron_block",
-  "particle": "heirloomorchards:block/stripped_pomewood_log"
+  "particle": "minecraft:block/iron_block"
  },
  "elements": [
-  {
-   "from": [
-    0,
-    0,
-    7
-   ],
-   "to": [
-    2,
-    16,
-    9
-   ],
-   "faces": {
-    "north": {
-     "uv": [
-      0,
-      0,
-      2,
-      16
-     ],
-     "texture": "#frame"
-    },
-    "south": {
-     "uv": [
-      0,
-      0,
-      2,
-      16
-     ],
-     "texture": "#frame"
-    },
-    "east": {
-     "uv": [
-      0,
-      0,
-      2,
-      16
-     ],
-     "texture": "#frame"
-    },
-    "west": {
-     "uv": [
-      0,
-      0,
-      2,
-      16
-     ],
-     "texture": "#frame"
-    },
-    "up": {
-     "uv": [
-      0,
-      0,
-      2,
-      2
-     ],
-     "texture": "#frame"
-    },
-    "down": {
-     "uv": [
-      0,
-      0,
-      2,
-      2
-     ],
-     "texture": "#frame"
-    }
-   }
-  },
   {
    "from": [
     7,
@@ -549,5 +480,6 @@
     }
    }
   }
- ]
+ ],
+ "parent": "minecraft:block/block"
 }

@@ -1,6 +1,6 @@
 {
  "model": {
   "type": "minecraft:model",
-  "model": "heirloomorchards:item/maple_door"
+  "model": "heirloomorchards:block/maple_door_inventory"
  }
 }

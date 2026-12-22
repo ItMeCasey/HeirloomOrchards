@@ -1,6 +1,6 @@
 {
  "model": {
   "type": "minecraft:model",
-  "model": "heirloomorchards:item/cinnamon_hanging_sign"
+  "model": "heirloomorchards:block/cinnamon_hanging_sign_rot_0"
  }
 }

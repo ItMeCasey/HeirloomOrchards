@@ -18,7 +18,7 @@ public class OrchardSmwtiPlugin implements ISmwtiPlugin {
         registration.serverBlock((tooltip, level, pos, entity, detailed) -> {
             if (entity instanceof TreeBlockEntity tree) {
                 if (level.getBlockState(pos).getBlock() instanceof FruitBlock) {
-                    boolean ripe = level.getBlockState(pos).getValue(FruitBlock.STAGE) == 1;
+                    boolean ripe = level.getBlockState(pos).getValue(FruitBlock.STAGE) == FruitBlock.RIPE;
                     tooltip.add(line(ripe ? "ripe" : "unripe"));
                     int age = tree.age(level);
                     tooltip.add(line(age < 0 ? "young" : age > 0 ? "old" : "prime"));

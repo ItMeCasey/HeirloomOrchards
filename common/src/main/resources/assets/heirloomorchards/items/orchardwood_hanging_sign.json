@@ -1,6 +1,6 @@
 {
  "model": {
   "type": "minecraft:model",
-  "model": "heirloomorchards:item/orchardwood_hanging_sign"
+  "model": "heirloomorchards:block/orchardwood_hanging_sign_rot_0"
  }
 }

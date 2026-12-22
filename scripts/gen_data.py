@@ -61,7 +61,7 @@ for b in m.blocks:
         loot(ident, pool(drop(ident, condition=state(ident, half="lower"))))
     elif kind in ("wall_sign", "wall_hanging_sign"):
         loot(ident, pool(drop(ident.replace("_wall", ""))))
-    elif kind != "leaves":
+    elif kind not in ("leaves", "banana_stem"):
         loot(ident, pool(drop(ident)))
 for t in TREES:
     if t == "banana":

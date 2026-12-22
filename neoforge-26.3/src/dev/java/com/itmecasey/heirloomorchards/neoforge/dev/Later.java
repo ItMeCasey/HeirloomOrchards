@@ -130,7 +130,7 @@ final class Later {
         check("a bee nest near brings more fruit", kind.harvest(level, at).getFirst().getCount() == 2);
         config("beeBonusChance", 0.0);
         for (BlockPos p : fruit) {
-            level.setBlock(p, level.getBlockState(p).setValue(FruitBlock.STAGE, 1), 2);
+            level.setBlock(p, level.getBlockState(p).setValue(FruitBlock.STAGE, FruitBlock.RIPE), 2);
         }
         int shaken = Tending.shake(level, pos);
         check("shaking drops every ripe fruit (" + shaken + ")", shaken == fruit.size()
@@ -190,7 +190,7 @@ final class Later {
             if (id.endsWith("_leaves") || id.startsWith("hanging_")) {
                 continue;
             }
-            if (Block.getDrops(block.defaultBlockState(), level, pos, null).isEmpty() && !id.equals("banana_plant")) {
+            if (Block.getDrops(block.defaultBlockState(), level, pos, null).isEmpty() && !id.equals("banana_plant") && !id.equals("banana_stem")) {
                 missing.add(id);
             }
         }
@@ -227,7 +227,7 @@ final class Later {
         List<BlockPos> fruit = around(level, wild, FruitBlock.class);
         boolean suited = com.itmecasey.heirloomorchards.neoforge.Settings.likesClimate(Species.APPLE, level, wild);
         check("a wild tree stands with ripe fruit", !suited || grew && !fruit.isEmpty()
-                && fruit.stream().allMatch(p -> level.getBlockState(p).getValue(FruitBlock.STAGE) == 1));
+                && fruit.stream().allMatch(p -> level.getBlockState(p).getValue(FruitBlock.STAGE) == FruitBlock.RIPE));
         BlockPos old = soil(level, 30, 140);
         boolean ancient = new WildTreeFeature(List.of("apple"), true).plant(level, level.getRandom(), old);
         List<BlockPos> its = around(level, old, FruitBlock.class);

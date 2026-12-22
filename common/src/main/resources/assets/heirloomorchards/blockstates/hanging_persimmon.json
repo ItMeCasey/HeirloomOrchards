@@ -1,10 +1,16 @@
 {
  "variants": {
   "stage=0": {
-   "model": "heirloomorchards:block/fruit/persimmon_unripe"
+   "model": "heirloomorchards:block/fruit/persimmon_0"
   },
   "stage=1": {
-   "model": "heirloomorchards:block/fruit/persimmon_ripe"
+   "model": "heirloomorchards:block/fruit/persimmon_1"
+  },
+  "stage=2": {
+   "model": "heirloomorchards:block/fruit/persimmon_2"
+  },
+  "stage=3": {
+   "model": "heirloomorchards:block/fruit/persimmon_3"
   }
  }
 }

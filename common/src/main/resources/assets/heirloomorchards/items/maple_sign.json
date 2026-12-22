@@ -1,6 +1,6 @@
 {
  "model": {
   "type": "minecraft:model",
-  "model": "heirloomorchards:item/maple_sign"
+  "model": "heirloomorchards:block/maple_sign_rot_0"
  }
 }

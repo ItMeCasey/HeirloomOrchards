@@ -95,7 +95,7 @@ class Mod:
     def vanilla(self, path):
         return self.jar.read(f"assets/minecraft/{path}").decode("utf-8")
 
-    def wood_parts(self, set_name, textures, sprites):
+    def wood_parts(self, set_name, textures):
         """Stairs, slab, fence and the rest, copied from vanilla oak's definitions with this set's textures."""
         planks = f"{self.id}:block/{set_name}_planks"
         door_top, door_bottom, trapdoor = (self.texture(textures[k], f"block/{set_name}_{k}") for k in ("door_top", "door_bottom", "trapdoor"))
@@ -108,13 +108,27 @@ class Mod:
             self.write(f"blockstates/{ident}.json", json.loads(raw.replace("minecraft:block/oak_", f"{self.id}:block/{set_name}_")))
             item = self.vanilla(f"items/oak_{part}.json")
             if part == "door":
-                self.block(ident, part, sprite=sprites["door"])
+                self.block(ident, part, model=self.door_item(set_name, door_bottom, door_top))
                 continue
             model = json.loads(item)["model"]["model"].split("/")[1]
             if model.endswith("_inventory"):
                 body = self.vanilla(f"models/block/{model}.json")
                 self.write(f"models/block/{model.replace('oak_', set_name + '_')}.json", json.loads(self._swap(body, planks, door_top, door_bottom, trapdoor)))
             self.block(ident, part, model=f"{self.id}:block/{model.replace('oak_', set_name + '_')}")
+
+    def door_item(self, set_name, bottom, top):
+        """A whole door standing in one block's space, so its item shows at an angle like any block."""
+        elements = []
+        for low, texture in ((0, "#bottom"), (8, "#top")):
+            face = {"uv": [0, 0, 16, 16], "texture": texture}
+            edge = {"uv": [0, 0, 3, 16], "texture": texture}
+            elements.append({"from": [4, low, 7], "to": [12, low + 8, 8.5],
+                             "faces": {"north": face, "south": face, "east": edge, "west": edge, "up": edge, "down": edge}})
+        name = f"{set_name}_door_inventory"
+        self.write(f"models/block/{name}.json", {"parent": "minecraft:block/block",
+                   "textures": {"bottom": bottom, "top": top, "particle": bottom},
+                   "display": {"gui": {"rotation": [30, 225, 0], "scale": [0.85, 0.85, 0.85]}}, "elements": elements})
+        return f"{self.id}:block/{name}"
 
     def recolor(self, vanilla_path, name, dark, light):
         """A vanilla texture repainted in a wood's colors, leaving gray metal (chains) alone. Returns the texture id."""
@@ -135,7 +149,7 @@ class Mod:
         im.save(target)
         return f"{self.id}:{name}"
 
-    def signs(self, set_name, colors, sprites):
+    def signs(self, set_name, colors):
         """Standing, wall, hanging and wall hanging signs, copied from vanilla oak's definitions."""
         for kind in ("sign", "hanging_sign"):
             tex = self.recolor(f"block/oak_{kind}", f"block/{set_name}_{kind}", *colors)
@@ -147,7 +161,7 @@ class Mod:
                     self.write(f"models/block/{model_name.replace('oak_', set_name + '_')}.json", json.loads(body))
                 ident = f"{set_name}_{part}"
                 self.variants_from(ident, raw.replace("minecraft:block/oak_", f"{self.id}:block/{set_name}_"))
-                self.block(ident, part, sprite=sprites[kind] if item else None, has_item=item)
+                self.block(ident, part, model=f"{self.id}:block/{set_name}_{kind}_rot_0" if item else None, has_item=item)
 
     def variants_from(self, ident, text):
         self.write(f"blockstates/{ident}.json", json.loads(text))

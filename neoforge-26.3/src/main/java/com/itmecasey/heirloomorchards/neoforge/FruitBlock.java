@@ -37,13 +37,14 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * Fruit hanging under leaves, or the banana plant holding its bunch. Stage 0 ripens after a while; right clicking stage 1 picks
- * it and the ripening starts over.
+ * Fruit hanging under leaves, or the crown of the banana plant holding its bunch. It grows a size at a time from stage 0 to
+ * {@link #RIPE}; right clicking ripe fruit picks it and the growing starts over.
  */
 public final class FruitBlock extends Block implements BonemealableBlock, EntityBlock {
-    public static final IntegerProperty STAGE = IntegerProperty.create("stage", 0, 1);
+    public static final int RIPE = 3;
+    public static final IntegerProperty STAGE = IntegerProperty.create("stage", 0, RIPE);
     private static final VoxelShape HANGING = Block.column(8.0, 4.0, 16.0);
-    private static final VoxelShape PLANT = Block.column(8.0, 0.0, 16.0);
+    private static final VoxelShape PLANT = Block.column(14.0, 0.0, 16.0);
     public final Species species;
     public final Species.Fruit fruit;
 
@@ -70,7 +71,7 @@ public final class FruitBlock extends Block implements BonemealableBlock, Entity
 
     @Override
     protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
-        return plant() ? level.getBlockState(pos.below()).is(net.minecraft.tags.BlockTags.SUPPORTS_VEGETATION)
+        return plant() ? BananaStemBlock.standsOn(level.getBlockState(pos.below()))
                 : level.getBlockState(pos.above()).getBlock() instanceof LeavesBlock;
     }
 
@@ -86,8 +87,13 @@ public final class FruitBlock extends Block implements BonemealableBlock, Entity
     @Override
     protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
         if (!level.isClientSide() && !oldState.is(this) && state.getValue(STAGE) == 0) {
-            level.scheduleTick(pos, this, ripenTicks(Settings.firstRipenDays.get(), level, pos));
+            start(level, pos, Settings.firstRipenDays.get());
         }
+    }
+
+    /** Time to grow one size: the days from picked to ripe, shared over the stages. */
+    int stageTicks(double days, Level level, BlockPos pos) {
+        return Math.max(1, Math.round(ripenTicks(days, level, pos) / (float) RIPE));
     }
 
     /** Ripening time here: the climate and speed of the tree, its rootstock size and its age. */
@@ -104,19 +110,39 @@ public final class FruitBlock extends Block implements BonemealableBlock, Entity
 
     @Override
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        if (state.getValue(STAGE) == 0) {
-            ripen(level, pos, state);
+        if (state.getValue(STAGE) < RIPE) {
+            grow(level, pos, state);
+            if (state.getValue(STAGE) + 1 < RIPE) {
+                level.scheduleTick(pos, this, stageTicks(days(level, pos), level, pos));
+            }
         }
     }
 
-    private void ripen(ServerLevel level, BlockPos pos, BlockState state) {
-        level.setBlock(pos, state.setValue(STAGE, 1), 3);
-        Growth.blossom(level, pos.above(), false);
+    /** The days the growing now under way takes: a first ripening, a regrowth or a graft. */
+    private static double days(Level level, BlockPos pos) {
+        return level.getBlockEntity(pos) instanceof TreeBlockEntity entity && entity.ripening() > 0 ? entity.ripening()
+                : Settings.firstRipenDays.get();
+    }
+
+    private void grow(ServerLevel level, BlockPos pos, BlockState state) {
+        int next = state.getValue(STAGE) + 1;
+        level.setBlock(pos, state.setValue(STAGE, next), 3);
+        if (next == RIPE) {
+            Growth.blossom(level, pos.above(), false);
+        }
+    }
+
+    /** Starts growing from the current stage, taking {@code days} from bare to ripe. */
+    void start(Level level, BlockPos pos, double days) {
+        if (level.getBlockEntity(pos) instanceof TreeBlockEntity entity) {
+            entity.ripening(days);
+        }
+        level.scheduleTick(pos, this, stageTicks(days, level, pos));
     }
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (state.getValue(STAGE) == 0) {
+        if (state.getValue(STAGE) < RIPE) {
             return InteractionResult.PASS;
         }
         if (level instanceof ServerLevel server) {
@@ -179,7 +205,7 @@ public final class FruitBlock extends Block implements BonemealableBlock, Entity
             entity.grown(born, size);
             entity.prune(pruned);
         }
-        level.scheduleTick(pos, other, other.ripenTicks(Settings.graftDays.get(), level, pos));
+        other.start(level, pos, Settings.graftDays.get());
         Growth.blossom(level, pos.above(), true);
         return true;
     }
@@ -192,7 +218,7 @@ public final class FruitBlock extends Block implements BonemealableBlock, Entity
         picked.forEach(stack -> popResource(level, pos, stack));
         level.playSound(null, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, 1.0F, 0.8F + level.getRandom().nextFloat() * 0.4F);
         level.setBlock(pos, state.setValue(STAGE, 0), 3);
-        level.scheduleTick(pos, this, ripenTicks(Settings.regrowDays.get(), level, pos));
+        start(level, pos, Settings.regrowDays.get());
         Growth.blossom(level, pos.above(), true);
     }
 
@@ -282,7 +308,7 @@ public final class FruitBlock extends Block implements BonemealableBlock, Entity
 
     @Override
     public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, BonemealSource source) {
-        return state.getValue(STAGE) == 0;
+        return state.getValue(STAGE) < RIPE;
     }
 
     @Override
@@ -292,6 +318,6 @@ public final class FruitBlock extends Block implements BonemealableBlock, Entity
 
     @Override
     public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state, BonemealSource source) {
-        ripen(level, pos, state);
+        grow(level, pos, state);
     }
 }

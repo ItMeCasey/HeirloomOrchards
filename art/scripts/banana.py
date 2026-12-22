@@ -24,8 +24,15 @@ def flat(cols,name):
     im.save(O+name+".png"); return im
 TEX={"frond":leaf(),"stem":bark(),"flower":flat(["842244","a83458","5a1028"],"banana_flower"),
      "fruit":flat(["e8c41c","f8e04a","9a7a10"],"banana_fruit")}
+# the same bunch still green, for the growth stages
+green=TEX["fruit"].copy(); px=green.load()
+for y in range(32):
+    for x in range(32):
+        R,G,B,A=px[x,y]; px[x,y]=(int(R*.45),int(G*.72),int(B*.9),A)
+green.save(O+"banana_fruit_unripe.png")
 # element: from, to, texture, rotation (axis, angle, origin) or None
-els=[([5.5,0,5.5],[10.5,9,10.5],"stem",None),([6,9,6],[10,18,10],"stem",None),([6.5,18,6.5],[9.5,25,9.5],"stem",None)]
+# The crown block sits on the stem blocks, so it may reach a block beyond itself on every side.
+els=[([4,0,4],[12,12,12],"stem",None),([4.5,12,4.5],[11.5,22,11.5],"stem",None),([5,22,5],[11,29,11],"stem",None)]
 def blade(y,direction,angle,length,width):
     h=width/2
     axis,sign={"east":("z",1),"west":("z",-1),"south":("x",1),"north":("x",-1)}[direction]
@@ -33,14 +40,20 @@ def blade(y,direction,angle,length,width):
     else:         a,b=([8-h,y,8],[8+h,y,8+length]) if sign>0 else ([8-h,y,8-length],[8+h,y,8])
     turn=angle*sign*(1 if axis=="z" else -1)
     els.append((a,b,"frond",{"axis":axis,"angle":turn,"origin":[8,y,8],"dir":direction}))
-for d,y,ang,ln in (("east",23,22.5,15),("west",24,22.5,14),("south",22,-22.5,13),("north",25,45,13),("east",20,-22.5,11),("west",19,-22.5,12),("south",25,45,11),("north",21,-22.5,12)):
-    blade(y,d,ang,ln,8)
+for d,y,ang,ln in (("east",26,22.5,24),("west",27,22.5,24),("south",25,-22.5,22),("north",28,45,24),("east",23,-22.5,23),("west",22,-22.5,24),("south",29,45,23),("north",24,-22.5,24),("east",29,45,22),("west",29,45,22),("south",28,22.5,23),("north",23,-45,20)):
+    blade(y,d,ang,ln,16)
+# flat blades turned into the corners, filling the crown between the four sides
+for d,y in (("east",28),("south",26),("west",25),("north",27)):
+    blade(y,d,0,22,14)
+    els[-1][3].update(axis="y",angle=45)
 # bunch hanging from a bent stalk on the front, bud below it
-els+=[([8.5,19,9],[9.5,20,14],"stem",None),([8.5,10,13],[9.5,19,14],"stem",None)]
-for tier,y in enumerate((15.5,12.5)):
-    for x,z in ((6,13),(10,13),(8,15),(8,11.5),(6.5,14.5),(9.5,14.5)):
-        els.append(([x,y,z-.5],[x+1.6,y+3,z+1],"fruit",None))
-els+=[([7.8,8,12.5],[10.2,10.5,14.8],"flower",None),([8.4,6.8,13],[9.6,8,14.2],"flower",None)]
+els+=[([8.5,21,10],[9.5,22,15],"stem",None),([8.5,18,13],[9.5,21,14],"stem",None)]
+for tier,y in enumerate((12,6,0)):
+    for x,z in ((1.75,13),(10.75,13),(6.25,17),(6.25,10.5),(2.75,16),(9.75,16)):
+        inset=1.2 if tier==2 else 0
+        x2=x+(inset if x<6 else -inset if x>7 else 0)
+        els.append(([x2,y,z-1.2],[x2+3.5,y+6.5,z+2.3],"fruit",None))
+els+=[([6,-6,11.5],[12,-.5,17.5],"flower",None),([7.5,-9.5,13],[10.5,-6,16],"flower",None)]
 def uvsize(a,b,f):
     w,h,d=b[0]-a[0],b[1]-a[1],b[2]-a[2]
     return (d,h) if f in("east","west") else (w,d) if f in("up","down") else (w,h)
@@ -64,10 +77,11 @@ def turned(p,rot):
     o=rot["origin"]; t=math.radians(rot["angle"]); co,si=math.cos(t),math.sin(t)
     x,y,z=[p[i]-o[i] for i in range(3)]
     if rot["axis"]=="z": x,y=x*co-y*si,x*si+y*co
-    else: y,z=y*co-z*si,y*si+z*co
+    elif rot["axis"]=="x": y,z=y*co-z*si,y*si+z*co
+    else: x,z=x*co+z*si,z*co-x*si
     return [x+o[0],y+o[1],z+o[2]]
-S=Image.new("RGB",(520,520),(120,170,225)); h=92
-pr=lambda p:(260+((p[0]-8)-(p[2]-8))*h/8, 370+((p[0]-8)+(p[2]-8))*h/16-(p[1]-8)*h/8)
+S=Image.new("RGB",(520,620),(120,170,225)); h=72
+pr=lambda p:(260+((p[0]-8)-(p[2]-8))*h/8, 420+((p[0]-8)+(p[2]-8))*h/16-(p[1]-8)*h/8)
 Q=[]
 for a,b,t,rot in els:
     (x0,y0,z0),(x1,y1,z1)=a,b; T=TEX[t]

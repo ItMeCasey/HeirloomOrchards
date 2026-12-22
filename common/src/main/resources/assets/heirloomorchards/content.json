@@ -1274,205 +1274,205 @@
    "id": "hanging_almond",
    "type": "fruit",
    "item": false,
-   "stages": 2
+   "stages": 4
   },
   {
    "id": "hanging_apple_crab",
    "type": "fruit",
    "item": false,
-   "stages": 2
+   "stages": 4
   },
   {
    "id": "hanging_apple_green",
    "type": "fruit",
    "item": false,
-   "stages": 2
+   "stages": 4
   },
   {
    "id": "hanging_apple_red",
    "type": "fruit",
    "item": false,
-   "stages": 2
+   "stages": 4
   },
   {
    "id": "hanging_apple_russet",
    "type": "fruit",
    "item": false,
-   "stages": 2
+   "stages": 4
   },
   {
    "id": "hanging_apple_yellow",
    "type": "fruit",
    "item": false,
-   "stages": 2
+   "stages": 4
   },
   {
    "id": "hanging_apricot",
    "type": "fruit",
    "item": false,
-   "stages": 2
+   "stages": 4
   },
   {
    "id": "hanging_avocado",
    "type": "fruit",
    "item": false,
-   "stages": 2
+   "stages": 4
   },
   {
    "id": "hanging_banana",
    "type": "fruit",
    "item": false,
-   "stages": 2
+   "stages": 4
   },
   {
    "id": "hanging_cacao",
    "type": "fruit",
    "item": false,
-   "stages": 2
+   "stages": 4
   },
   {
    "id": "hanging_carob",
    "type": "fruit",
    "item": false,
-   "stages": 2
+   "stages": 4
   },
   {
    "id": "hanging_chestnut",
    "type": "fruit",
    "item": false,
-   "stages": 2
+   "stages": 4
   },
   {
    "id": "hanging_coconut",
    "type": "fruit",
    "item": false,
-   "stages": 2
+   "stages": 4
   },
   {
    "id": "hanging_coffee",
    "type": "fruit",
    "item": false,
-   "stages": 2
+   "stages": 4
   },
   {
    "id": "hanging_date",
    "type": "fruit",
    "item": false,
-   "stages": 2
+   "stages": 4
   },
   {
    "id": "hanging_fig",
    "type": "fruit",
    "item": false,
-   "stages": 2
+   "stages": 4
   },
   {
    "id": "hanging_grapefruit",
    "type": "fruit",
    "item": false,
-   "stages": 2
+   "stages": 4
   },
   {
    "id": "hanging_hazelnut",
    "type": "fruit",
    "item": false,
-   "stages": 2
+   "stages": 4
   },
   {
    "id": "hanging_lemon",
    "type": "fruit",
    "item": false,
-   "stages": 2
+   "stages": 4
   },
   {
    "id": "hanging_lime",
    "type": "fruit",
    "item": false,
-   "stages": 2
+   "stages": 4
   },
   {
    "id": "hanging_mango",
    "type": "fruit",
    "item": false,
-   "stages": 2
+   "stages": 4
   },
   {
    "id": "hanging_mulberry",
    "type": "fruit",
    "item": false,
-   "stages": 2
+   "stages": 4
   },
   {
    "id": "hanging_olive",
    "type": "fruit",
    "item": false,
-   "stages": 2
+   "stages": 4
   },
   {
    "id": "hanging_orange",
    "type": "fruit",
    "item": false,
-   "stages": 2
+   "stages": 4
   },
   {
    "id": "hanging_peach",
    "type": "fruit",
    "item": false,
-   "stages": 2
+   "stages": 4
   },
   {
    "id": "hanging_pear",
    "type": "fruit",
    "item": false,
-   "stages": 2
+   "stages": 4
   },
   {
    "id": "hanging_pecan",
    "type": "fruit",
    "item": false,
-   "stages": 2
+   "stages": 4
   },
   {
    "id": "hanging_persimmon",
    "type": "fruit",
    "item": false,
-   "stages": 2
+   "stages": 4
   },
   {
    "id": "hanging_pistachio",
    "type": "fruit",
    "item": false,
-   "stages": 2
+   "stages": 4
   },
   {
    "id": "hanging_plum",
    "type": "fruit",
    "item": false,
-   "stages": 2
+   "stages": 4
   },
   {
    "id": "hanging_pomegranate",
    "type": "fruit",
    "item": false,
-   "stages": 2
+   "stages": 4
   },
   {
    "id": "hanging_sour_cherry",
    "type": "fruit",
    "item": false,
-   "stages": 2
+   "stages": 4
   },
   {
    "id": "hanging_sweet_cherry",
    "type": "fruit",
    "item": false,
-   "stages": 2
+   "stages": 4
   },
   {
    "id": "hanging_walnut",
    "type": "fruit",
    "item": false,
-   "stages": 2
+   "stages": 4
   },
   {
    "id": "fruit_press",
@@ -1496,7 +1496,12 @@
    "id": "banana_plant",
    "type": "fruit",
    "item": true,
-   "stages": 2
+   "stages": 4
+  },
+  {
+   "id": "banana_stem",
+   "type": "banana_stem",
+   "item": false
   }
  ],
  "items": [

@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-22
-Summary: Every planned feature is built on NeoForge 26.3 and self tested on the server; Casey has not played it yet, and release work is left.
+Summary: Every planned feature is built on NeoForge 26.3 and self tested on the server; the fixes from Casey's first playthrough are in and unseen by Casey, and release work is left.
 Spend: none
 
 ## Design
@@ -29,4 +29,5 @@ Spend: none
 - [x] Wild and ancient trees, wandering trader saplings, self tested (w:3)
 - [x] Crafting, cooking and processing recipes, wood signs and boats, self tested (w:3)
 - [x] BEI, JEI and REI pages, SMWTI lines, ModJS global and KubeJS helper, checked in a dev client and self test (w:4)
+- [x] First playthrough fixes: angled block item icons, fruit growth sizes, tall banana plant, sap tap post, checked in a hidden client and self test (w:3)
 - [ ] Wiki, listing and release (w:2)

@@ -1,0 +1,348 @@
+{
+ "textures": {
+  "fruit": "heirloomorchards:block/fruit/cacao_unripe",
+  "particle": "heirloomorchards:block/fruit/cacao_unripe"
+ },
+ "elements": [
+  {
+   "from": [
+    7.0,
+    10.0,
+    7.0
+   ],
+   "to": [
+    9.0,
+    14.4,
+    9.0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      0.0,
+      5.0,
+      6.0
+     ],
+     "texture": "#fruit"
+    },
+    "south": {
+     "uv": [
+      0.0,
+      0.0,
+      5.0,
+      6.0
+     ],
+     "texture": "#fruit"
+    },
+    "east": {
+     "uv": [
+      0.0,
+      0.0,
+      5.0,
+      6.0
+     ],
+     "texture": "#fruit"
+    },
+    "west": {
+     "uv": [
+      0.0,
+      0.0,
+      5.0,
+      6.0
+     ],
+     "texture": "#fruit"
+    },
+    "up": {
+     "uv": [
+      6.0,
+      0.0,
+      11.0,
+      5.0
+     ],
+     "texture": "#fruit"
+    },
+    "down": {
+     "uv": [
+      0.0,
+      6.0,
+      5.0,
+      11.0
+     ],
+     "texture": "#fruit"
+    }
+   }
+  },
+  {
+   "from": [
+    6.8,
+    10.4,
+    7.2
+   ],
+   "to": [
+    9.2,
+    14.0,
+    8.8
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      0.0,
+      6.0,
+      6.0
+     ],
+     "texture": "#fruit"
+    },
+    "south": {
+     "uv": [
+      0.0,
+      0.0,
+      6.0,
+      6.0
+     ],
+     "texture": "#fruit"
+    },
+    "east": {
+     "uv": [
+      0.0,
+      0.0,
+      4.0,
+      6.0
+     ],
+     "texture": "#fruit"
+    },
+    "west": {
+     "uv": [
+      0.0,
+      0.0,
+      4.0,
+      6.0
+     ],
+     "texture": "#fruit"
+    },
+    "up": {
+     "uv": [
+      6.0,
+      0.0,
+      12.0,
+      4.0
+     ],
+     "texture": "#fruit"
+    },
+    "down": {
+     "uv": [
+      0.0,
+      6.0,
+      6.0,
+      10.0
+     ],
+     "texture": "#fruit"
+    }
+   }
+  },
+  {
+   "from": [
+    7.2,
+    10.4,
+    6.8
+   ],
+   "to": [
+    8.8,
+    14.0,
+    9.2
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      0.0,
+      4.0,
+      6.0
+     ],
+     "texture": "#fruit"
+    },
+    "south": {
+     "uv": [
+      0.0,
+      0.0,
+      4.0,
+      6.0
+     ],
+     "texture": "#fruit"
+    },
+    "east": {
+     "uv": [
+      0.0,
+      0.0,
+      6.0,
+      6.0
+     ],
+     "texture": "#fruit"
+    },
+    "west": {
+     "uv": [
+      0.0,
+      0.0,
+      6.0,
+      6.0
+     ],
+     "texture": "#fruit"
+    },
+    "up": {
+     "uv": [
+      6.0,
+      0.0,
+      10.0,
+      6.0
+     ],
+     "texture": "#fruit"
+    },
+    "down": {
+     "uv": [
+      0.0,
+      6.0,
+      4.0,
+      12.0
+     ],
+     "texture": "#fruit"
+    }
+   }
+  },
+  {
+   "from": [
+    7.6,
+    9.6,
+    7.6
+   ],
+   "to": [
+    8.4,
+    10.0,
+    8.4
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      0.0,
+      2.0,
+      1.0
+     ],
+     "texture": "#fruit"
+    },
+    "south": {
+     "uv": [
+      0.0,
+      0.0,
+      2.0,
+      1.0
+     ],
+     "texture": "#fruit"
+    },
+    "east": {
+     "uv": [
+      0.0,
+      0.0,
+      2.0,
+      1.0
+     ],
+     "texture": "#fruit"
+    },
+    "west": {
+     "uv": [
+      0.0,
+      0.0,
+      2.0,
+      1.0
+     ],
+     "texture": "#fruit"
+    },
+    "up": {
+     "uv": [
+      6.0,
+      0.0,
+      8.0,
+      2.0
+     ],
+     "texture": "#fruit"
+    },
+    "down": {
+     "uv": [
+      0.0,
+      6.0,
+      2.0,
+      8.0
+     ],
+     "texture": "#fruit"
+    }
+   }
+  },
+  {
+   "from": [
+    7.8,
+    14.4,
+    7.8
+   ],
+   "to": [
+    8.2,
+    16.0,
+    8.2
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      9.0,
+      6.0,
+      10.0,
+      10.0
+     ],
+     "texture": "#fruit"
+    },
+    "south": {
+     "uv": [
+      9.0,
+      6.0,
+      10.0,
+      10.0
+     ],
+     "texture": "#fruit"
+    },
+    "east": {
+     "uv": [
+      9.0,
+      6.0,
+      10.0,
+      10.0
+     ],
+     "texture": "#fruit"
+    },
+    "west": {
+     "uv": [
+      9.0,
+      6.0,
+      10.0,
+      10.0
+     ],
+     "texture": "#fruit"
+    },
+    "up": {
+     "uv": [
+      9.0,
+      6.0,
+      10.0,
+      7.0
+     ],
+     "texture": "#fruit"
+    },
+    "down": {
+     "uv": [
+      9.0,
+      6.0,
+      10.0,
+      7.0
+     ],
+     "texture": "#fruit"
+    }
+   }
+  }
+ ]
+}

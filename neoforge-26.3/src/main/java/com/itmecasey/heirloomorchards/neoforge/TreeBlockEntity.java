@@ -25,6 +25,7 @@ public final class TreeBlockEntity extends BlockEntity {
     private long born = UNKNOWN;
     private int size = STANDARD;
     private long prunedUntil;
+    private double ripening;
 
     public TreeBlockEntity(BlockPos pos, BlockState state) {
         super(OrchardContent.TREE.get(), pos, state);
@@ -48,6 +49,16 @@ public final class TreeBlockEntity extends BlockEntity {
 
     public long prunedUntil() {
         return prunedUntil;
+    }
+
+    /** Days the fruit's growing now under way takes, or 0 before any. */
+    public double ripening() {
+        return ripening;
+    }
+
+    void ripening(double days) {
+        this.ripening = days;
+        setChanged();
     }
 
     void set(Traits traits, long tree) {
@@ -97,6 +108,7 @@ public final class TreeBlockEntity extends BlockEntity {
         born = input.getLongOr("born", UNKNOWN);
         size = input.getIntOr("size", STANDARD);
         prunedUntil = input.getLongOr("pruned_until", 0L);
+        ripening = input.getDoubleOr("ripening", 0.0);
     }
 
     @Override
@@ -107,5 +119,6 @@ public final class TreeBlockEntity extends BlockEntity {
         output.putLong("born", born);
         output.putInt("size", size);
         output.putLong("pruned_until", prunedUntil);
+        output.putDouble("ripening", ripening);
     }
 }

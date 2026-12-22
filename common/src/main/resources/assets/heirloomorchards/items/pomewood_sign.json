@@ -1,6 +1,6 @@
 {
  "model": {
   "type": "minecraft:model",
-  "model": "heirloomorchards:item/pomewood_sign"
+  "model": "heirloomorchards:block/pomewood_sign_rot_0"
  }
 }

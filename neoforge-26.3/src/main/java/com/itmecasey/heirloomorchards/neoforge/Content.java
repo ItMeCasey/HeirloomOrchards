@@ -192,6 +192,7 @@ public final class Content {
             case "press" -> new StationBlock(true, wood.noOcclusion());
             case "rack" -> new StationBlock(false, wood.noOcclusion());
             case "sign", "wall_sign", "hanging_sign", "wall_hanging_sign" -> Woods.sign(id, type, wood);
+            case "banana_stem" -> new BananaStemBlock(base.strength(0.5F).sound(SoundType.GRASS).noOcclusion());
             case "staged" -> StagedBlock.of(stages, wood.noOcclusion());
             case "crop" -> StagedBlock.of(stages, base.noCollision().instabreak().sound(SoundType.GRASS).noOcclusion());
             default -> throw new IllegalStateException("content.json has an unknown block type: " + type);

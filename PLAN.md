@@ -37,6 +37,14 @@ Decided 2026-12-22:
 - There is no EMI build for NeoForge 26.3.
 - KubeJS has no NeoForge 26.3 build: recipes and drops are datapack JSON, and a helper script exposes the same object if KubeJS is installed.
 
+## From Casey's first playthrough (2026-12-22)
+
+- Every block item shows its block at an angle, including doors and signs (which vanilla draws flat). Saplings stay flat as plants.
+- Fruit grows through four sizes on the tree (green until ripe); the ripening time is shared over the three steps. Bone meal grows one size.
+- The banana plant is a stem (`bananaStemHeight`, default 3) with a crown of leaves and the bunch on top, about five blocks in all. Using the stem picks the ripe bunch; breaking any part takes the plant down.
+- The sap tap has no post beside it.
+- Orchards has no farmland block, so the sinking farmland fix does not apply here.
+
 ## First iteration
 Tonight: project scaffold with blocks and items registered with their art. No mechanics.
 

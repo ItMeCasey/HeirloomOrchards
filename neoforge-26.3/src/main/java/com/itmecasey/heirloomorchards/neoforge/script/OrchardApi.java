@@ -34,7 +34,7 @@ public final class OrchardApi {
         Map<String, Object> read = new LinkedHashMap<>();
         read.put("block", BuiltInRegistries.BLOCK.getKey(level.getBlockState(pos).getBlock()).toString());
         if (level.getBlockState(pos).getBlock() instanceof FruitBlock) {
-            read.put("ripe", level.getBlockState(pos).getValue(FruitBlock.STAGE) == 1);
+            read.put("ripe", level.getBlockState(pos).getValue(FruitBlock.STAGE) == FruitBlock.RIPE);
         }
         read.put("yield", tree.traits().yield());
         read.put("speed", tree.traits().speed());
