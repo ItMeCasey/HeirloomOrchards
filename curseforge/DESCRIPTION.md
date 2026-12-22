@@ -1,6 +1,6 @@
 ![Heirloom Orchards](https://raw.githubusercontent.com/ItMeCasey/HeirloomOrchards/main/branding/banners/banner.png)
 
-[![GitHub](https://img.shields.io/badge/GitHub-Source-181717?logo=github&logoColor=white)](https://github.com/ItMeCasey/HeirloomOrchards)
+[![Wiki](https://img.shields.io/badge/Wiki-Read-2ea44f)](https://itmecasey.com/wiki/heirloomorchards/) [![GitHub](https://img.shields.io/badge/GitHub-Source-181717?logo=github&logoColor=white)](https://github.com/ItMeCasey/HeirloomOrchards)
 
 **Fruit and nut trees with fruit you pick off the branch, inherited traits, grafting, pressing and drying.**
 
