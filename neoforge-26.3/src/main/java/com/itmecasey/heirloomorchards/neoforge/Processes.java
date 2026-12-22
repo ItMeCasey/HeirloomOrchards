@@ -17,6 +17,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+// core-bypass: BarelyCorePayloads sends vanilla CustomPacketPayload types; this only declares ours
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
@@ -49,7 +50,9 @@ public final class Processes {
     private static final java.util.Set<Identifier> REMOVED = new java.util.LinkedHashSet<>();
     private static MinecraftServer server;
 
+    // core-bypass: BarelyCorePayloads sends vanilla CustomPacketPayload types; this only declares ours
     public record Sync(List<Entry> entries) implements CustomPacketPayload {
+        // core-bypass: BarelyCorePayloads sends vanilla CustomPacketPayload types; this only declares ours
         static final CustomPacketPayload.Type<Sync> TYPE = new CustomPacketPayload.Type<>(Identifier.fromNamespaceAndPath(ModInfo.ID, "processes"));
         static final StreamCodec<RegistryFriendlyByteBuf, Sync> CODEC = StreamCodec.of((buf, sync) -> {
             buf.writeVarInt(sync.entries.size());
@@ -69,6 +72,7 @@ public final class Processes {
         });
 
         @Override
+        // core-bypass: BarelyCorePayloads sends vanilla CustomPacketPayload types; this only declares ours
         public CustomPacketPayload.Type<Sync> type() {
             return TYPE;
         }
