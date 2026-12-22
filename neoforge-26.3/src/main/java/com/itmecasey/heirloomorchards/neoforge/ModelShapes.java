@@ -44,6 +44,9 @@ public final class ModelShapes {
     private static VoxelShape build(BlockState state, String part) {
         String id = BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath() + part;
         JsonObject variants = SHAPES.getAsJsonObject(id);
+        if (variants == null && !part.isEmpty()) {
+            return Shapes.empty();
+        }
         if (variants == null) {
             throw new IllegalStateException("shapes.json has nothing for " + id);
         }
