@@ -17,8 +17,8 @@ for s in SETS:
     m.pillar(f"stripped_{s}_log", f"{d}/stripped_log_side.png", f"{d}/stripped_log_top.png")
     m.pillar(f"ancient_{s}_log", f"{d}/ancient_bark.png", f"{d}/log_top.png")
     m.cube(f"{s}_planks", f"{d}/planks.png")
-    m.wood_parts(s, {k: f"{d}/{k}.png" for k in ("door_top", "door_bottom", "trapdoor")})
-    m.signs(s, COLORS[s])
+    m.wood_parts(s, {k: f"{d}/{k}.png" for k in ("door_top", "door_bottom", "trapdoor")}, {"door": f"items/wood/{s}_door.png"})
+    m.signs(s, COLORS[s], {k: f"items/wood/{s}_{k}.png" for k in ("sign", "hanging_sign")})
     for kind in ("boat", "chest_boat"):
         m.item(f"{s}_{kind}", f"items/wood/{s}_{kind}.png")
         m.texture(f"entity/{s}_{kind}.png", f"entity/{kind}/{s}")

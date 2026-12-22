@@ -1,6 +1,6 @@
 {
  "model": {
   "type": "minecraft:model",
-  "model": "heirloomorchards:block/rubberwood_sign_rot_0"
+  "model": "heirloomorchards:item/rubberwood_sign"
  }
 }

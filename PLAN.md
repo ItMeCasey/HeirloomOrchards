@@ -39,7 +39,7 @@ Decided 2026-12-22:
 
 ## From Casey's first playthrough (2026-12-22)
 
-- Every block item shows its block at an angle, including doors and signs (which vanilla draws flat). Saplings stay flat as plants.
+- Every block item shows its block at an angle, except doors, signs and hanging signs, which stay flat like vanilla (Casey), as do saplings.
 - Fruit grows through four sizes on the tree (green until ripe); the ripening time is shared over the three steps. Bone meal grows one size.
 - The banana plant is a stem (`bananaStemHeight`, default 3) with a crown of leaves and the bunch on top, about five blocks in all. Using the stem picks the ripe bunch; breaking any part takes the plant down.
 - The sap tap has no post beside it.
