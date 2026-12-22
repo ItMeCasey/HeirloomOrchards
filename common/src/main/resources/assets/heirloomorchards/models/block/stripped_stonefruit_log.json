@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/cube_column",
+ "textures": {
+  "side": "heirloomorchards:block/stripped_stonefruit_log",
+  "end": "heirloomorchards:block/stripped_stonefruit_log_top"
+ }
+}

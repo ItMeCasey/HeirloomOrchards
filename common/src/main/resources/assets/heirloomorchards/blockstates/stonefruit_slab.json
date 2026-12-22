@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "heirloomorchards:block/stonefruit_slab"
+  },
+  "type=double": {
+   "model": "heirloomorchards:block/stonefruit_planks"
+  },
+  "type=top": {
+   "model": "heirloomorchards:block/stonefruit_slab_top"
+  }
+ }
+}

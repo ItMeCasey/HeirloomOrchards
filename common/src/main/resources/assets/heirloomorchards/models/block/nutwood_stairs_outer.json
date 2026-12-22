@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/outer_stairs",
+ "textures": {
+  "bottom": "heirloomorchards:block/nutwood_planks",
+  "side": "heirloomorchards:block/nutwood_planks",
+  "top": "heirloomorchards:block/nutwood_planks"
+ }
+}

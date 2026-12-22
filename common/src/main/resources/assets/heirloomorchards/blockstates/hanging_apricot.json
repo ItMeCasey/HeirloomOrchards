@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "stage=0": {
+   "model": "heirloomorchards:block/fruit/apricot_unripe"
+  },
+  "stage=1": {
+   "model": "heirloomorchards:block/fruit/apricot_ripe"
+  }
+ }
+}

@@ -1,25 +1,28 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-22
-Summary: Fruit and nut trees with grafting and inherited traits.
+Summary: Scaffold on NeoForge 26.3 registers every block and item with its art; no mechanics yet.
 Spend: none
 
-## Foundation
-- [x] Repository, pinned scaffold and Command Center entry (w:1)
+## Design
+- [x] First-release feature decisions (w:2)
 
-## First iteration
-- [ ] Feature code (w:5)
-- [ ] Unit tests and headless self test pass locally (w:2)
-- [ ] Casey has played it and approved it (w:1)
+## Artwork
+- [x] Art list: every tree, fruit, block, item and screen (w:2)
+- [x] Style concepts approved (w:2)
+- [~] Trees: logs, leaves, shapes and ancient trees for all 32 (w:5)
+- [x] Hanging fruit and saplings (w:4)
+- [x] Wood blocks (w:3)
+- [x] Tool, station and food items and models (w:4)
+- [x] Screens: none needed (w:2)
+- [x] Icon and banner (w:1)
 
-## Branding and listing
-- [ ] Icon picked, banners, description and listing (w:2)
-- [ ] CurseForge project created and id recorded (w:1)
-- [ ] Wiki built (w:2)
-- [ ] Wiki live (w:1)
-
-## Testing and release
-- [ ] Shared CI installed and green (w:1)
-- [ ] Recipe viewer and in-world info integrations (w:3)
-- [ ] ModJS global and KubeJS support (w:3)
-- [ ] First beta on CurseForge (w:1)
+## Build
+- [x] Repository, scaffold and Command Center through modflow (w:2)
+- [~] Blocks and items registered with art, unseen by Casey in game (w:3)
+- [ ] Trees, growth, traits and harvesting (w:5)
+- [ ] Grafting, pollination, aging and sizes (w:5)
+- [ ] Press, drying rack and tools (w:3)
+- [ ] World generation and sapling sources (w:3)
+- [ ] Recipe viewers, ModJS and KubeJS (w:4)
+- [ ] Wiki, listing and release (w:2)

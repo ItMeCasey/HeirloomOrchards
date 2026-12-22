@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "heirloomorchards:block/tropical_slab"
+  },
+  "type=double": {
+   "model": "heirloomorchards:block/tropical_planks"
+  },
+  "type=top": {
+   "model": "heirloomorchards:block/tropical_slab_top"
+  }
+ }
+}

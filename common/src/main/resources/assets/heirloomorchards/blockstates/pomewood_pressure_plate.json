@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "powered=false": {
+   "model": "heirloomorchards:block/pomewood_pressure_plate"
+  },
+  "powered=true": {
+   "model": "heirloomorchards:block/pomewood_pressure_plate_down"
+  }
+ }
+}

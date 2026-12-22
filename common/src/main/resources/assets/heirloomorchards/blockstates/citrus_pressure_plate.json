@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "powered=false": {
+   "model": "heirloomorchards:block/citrus_pressure_plate"
+  },
+  "powered=true": {
+   "model": "heirloomorchards:block/citrus_pressure_plate_down"
+  }
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "axis=y": {
+   "model": "heirloomorchards:block/stripped_nutwood_log"
+  },
+  "axis=z": {
+   "model": "heirloomorchards:block/stripped_nutwood_log_horizontal",
+   "x": 90
+  },
+  "axis=x": {
+   "model": "heirloomorchards:block/stripped_nutwood_log_horizontal",
+   "x": 90,
+   "y": 90
+  }
+ }
+}

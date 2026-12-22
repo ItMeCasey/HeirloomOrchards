@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "heirloomorchards:block/orchardwood_slab"
+  },
+  "type=double": {
+   "model": "heirloomorchards:block/orchardwood_planks"
+  },
+  "type=top": {
+   "model": "heirloomorchards:block/orchardwood_slab_top"
+  }
+ }
+}

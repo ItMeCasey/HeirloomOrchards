@@ -35,3 +35,9 @@ docs/frames/
 frames/
 gallery/*.mp4
 sound-review/
+
+# art experiments
+art/**/_drafts16/
+art/trees/pomegranate/hd/tiles/
+art/trees/pomegranate/hd/logs/
+art/trees/pomegranate/hd/wood/

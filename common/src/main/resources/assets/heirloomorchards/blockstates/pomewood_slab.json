@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "heirloomorchards:block/pomewood_slab"
+  },
+  "type=double": {
+   "model": "heirloomorchards:block/pomewood_planks"
+  },
+  "type=top": {
+   "model": "heirloomorchards:block/pomewood_slab_top"
+  }
+ }
+}

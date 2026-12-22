@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/door_top_right",
+ "textures": {
+  "bottom": "heirloomorchards:block/citrus_door_bottom",
+  "top": "heirloomorchards:block/citrus_door_top"
+ }
+}

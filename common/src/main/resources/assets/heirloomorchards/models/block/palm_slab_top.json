@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/slab_top",
+ "textures": {
+  "bottom": "heirloomorchards:block/palm_planks",
+  "side": "heirloomorchards:block/palm_planks",
+  "top": "heirloomorchards:block/palm_planks"
+ }
+}

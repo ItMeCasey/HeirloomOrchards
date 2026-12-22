@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "stage=0": {
+   "model": "heirloomorchards:block/sap_tap_empty"
+  },
+  "stage=1": {
+   "model": "heirloomorchards:block/sap_tap_half"
+  },
+  "stage=2": {
+   "model": "heirloomorchards:block/sap_tap_full"
+  }
+ }
+}

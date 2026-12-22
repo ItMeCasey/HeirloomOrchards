@@ -1,0 +1,1433 @@
+{
+ "blocks": [
+  {
+   "id": "pomewood_log",
+   "type": "pillar",
+   "item": true
+  },
+  {
+   "id": "stripped_pomewood_log",
+   "type": "pillar",
+   "item": true
+  },
+  {
+   "id": "ancient_pomewood_log",
+   "type": "pillar",
+   "item": true
+  },
+  {
+   "id": "pomewood_planks",
+   "type": "cube",
+   "item": true
+  },
+  {
+   "id": "pomewood_stairs",
+   "type": "stairs",
+   "item": true
+  },
+  {
+   "id": "pomewood_slab",
+   "type": "slab",
+   "item": true
+  },
+  {
+   "id": "pomewood_fence",
+   "type": "fence",
+   "item": true
+  },
+  {
+   "id": "pomewood_fence_gate",
+   "type": "fence_gate",
+   "item": true
+  },
+  {
+   "id": "pomewood_button",
+   "type": "button",
+   "item": true
+  },
+  {
+   "id": "pomewood_pressure_plate",
+   "type": "pressure_plate",
+   "item": true
+  },
+  {
+   "id": "pomewood_door",
+   "type": "door",
+   "item": true
+  },
+  {
+   "id": "pomewood_trapdoor",
+   "type": "trapdoor",
+   "item": true
+  },
+  {
+   "id": "stonefruit_log",
+   "type": "pillar",
+   "item": true
+  },
+  {
+   "id": "stripped_stonefruit_log",
+   "type": "pillar",
+   "item": true
+  },
+  {
+   "id": "ancient_stonefruit_log",
+   "type": "pillar",
+   "item": true
+  },
+  {
+   "id": "stonefruit_planks",
+   "type": "cube",
+   "item": true
+  },
+  {
+   "id": "stonefruit_stairs",
+   "type": "stairs",
+   "item": true
+  },
+  {
+   "id": "stonefruit_slab",
+   "type": "slab",
+   "item": true
+  },
+  {
+   "id": "stonefruit_fence",
+   "type": "fence",
+   "item": true
+  },
+  {
+   "id": "stonefruit_fence_gate",
+   "type": "fence_gate",
+   "item": true
+  },
+  {
+   "id": "stonefruit_button",
+   "type": "button",
+   "item": true
+  },
+  {
+   "id": "stonefruit_pressure_plate",
+   "type": "pressure_plate",
+   "item": true
+  },
+  {
+   "id": "stonefruit_door",
+   "type": "door",
+   "item": true
+  },
+  {
+   "id": "stonefruit_trapdoor",
+   "type": "trapdoor",
+   "item": true
+  },
+  {
+   "id": "citrus_log",
+   "type": "pillar",
+   "item": true
+  },
+  {
+   "id": "stripped_citrus_log",
+   "type": "pillar",
+   "item": true
+  },
+  {
+   "id": "ancient_citrus_log",
+   "type": "pillar",
+   "item": true
+  },
+  {
+   "id": "citrus_planks",
+   "type": "cube",
+   "item": true
+  },
+  {
+   "id": "citrus_stairs",
+   "type": "stairs",
+   "item": true
+  },
+  {
+   "id": "citrus_slab",
+   "type": "slab",
+   "item": true
+  },
+  {
+   "id": "citrus_fence",
+   "type": "fence",
+   "item": true
+  },
+  {
+   "id": "citrus_fence_gate",
+   "type": "fence_gate",
+   "item": true
+  },
+  {
+   "id": "citrus_button",
+   "type": "button",
+   "item": true
+  },
+  {
+   "id": "citrus_pressure_plate",
+   "type": "pressure_plate",
+   "item": true
+  },
+  {
+   "id": "citrus_door",
+   "type": "door",
+   "item": true
+  },
+  {
+   "id": "citrus_trapdoor",
+   "type": "trapdoor",
+   "item": true
+  },
+  {
+   "id": "nutwood_log",
+   "type": "pillar",
+   "item": true
+  },
+  {
+   "id": "stripped_nutwood_log",
+   "type": "pillar",
+   "item": true
+  },
+  {
+   "id": "ancient_nutwood_log",
+   "type": "pillar",
+   "item": true
+  },
+  {
+   "id": "nutwood_planks",
+   "type": "cube",
+   "item": true
+  },
+  {
+   "id": "nutwood_stairs",
+   "type": "stairs",
+   "item": true
+  },
+  {
+   "id": "nutwood_slab",
+   "type": "slab",
+   "item": true
+  },
+  {
+   "id": "nutwood_fence",
+   "type": "fence",
+   "item": true
+  },
+  {
+   "id": "nutwood_fence_gate",
+   "type": "fence_gate",
+   "item": true
+  },
+  {
+   "id": "nutwood_button",
+   "type": "button",
+   "item": true
+  },
+  {
+   "id": "nutwood_pressure_plate",
+   "type": "pressure_plate",
+   "item": true
+  },
+  {
+   "id": "nutwood_door",
+   "type": "door",
+   "item": true
+  },
+  {
+   "id": "nutwood_trapdoor",
+   "type": "trapdoor",
+   "item": true
+  },
+  {
+   "id": "orchardwood_log",
+   "type": "pillar",
+   "item": true
+  },
+  {
+   "id": "stripped_orchardwood_log",
+   "type": "pillar",
+   "item": true
+  },
+  {
+   "id": "ancient_orchardwood_log",
+   "type": "pillar",
+   "item": true
+  },
+  {
+   "id": "orchardwood_planks",
+   "type": "cube",
+   "item": true
+  },
+  {
+   "id": "orchardwood_stairs",
+   "type": "stairs",
+   "item": true
+  },
+  {
+   "id": "orchardwood_slab",
+   "type": "slab",
+   "item": true
+  },
+  {
+   "id": "orchardwood_fence",
+   "type": "fence",
+   "item": true
+  },
+  {
+   "id": "orchardwood_fence_gate",
+   "type": "fence_gate",
+   "item": true
+  },
+  {
+   "id": "orchardwood_button",
+   "type": "button",
+   "item": true
+  },
+  {
+   "id": "orchardwood_pressure_plate",
+   "type": "pressure_plate",
+   "item": true
+  },
+  {
+   "id": "orchardwood_door",
+   "type": "door",
+   "item": true
+  },
+  {
+   "id": "orchardwood_trapdoor",
+   "type": "trapdoor",
+   "item": true
+  },
+  {
+   "id": "tropical_log",
+   "type": "pillar",
+   "item": true
+  },
+  {
+   "id": "stripped_tropical_log",
+   "type": "pillar",
+   "item": true
+  },
+  {
+   "id": "ancient_tropical_log",
+   "type": "pillar",
+   "item": true
+  },
+  {
+   "id": "tropical_planks",
+   "type": "cube",
+   "item": true
+  },
+  {
+   "id": "tropical_stairs",
+   "type": "stairs",
+   "item": true
+  },
+  {
+   "id": "tropical_slab",
+   "type": "slab",
+   "item": true
+  },
+  {
+   "id": "tropical_fence",
+   "type": "fence",
+   "item": true
+  },
+  {
+   "id": "tropical_fence_gate",
+   "type": "fence_gate",
+   "item": true
+  },
+  {
+   "id": "tropical_button",
+   "type": "button",
+   "item": true
+  },
+  {
+   "id": "tropical_pressure_plate",
+   "type": "pressure_plate",
+   "item": true
+  },
+  {
+   "id": "tropical_door",
+   "type": "door",
+   "item": true
+  },
+  {
+   "id": "tropical_trapdoor",
+   "type": "trapdoor",
+   "item": true
+  },
+  {
+   "id": "palm_log",
+   "type": "pillar",
+   "item": true
+  },
+  {
+   "id": "stripped_palm_log",
+   "type": "pillar",
+   "item": true
+  },
+  {
+   "id": "ancient_palm_log",
+   "type": "pillar",
+   "item": true
+  },
+  {
+   "id": "palm_planks",
+   "type": "cube",
+   "item": true
+  },
+  {
+   "id": "palm_stairs",
+   "type": "stairs",
+   "item": true
+  },
+  {
+   "id": "palm_slab",
+   "type": "slab",
+   "item": true
+  },
+  {
+   "id": "palm_fence",
+   "type": "fence",
+   "item": true
+  },
+  {
+   "id": "palm_fence_gate",
+   "type": "fence_gate",
+   "item": true
+  },
+  {
+   "id": "palm_button",
+   "type": "button",
+   "item": true
+  },
+  {
+   "id": "palm_pressure_plate",
+   "type": "pressure_plate",
+   "item": true
+  },
+  {
+   "id": "palm_door",
+   "type": "door",
+   "item": true
+  },
+  {
+   "id": "palm_trapdoor",
+   "type": "trapdoor",
+   "item": true
+  },
+  {
+   "id": "maple_log",
+   "type": "pillar",
+   "item": true
+  },
+  {
+   "id": "stripped_maple_log",
+   "type": "pillar",
+   "item": true
+  },
+  {
+   "id": "ancient_maple_log",
+   "type": "pillar",
+   "item": true
+  },
+  {
+   "id": "maple_planks",
+   "type": "cube",
+   "item": true
+  },
+  {
+   "id": "maple_stairs",
+   "type": "stairs",
+   "item": true
+  },
+  {
+   "id": "maple_slab",
+   "type": "slab",
+   "item": true
+  },
+  {
+   "id": "maple_fence",
+   "type": "fence",
+   "item": true
+  },
+  {
+   "id": "maple_fence_gate",
+   "type": "fence_gate",
+   "item": true
+  },
+  {
+   "id": "maple_button",
+   "type": "button",
+   "item": true
+  },
+  {
+   "id": "maple_pressure_plate",
+   "type": "pressure_plate",
+   "item": true
+  },
+  {
+   "id": "maple_door",
+   "type": "door",
+   "item": true
+  },
+  {
+   "id": "maple_trapdoor",
+   "type": "trapdoor",
+   "item": true
+  },
+  {
+   "id": "cinnamon_log",
+   "type": "pillar",
+   "item": true
+  },
+  {
+   "id": "stripped_cinnamon_log",
+   "type": "pillar",
+   "item": true
+  },
+  {
+   "id": "ancient_cinnamon_log",
+   "type": "pillar",
+   "item": true
+  },
+  {
+   "id": "cinnamon_planks",
+   "type": "cube",
+   "item": true
+  },
+  {
+   "id": "cinnamon_stairs",
+   "type": "stairs",
+   "item": true
+  },
+  {
+   "id": "cinnamon_slab",
+   "type": "slab",
+   "item": true
+  },
+  {
+   "id": "cinnamon_fence",
+   "type": "fence",
+   "item": true
+  },
+  {
+   "id": "cinnamon_fence_gate",
+   "type": "fence_gate",
+   "item": true
+  },
+  {
+   "id": "cinnamon_button",
+   "type": "button",
+   "item": true
+  },
+  {
+   "id": "cinnamon_pressure_plate",
+   "type": "pressure_plate",
+   "item": true
+  },
+  {
+   "id": "cinnamon_door",
+   "type": "door",
+   "item": true
+  },
+  {
+   "id": "cinnamon_trapdoor",
+   "type": "trapdoor",
+   "item": true
+  },
+  {
+   "id": "rubberwood_log",
+   "type": "pillar",
+   "item": true
+  },
+  {
+   "id": "stripped_rubberwood_log",
+   "type": "pillar",
+   "item": true
+  },
+  {
+   "id": "ancient_rubberwood_log",
+   "type": "pillar",
+   "item": true
+  },
+  {
+   "id": "rubberwood_planks",
+   "type": "cube",
+   "item": true
+  },
+  {
+   "id": "rubberwood_stairs",
+   "type": "stairs",
+   "item": true
+  },
+  {
+   "id": "rubberwood_slab",
+   "type": "slab",
+   "item": true
+  },
+  {
+   "id": "rubberwood_fence",
+   "type": "fence",
+   "item": true
+  },
+  {
+   "id": "rubberwood_fence_gate",
+   "type": "fence_gate",
+   "item": true
+  },
+  {
+   "id": "rubberwood_button",
+   "type": "button",
+   "item": true
+  },
+  {
+   "id": "rubberwood_pressure_plate",
+   "type": "pressure_plate",
+   "item": true
+  },
+  {
+   "id": "rubberwood_door",
+   "type": "door",
+   "item": true
+  },
+  {
+   "id": "rubberwood_trapdoor",
+   "type": "trapdoor",
+   "item": true
+  },
+  {
+   "id": "apple_sapling",
+   "type": "plant",
+   "item": true
+  },
+  {
+   "id": "apple_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "apple_blossom_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "pear_sapling",
+   "type": "plant",
+   "item": true
+  },
+  {
+   "id": "pear_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "pear_blossom_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "plum_sapling",
+   "type": "plant",
+   "item": true
+  },
+  {
+   "id": "plum_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "plum_blossom_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "peach_sapling",
+   "type": "plant",
+   "item": true
+  },
+  {
+   "id": "peach_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "peach_blossom_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "apricot_sapling",
+   "type": "plant",
+   "item": true
+  },
+  {
+   "id": "apricot_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "apricot_blossom_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "cherry_sapling",
+   "type": "plant",
+   "item": true
+  },
+  {
+   "id": "cherry_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "cherry_blossom_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "orange_sapling",
+   "type": "plant",
+   "item": true
+  },
+  {
+   "id": "orange_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "orange_blossom_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "lemon_sapling",
+   "type": "plant",
+   "item": true
+  },
+  {
+   "id": "lemon_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "lemon_blossom_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "lime_sapling",
+   "type": "plant",
+   "item": true
+  },
+  {
+   "id": "lime_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "lime_blossom_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "grapefruit_sapling",
+   "type": "plant",
+   "item": true
+  },
+  {
+   "id": "grapefruit_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "grapefruit_blossom_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "fig_sapling",
+   "type": "plant",
+   "item": true
+  },
+  {
+   "id": "fig_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "fig_blossom_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "pomegranate_sapling",
+   "type": "plant",
+   "item": true
+  },
+  {
+   "id": "pomegranate_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "pomegranate_blossom_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "persimmon_sapling",
+   "type": "plant",
+   "item": true
+  },
+  {
+   "id": "persimmon_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "persimmon_blossom_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "mulberry_sapling",
+   "type": "plant",
+   "item": true
+  },
+  {
+   "id": "mulberry_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "mulberry_blossom_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "olive_sapling",
+   "type": "plant",
+   "item": true
+  },
+  {
+   "id": "olive_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "olive_blossom_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "avocado_sapling",
+   "type": "plant",
+   "item": true
+  },
+  {
+   "id": "avocado_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "avocado_blossom_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "mango_sapling",
+   "type": "plant",
+   "item": true
+  },
+  {
+   "id": "mango_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "mango_blossom_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "banana_sapling",
+   "type": "plant",
+   "item": true
+  },
+  {
+   "id": "coconut_sapling",
+   "type": "plant",
+   "item": true
+  },
+  {
+   "id": "coconut_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "coconut_blossom_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "date_sapling",
+   "type": "plant",
+   "item": true
+  },
+  {
+   "id": "date_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "date_blossom_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "walnut_sapling",
+   "type": "plant",
+   "item": true
+  },
+  {
+   "id": "walnut_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "walnut_blossom_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "almond_sapling",
+   "type": "plant",
+   "item": true
+  },
+  {
+   "id": "almond_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "almond_blossom_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "hazelnut_sapling",
+   "type": "plant",
+   "item": true
+  },
+  {
+   "id": "hazelnut_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "hazelnut_blossom_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "pecan_sapling",
+   "type": "plant",
+   "item": true
+  },
+  {
+   "id": "pecan_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "pecan_blossom_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "chestnut_sapling",
+   "type": "plant",
+   "item": true
+  },
+  {
+   "id": "chestnut_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "chestnut_blossom_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "pistachio_sapling",
+   "type": "plant",
+   "item": true
+  },
+  {
+   "id": "pistachio_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "pistachio_blossom_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "cacao_sapling",
+   "type": "plant",
+   "item": true
+  },
+  {
+   "id": "cacao_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "cacao_blossom_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "coffee_sapling",
+   "type": "plant",
+   "item": true
+  },
+  {
+   "id": "coffee_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "coffee_blossom_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "cinnamon_sapling",
+   "type": "plant",
+   "item": true
+  },
+  {
+   "id": "cinnamon_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "cinnamon_blossom_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "maple_sapling",
+   "type": "plant",
+   "item": true
+  },
+  {
+   "id": "maple_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "maple_blossom_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "rubber_sapling",
+   "type": "plant",
+   "item": true
+  },
+  {
+   "id": "rubber_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "rubber_blossom_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "carob_sapling",
+   "type": "plant",
+   "item": true
+  },
+  {
+   "id": "carob_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "carob_blossom_leaves",
+   "type": "leaves",
+   "item": true
+  },
+  {
+   "id": "hanging_almond",
+   "type": "staged",
+   "item": false,
+   "stages": 2
+  },
+  {
+   "id": "hanging_apple_crab",
+   "type": "staged",
+   "item": false,
+   "stages": 2
+  },
+  {
+   "id": "hanging_apple_green",
+   "type": "staged",
+   "item": false,
+   "stages": 2
+  },
+  {
+   "id": "hanging_apple_red",
+   "type": "staged",
+   "item": false,
+   "stages": 2
+  },
+  {
+   "id": "hanging_apple_russet",
+   "type": "staged",
+   "item": false,
+   "stages": 2
+  },
+  {
+   "id": "hanging_apple_yellow",
+   "type": "staged",
+   "item": false,
+   "stages": 2
+  },
+  {
+   "id": "hanging_apricot",
+   "type": "staged",
+   "item": false,
+   "stages": 2
+  },
+  {
+   "id": "hanging_avocado",
+   "type": "staged",
+   "item": false,
+   "stages": 2
+  },
+  {
+   "id": "hanging_banana",
+   "type": "staged",
+   "item": false,
+   "stages": 2
+  },
+  {
+   "id": "hanging_cacao",
+   "type": "staged",
+   "item": false,
+   "stages": 2
+  },
+  {
+   "id": "hanging_carob",
+   "type": "staged",
+   "item": false,
+   "stages": 2
+  },
+  {
+   "id": "hanging_chestnut",
+   "type": "staged",
+   "item": false,
+   "stages": 2
+  },
+  {
+   "id": "hanging_coconut",
+   "type": "staged",
+   "item": false,
+   "stages": 2
+  },
+  {
+   "id": "hanging_coffee",
+   "type": "staged",
+   "item": false,
+   "stages": 2
+  },
+  {
+   "id": "hanging_date",
+   "type": "staged",
+   "item": false,
+   "stages": 2
+  },
+  {
+   "id": "hanging_fig",
+   "type": "staged",
+   "item": false,
+   "stages": 2
+  },
+  {
+   "id": "hanging_grapefruit",
+   "type": "staged",
+   "item": false,
+   "stages": 2
+  },
+  {
+   "id": "hanging_hazelnut",
+   "type": "staged",
+   "item": false,
+   "stages": 2
+  },
+  {
+   "id": "hanging_lemon",
+   "type": "staged",
+   "item": false,
+   "stages": 2
+  },
+  {
+   "id": "hanging_lime",
+   "type": "staged",
+   "item": false,
+   "stages": 2
+  },
+  {
+   "id": "hanging_mango",
+   "type": "staged",
+   "item": false,
+   "stages": 2
+  },
+  {
+   "id": "hanging_mulberry",
+   "type": "staged",
+   "item": false,
+   "stages": 2
+  },
+  {
+   "id": "hanging_olive",
+   "type": "staged",
+   "item": false,
+   "stages": 2
+  },
+  {
+   "id": "hanging_orange",
+   "type": "staged",
+   "item": false,
+   "stages": 2
+  },
+  {
+   "id": "hanging_peach",
+   "type": "staged",
+   "item": false,
+   "stages": 2
+  },
+  {
+   "id": "hanging_pear",
+   "type": "staged",
+   "item": false,
+   "stages": 2
+  },
+  {
+   "id": "hanging_pecan",
+   "type": "staged",
+   "item": false,
+   "stages": 2
+  },
+  {
+   "id": "hanging_persimmon",
+   "type": "staged",
+   "item": false,
+   "stages": 2
+  },
+  {
+   "id": "hanging_pistachio",
+   "type": "staged",
+   "item": false,
+   "stages": 2
+  },
+  {
+   "id": "hanging_plum",
+   "type": "staged",
+   "item": false,
+   "stages": 2
+  },
+  {
+   "id": "hanging_pomegranate",
+   "type": "staged",
+   "item": false,
+   "stages": 2
+  },
+  {
+   "id": "hanging_sour_cherry",
+   "type": "staged",
+   "item": false,
+   "stages": 2
+  },
+  {
+   "id": "hanging_sweet_cherry",
+   "type": "staged",
+   "item": false,
+   "stages": 2
+  },
+  {
+   "id": "hanging_walnut",
+   "type": "staged",
+   "item": false,
+   "stages": 2
+  },
+  {
+   "id": "fruit_press",
+   "type": "staged",
+   "item": true,
+   "stages": 3
+  },
+  {
+   "id": "drying_rack",
+   "type": "staged",
+   "item": true,
+   "stages": 3
+  },
+  {
+   "id": "sap_tap",
+   "type": "staged",
+   "item": true,
+   "stages": 3
+  },
+  {
+   "id": "banana_plant",
+   "type": "staged",
+   "item": true,
+   "stages": 1
+  }
+ ],
+ "items": [
+  "pomewood_sign",
+  "pomewood_hanging_sign",
+  "pomewood_boat",
+  "pomewood_chest_boat",
+  "stonefruit_sign",
+  "stonefruit_hanging_sign",
+  "stonefruit_boat",
+  "stonefruit_chest_boat",
+  "citrus_sign",
+  "citrus_hanging_sign",
+  "citrus_boat",
+  "citrus_chest_boat",
+  "nutwood_sign",
+  "nutwood_hanging_sign",
+  "nutwood_boat",
+  "nutwood_chest_boat",
+  "orchardwood_sign",
+  "orchardwood_hanging_sign",
+  "orchardwood_boat",
+  "orchardwood_chest_boat",
+  "tropical_sign",
+  "tropical_hanging_sign",
+  "tropical_boat",
+  "tropical_chest_boat",
+  "palm_sign",
+  "palm_hanging_sign",
+  "palm_boat",
+  "palm_chest_boat",
+  "maple_sign",
+  "maple_hanging_sign",
+  "maple_boat",
+  "maple_chest_boat",
+  "cinnamon_sign",
+  "cinnamon_hanging_sign",
+  "cinnamon_boat",
+  "cinnamon_chest_boat",
+  "rubberwood_sign",
+  "rubberwood_hanging_sign",
+  "rubberwood_boat",
+  "rubberwood_chest_boat",
+  "almond",
+  "apricot",
+  "avocado",
+  "banana_bunch",
+  "carob_pod",
+  "chestnut_burr",
+  "cinnamon_bark",
+  "coconut",
+  "coffee_cherry",
+  "crab_apple",
+  "date",
+  "fig",
+  "grapefruit",
+  "green_apple",
+  "hazelnut",
+  "lemon",
+  "lime",
+  "mango",
+  "maple_sap_bucket",
+  "mulberry",
+  "olive",
+  "orange",
+  "peach",
+  "pear",
+  "pecan",
+  "persimmon",
+  "pistachio",
+  "plum",
+  "pomegranate",
+  "pomegranate_split",
+  "rubber_resin",
+  "russet_apple",
+  "sour_cherry",
+  "sweet_cherry",
+  "walnut",
+  "yellow_apple",
+  "almond_oil",
+  "apple_cider",
+  "apple_juice",
+  "apricot_juice",
+  "avocado_oil",
+  "banana_chips",
+  "cherry_juice",
+  "coconut_oil",
+  "dried_apple",
+  "dried_apricot",
+  "dried_cherry",
+  "dried_date",
+  "dried_fig",
+  "dried_mango",
+  "dried_peach",
+  "dried_pear",
+  "dried_persimmon",
+  "dwarf_rootstock",
+  "giant_rootstock",
+  "graft_cutting",
+  "grafting_knife",
+  "grapefruit_juice",
+  "ground_cinnamon",
+  "hazelnut_oil",
+  "lemon_juice",
+  "lime_juice",
+  "mango_juice",
+  "maple_syrup",
+  "mulberry_juice",
+  "nut_cracker",
+  "olive_oil",
+  "orange_juice",
+  "peach_juice",
+  "pear_juice",
+  "perry",
+  "plum_juice",
+  "pomegranate_juice",
+  "prune",
+  "pruning_shears",
+  "roasted_coffee_beans",
+  "rubber",
+  "shelled_almond",
+  "shelled_chestnut",
+  "shelled_hazelnut",
+  "shelled_pecan",
+  "shelled_pistachio",
+  "shelled_walnut",
+  "walnut_oil",
+  "empty_apple_cider",
+  "empty_coconut_oil",
+  "empty_maple_syrup",
+  "empty_olive_oil",
+  "empty_perry"
+ ]
+}

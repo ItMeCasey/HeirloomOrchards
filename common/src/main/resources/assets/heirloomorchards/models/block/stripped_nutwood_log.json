@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/cube_column",
+ "textures": {
+  "side": "heirloomorchards:block/stripped_nutwood_log",
+  "end": "heirloomorchards:block/stripped_nutwood_log_top"
+ }
+}

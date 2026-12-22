@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "stage=0": {
+   "model": "heirloomorchards:block/fruit/persimmon_unripe"
+  },
+  "stage=1": {
+   "model": "heirloomorchards:block/fruit/persimmon_ripe"
+  }
+ }
+}

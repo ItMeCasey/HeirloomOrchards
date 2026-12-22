@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "stage=0": {
+   "model": "heirloomorchards:block/fruit/mango_unripe"
+  },
+  "stage=1": {
+   "model": "heirloomorchards:block/fruit/mango_ripe"
+  }
+ }
+}

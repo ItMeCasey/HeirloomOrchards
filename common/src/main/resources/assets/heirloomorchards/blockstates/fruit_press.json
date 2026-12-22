@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "stage=0": {
+   "model": "heirloomorchards:block/press_empty"
+  },
+  "stage=1": {
+   "model": "heirloomorchards:block/press_loaded"
+  },
+  "stage=2": {
+   "model": "heirloomorchards:block/press_pressing"
+  }
+ }
+}

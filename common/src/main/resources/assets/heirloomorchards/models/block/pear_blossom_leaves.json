@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:block/leaves",
+ "textures": {
+  "all": "heirloomorchards:block/pear_blossom_leaves"
+ }
+}
