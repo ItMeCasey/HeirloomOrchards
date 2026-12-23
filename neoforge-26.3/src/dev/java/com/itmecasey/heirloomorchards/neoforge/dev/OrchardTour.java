@@ -39,11 +39,12 @@ public final class OrchardTour {
     }
 
     public static void install() {
-        if ("shapes".equals(System.getenv("HEIRLOOMORCHARDS_TOUR"))) {
-            ShapeTour.install();
+        String tour = System.getenv("HEIRLOOMORCHARDS_TOUR");
+        if ("shapes".equals(tour) || "trees".equals(tour)) {
+            ShapeTour.install("trees".equals(tour));
             return;
         }
-        if ("holders".equals(System.getenv("HEIRLOOMORCHARDS_TOUR"))) {
+        if ("holders".equals(tour)) {
             HolderTour.install();
             return;
         }

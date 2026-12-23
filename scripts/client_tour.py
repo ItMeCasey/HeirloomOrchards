@@ -1,7 +1,7 @@
-"""Runs a dev camera tour in a hidden client: python scripts/client_tour.py [shapes|holders]. Pictures land in neoforge-26.3/run/screenshots.
+"""Runs a dev camera tour in a hidden client: python scripts/client_tour.py [shapes|holders|trees]. Pictures land in neoforge-26.3/run/screenshots.
 
 Without an argument it is the orchard tour; with "shapes" every block stands with its outline and collision drawn on it, and with "holders" the press, rack and tap
-stand at every fill.
+stand at every fill. "trees" grows all 32 kinds, plain and ancient.
 """
 import subprocess
 import sys

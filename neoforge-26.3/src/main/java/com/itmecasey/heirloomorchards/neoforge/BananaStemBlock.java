@@ -7,6 +7,7 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
@@ -49,6 +50,12 @@ public final class BananaStemBlock extends Block {
                 && !(neighbour.getBlock() instanceof FruitBlock);
         return unrooted || headless ? Blocks.AIR.defaultBlockState()
                 : super.updateShape(state, level, ticks, pos, side, neighbourPos, neighbour, random);
+    }
+
+    /** Picking the block gives what a whole plant grows from; the plant itself has no item. */
+    @Override
+    protected ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
+        return new ItemStack(Content.item("banana_sapling"));
     }
 
     @Override

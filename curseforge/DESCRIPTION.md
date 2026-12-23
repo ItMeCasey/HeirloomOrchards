@@ -15,12 +15,12 @@ Thirty-two kinds of tree, with fruit that hangs where you can see it and is pick
 
 ![Features](https://raw.githubusercontent.com/ItMeCasey/HeirloomOrchards/main/branding/banners/h_features.png)
 
-- **Traits:** Yield, Speed, Flavor and Hardiness, shown as one to five stars, rise through cross-pollination, and a graft carries its tree's stars with it.
-- **Grafting:** a grafting knife puts related fruit on a grown tree, up to three kinds.
-- **Tending:** pruning shears, pollination partners and nearby bees can each add fruit.
+- **Traits:** Yield, Speed, Flavor and Hardiness, shown as one to five stars, can rise through cross-pollination, and a graft carries its tree's stars with it.
+- **Grafting:** take a cutting with a grafting knife and put it on a related tree, for up to three kinds of fruit on one trunk.
+- **Tending:** pruning shears, pollination partners and a beehive nearby can each add fruit.
 - **Age and size:** young, prime and old trees differ, and rootstocks make dwarf or giant trees.
-- **Climate:** a tree in the wrong biome bears less.
-- **Processing:** a fruit press for juice, cider, perry and oil, a drying rack, a sap tap for maple sap and rubber resin, and a nut cracker. None of them opens a screen, and hoppers and pipes work with the press, the rack and the tap.
+- **Climate:** a tree in the wrong biome bears less and ripens more slowly.
+- **Processing:** a fruit press for juice, cider, perry and oil, a drying rack, and a sap tap for maple sap and rubber resin. None of them opens a screen, and hoppers and pipes work with all three. A nut cracker shells nuts in the crafting grid.
 
 ![Settings](https://raw.githubusercontent.com/ItMeCasey/HeirloomOrchards/main/branding/banners/h_settings.png)
 
@@ -31,11 +31,11 @@ Growth, ripening, traits, climate, wild trees, processing times, trader prices a
 Requires **Barely Core**.
 
 - **BEI, JEI and REI:** recipe pages for the press, the rack and what each tree gives.
-- **SMWTI:** tree information when you look at it.
+- **SMWTI:** a tree's traits and age, and what the press and rack hold, when you look at them.
 - **ModJS:** a `HeirloomOrchards` script global.
 - **Heirloom Kitchen:** cooks with the fruit and nuts.
 
-Recipes and drops are datapack files.
+Recipes and block drops are datapack files.
 
 ![FAQ](https://raw.githubusercontent.com/ItMeCasey/HeirloomOrchards/main/branding/banners/h_faq.png)
 

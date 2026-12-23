@@ -1,6 +1,6 @@
 {
-  "curseforgeProject": null,
-  "mediaPage": null,
+  "curseforgeProject": "1894807",
+  "mediaPage": "https://authors.curseforge.com/#/projects/1894807/media",
   "images": [
     {
       "file": "orchard.png",
@@ -11,7 +11,7 @@
     {
       "file": "blossom.png",
       "title": "Blossom",
-      "description": "Every tree flowers before it fruits.",
+      "description": "Fruit trees blossom while their fruit grows.",
       "uploaded": null
     },
     {
@@ -23,7 +23,7 @@
     {
       "file": "fruit_press.png",
       "title": "Fruit Press",
-      "description": "Put in fruit or seeds, then the empty container the recipe needs. It presses juice, cider, perry and oil in the world, with no screen.",
+      "description": "Put in fruit or shelled nuts, then the empty container the recipe needs. It presses juice, cider, perry and oil in the world, with no screen.",
       "uploaded": null
     },
     {
@@ -71,7 +71,7 @@
     {
       "file": "doors.png",
       "title": "Doors and signs",
-      "description": "Doors in all ten woods and signs in five of them.",
+      "description": "Doors in all ten woods, and signs from five of the ten.",
       "uploaded": null
     },
     {

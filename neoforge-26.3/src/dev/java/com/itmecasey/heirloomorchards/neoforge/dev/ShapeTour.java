@@ -2,7 +2,10 @@ package com.itmecasey.heirloomorchards.neoforge.dev;
 
 import com.itmecasey.barelycore.api.client.BarelyCoreClient;
 import com.itmecasey.heirloomorchards.ModInfo;
+import com.itmecasey.heirloomorchards.neoforge.Growth;
 import com.itmecasey.heirloomorchards.neoforge.Species;
+import com.itmecasey.heirloomorchards.neoforge.Traits;
+import com.itmecasey.heirloomorchards.neoforge.TreeBlockEntity;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
@@ -26,7 +29,8 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * Dev only: stands every kind of block in rows, draws each one's outline (white) and collision (red) on it, saves pictures and
- * quits. Some pictures have no lines, to look for faces that flicker, and the last aim the crosshair at a block.
+ * quits. Some pictures have no lines, to look for faces that flicker, and the last aim the crosshair at a block. The tree tour
+ * instead grows every kind of tree, plain and ancient, four to a picture.
  */
 public final class ShapeTour {
     private static final String WORLD = "shape_tour";
@@ -41,11 +45,13 @@ public final class ShapeTour {
     private static int y;
     private static int row;
     private static boolean aiming;
+    private static boolean trees;
 
     private ShapeTour() {
     }
 
-    static void install() {
+    static void install(boolean onlyTrees) {
+        trees = onlyTrees;
         BarelyCoreClient.tick(ShapeTour::tick);
     }
 
@@ -65,7 +71,11 @@ public final class ShapeTour {
                 y = mc.level.getHeight(Heightmap.Types.MOTION_BLOCKING, 0, 0);
                 mc.gui.hud.toggle();
                 run("kill @e[type=!player]", "clear @p", "time set noon", "weather clear", "gamemode spectator @p");
-                plan();
+                if (trees) {
+                    planTrees();
+                } else {
+                    plan();
+                }
                 shot = 0;
                 place();
             }
@@ -73,12 +83,12 @@ public final class ShapeTour {
         }
         Shot now = SHOTS.get(shot);
         draw(mc, now);
-        if (ticks > 40 && mc.levelRenderer.hasRenderedAllSections()) {
+        if (ticks > (trees ? 100 : 40) && mc.levelRenderer.hasRenderedAllSections()) {
             if (now.aim() && ticks < 60) {
                 System.out.println("ORCHARD-SHAPES " + now.name() + " aims at " + (mc.hitResult instanceof net.minecraft.world.phys.BlockHitResult hit
                         ? mc.level.getBlockState(hit.getBlockPos()).toString() : "nothing"));
             }
-            Screenshot.grab(mc.gameDirectory, "shape_" + now.name() + ".png", mc.gameRenderer.mainRenderTarget(), 1,
+            Screenshot.grab(mc.gameDirectory, (trees ? "tree_" : "shape_") + now.name() + ".png", mc.gameRenderer.mainRenderTarget(), 1,
                     message -> System.out.println("ORCHARD-SHAPES saved " + now.name()));
             if (++shot == SHOTS.size()) {
                 System.out.println("ORCHARD-SHAPES DONE");
@@ -231,6 +241,33 @@ public final class ShapeTour {
         aim("aim_press", press, 4, .5);
         aim("aim_rack", rack, 2, .9);
         aim("aim_sapling", aimed, 1, .4);
+    }
+
+    /** Every kind of tree with its ripe fruit, first as it grows from a sapling and then as an ancient one. */
+    private static void planTrees() {
+        var server = Minecraft.getInstance().getSingleplayerServer();
+        Species[] all = Species.values();
+        for (boolean ancient : new boolean[] {false, true}) {
+            int apart = ancient ? 14 : 10;
+            for (int from = 0; from < all.length; from += 4) {
+                int z = row++ * 48;
+                StringBuilder name = new StringBuilder(ancient ? "ancient" : "plain");
+                for (int i = 0; i < 4 && from + i < all.length; i++) {
+                    Species species = all[from + i];
+                    name.append('_').append(species.id());
+                    BlockPos at = new BlockPos((int) ((1.5 - i) * apart), y, z);
+                    int size = ancient && species != Species.BANANA ? TreeBlockEntity.GIANT : TreeBlockEntity.STANDARD;
+                    server.execute(() -> {
+                        var level = server.overworld();
+                        boolean grew = Growth.grow(species, level, at, level.getRandom(),
+                                new Growth.Start(Traits.WILD, size, level.getGameTime(), true, ancient));
+                        System.out.println("ORCHARD-SHAPES " + (ancient ? "ancient " : "") + species.id() + " grew " + grew);
+                    });
+                }
+                double back = apart * 1.9;
+                SHOTS.add(new Shot(name.toString(), "0 " + (y + 6 - 1.62) + " " + (z - back) + " 0 6", List.of(), List.of(), false));
+            }
+        }
     }
 
     /** Stands the player just north of a placed block and looks down at it. */

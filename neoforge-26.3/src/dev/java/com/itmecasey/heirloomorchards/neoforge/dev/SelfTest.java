@@ -139,6 +139,7 @@ public final class SelfTest {
         grafting(level);
         shownContents(level);
         bananaFalls(level);
+        bananaItem(level);
         Later.start(server, level);
         config("saplingChance", 1);
         config("firstRipenDays", 0.05);
@@ -209,6 +210,29 @@ public final class SelfTest {
         BlockPos crown = pos.above(Settings.bananaStemHeight.get());
         level.destroyBlock(pos.above(), true);
         check("breaking a banana stem takes the whole plant down", level.getBlockState(pos).isAir() && level.getBlockState(crown).isAir());
+    }
+
+    /** Only the sapling makes a banana plant. A chest from before the crown lost its item still loads, with the rest of what it held. */
+    private static void bananaItem(ServerLevel level) {
+        check("the banana crown and stem have no item", !BuiltInRegistries.ITEM.containsKey(Identifier.fromNamespaceAndPath(ModInfo.ID, "banana_plant"))
+                && !BuiltInRegistries.ITEM.containsKey(Identifier.fromNamespaceAndPath(ModInfo.ID, "banana_stem")));
+        BlockPos pos = new BlockPos(130, Y, 80);
+        level.setBlockAndUpdate(pos.below(), Blocks.DIRT.defaultBlockState());
+        Growth.grow(Species.BANANA, level, pos, level.getRandom(), Traits.WILD);
+        BlockPos crown = pos.above(Settings.bananaStemHeight.get());
+        check("picking any part of a banana plant gives its sapling",
+                level.getBlockState(pos).getCloneItemStack(level, pos, false).is(Content.item("banana_sapling"))
+                        && level.getBlockState(crown).getCloneItemStack(level, crown, false).is(Content.item("banana_sapling")));
+        BlockPos at = pos.offset(4, 0, 0);
+        level.setBlockAndUpdate(at, Blocks.CHEST.defaultBlockState());
+        ((Container) level.getBlockEntity(at)).setItem(0, new ItemStack(Content.item("plum")));
+        ((Container) level.getBlockEntity(at)).setItem(1, new ItemStack(Content.item("pear"), 5));
+        var saved = level.getBlockEntity(at).saveWithFullMetadata(level.registryAccess());
+        saved.getListOrEmpty("Items").getCompoundOrEmpty(0).putString("id", ModInfo.ID + ":banana_plant");
+        BlockEntity loaded = BlockEntity.loadStatic(at, level.getBlockState(at), saved, level.registryAccess());
+        check("a chest that held the old banana plant item still loads", loaded instanceof Container chest && chest.getItem(0).isEmpty()
+                && chest.getItem(1).is(Content.item("pear")) && chest.getItem(1).getCount() == 5);
+        level.removeBlock(at, false);
     }
 
     private static void traits(ServerLevel level) {

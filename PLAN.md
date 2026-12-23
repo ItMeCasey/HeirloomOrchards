@@ -41,7 +41,7 @@ Decided 2026-12-22:
 
 - Every block item shows its block at an angle, except doors, signs and hanging signs, which stay flat like vanilla (Casey), as do saplings.
 - Fruit grows through four sizes on the tree (green until ripe); the ripening time is shared over the three steps. Bone meal grows one size.
-- The banana plant is a stem (`bananaStemHeight`, default 3) with a crown of leaves and the bunch on top, about five blocks in all. Using the stem picks the ripe bunch; breaking any part takes the plant down.
+- The banana plant is a stem (`bananaStemHeight`, default 3) with a crown of leaves and the bunch on top, about five blocks in all. Using the stem picks the ripe bunch; breaking any part takes the plant down. It has no item of its own: it only grows from the sapling, which is also what picking the block gives.
 - The sap tap has no post beside it.
 - Orchards has no farmland block, so the sinking farmland fix does not apply here.
 

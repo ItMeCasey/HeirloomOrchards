@@ -111,13 +111,9 @@ for stage, size in enumerate(SIZES[:-1]):
             scale(element, size, BUNCH_HANGS_AT)
     m.write(f"models/block/banana_plant_{stage}.json", plant)
     models.append(f"{m.id}:block/banana_plant_{stage}")
-m.staged("banana_plant", models + [full])
+# no item: placed by hand it would be a crown with no stem, so a plant only ever comes from its sapling
+m.staged("banana_plant", models + [full], has_item=False)
 m.blocks[-1]["type"] = "fruit"
-# the item shows the whole crown, shrunk to fit its slot
-icon = json.loads((m.out / "models/block/banana_plant.json").read_text(encoding="utf-8"))
-icon["display"] = {"gui": {"rotation": [30, 225, 0], "translation": [0, -1.5, 0], "scale": [0.34, 0.34, 0.34]}}
-m.item_model("banana_plant", m.id + ":block/banana_plant_item")
-m.write("models/block/banana_plant_item.json", icon)
 stem = m.model("banana_stem", "minecraft:block/block", {"particle": f"{m.id}:block/banana_stem", "stem": f"{m.id}:block/banana_stem"})
 side = {"uv": [0, 0, 8, 16], "texture": "#stem"}
 end = {"uv": [0, 0, 8, 8], "texture": "#stem"}

@@ -145,6 +145,12 @@ public final class FruitBlock extends Block implements BonemealableBlock, Entity
         level.scheduleTick(pos, this, stageTicks(days, level, pos));
     }
 
+    /** Neither has an item of its own: picking the block gives the fruit, or the sapling a whole banana plant grows from. */
+    @Override
+    protected ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
+        return new ItemStack(Content.item(plant() ? species.id() + "_sapling" : fruit.item()));
+    }
+
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (state.getValue(STAGE) < RIPE) {

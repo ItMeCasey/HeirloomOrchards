@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-22
-Summary: Built on NeoForge 26.3 and approved by Casey; banners, listing and gallery are ready; the CurseForge project is made, the wiki is live and CI is green; the first beta is left.
+Summary: Built on NeoForge 26.3 and approved by Casey; banners, listing and gallery are ready; the CurseForge project is made, the wiki is live and CI is green; Casey's gallery review, the gallery upload and the first release are left.
 Spend: none
 
 ## Design
@@ -10,7 +10,7 @@ Spend: none
 ## Artwork
 - [x] Art list: every tree, fruit, block, item and screen (w:2)
 - [x] Style concepts approved (w:2)
-- [~] Trees: logs, leaves, shapes and ancient trees for all 32 (w:5)
+- [x] Trees: logs, leaves, shapes and ancient trees for all 32, checked in a hidden client (w:5)
 - [x] Hanging fruit and saplings (w:4)
 - [x] Wood blocks (w:3)
 - [x] Tool, station and food items and models (w:4)
@@ -19,7 +19,7 @@ Spend: none
 
 ## Build
 - [x] Repository, scaffold and Command Center through modflow (w:2)
-- [~] Blocks and items registered with art, unseen by Casey in game (w:3)
+- [x] Blocks and items registered with art, every model and texture present, checked in a hidden client (w:3)
 - [x] Tree growth, fruit picking and regrowing, climate and config, self tested (w:3)
 - [x] Traits and pollination, self tested (w:3)
 - [x] Harvesting sap, bark and resin, self tested (w:2)
@@ -37,14 +37,16 @@ Spend: none
 - [x] Outlines and collision taken from the models and z-fighting faces removed, self tested, checked in a hidden client (w:2)
 - [x] One box per block state for outline and collision to keep lag down, self tested (w:1)
 - [x] Press, rack and sap tap show the real items, juice and sap they hold, synced to players, self tested, checked in a hidden client (w:3)
+- [x] Banana plants come only from their sapling: the crown has no item, self tested (w:1)
 
 ## Branding and listing
 - [x] Banners, CurseForge description and listing kit (w:2)
-- [x] Gallery pictures rendered with Diorama and captured in game (w:2)
+- [x] Gallery pictures rendered with Diorama, with the press, rack, tap and banana plant as they look now (w:2)
+- [ ] Gallery reviewed by Casey and uploaded (w:1)
 - [x] CurseForge project created and id recorded (w:1)
 - [x] Wiki built (w:2)
 - [x] Wiki live (w:1)
 
 ## Testing and release
 - [x] Shared CI installed and green (w:1)
-- [ ] First beta on CurseForge (w:1)
+- [ ] First release on CurseForge (w:1)

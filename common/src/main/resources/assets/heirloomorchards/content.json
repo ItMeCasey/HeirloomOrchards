@@ -1495,7 +1495,7 @@
   {
    "id": "banana_plant",
    "type": "fruit",
-   "item": true,
+   "item": false,
    "stages": 4
   },
   {
