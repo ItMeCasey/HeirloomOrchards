@@ -342,7 +342,10 @@ final class Later {
                 throw new IllegalStateException(e);
             }
         }
-        throw new IllegalStateException("no fake player on this loader");
+        // Forge has none any more: a player that is never added to the server does the same here
+        return new net.minecraft.server.level.ServerPlayer(level.getServer(), level,
+                new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "orchard-test"),
+                net.minecraft.server.level.ClientInformation.createDefault());
     }
 
     private static void ancientLogs(ServerLevel level) {

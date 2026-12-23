@@ -52,7 +52,16 @@ def write(path, value):
     path.write_text(json.dumps(value, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 
+def forge_modifiers():
+    """Forge reads its own folder and type names for what NeoForge calls biome modifiers."""
+    for source in sorted(FROM.glob("*/neoforge/biome_modifier/*.json")):
+        value = json.loads(source.read_text(encoding="utf-8"))
+        value["type"] = value["type"].replace("neoforge:", "forge:")
+        write(source.parents[2] / "forge/biome_modifier" / source.name, value)
+
+
 def main():
+    forge_modifiers()
     shutil.rmtree(TO, ignore_errors=True)
     saplings, leaves = set(), set()
     for source in sorted(FROM.rglob("*.json")):

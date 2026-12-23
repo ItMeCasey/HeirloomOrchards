@@ -112,3 +112,12 @@ if (project.hasProperty('devMods')) {
         project.property('devMods').split(',').each { name -> if (devFiles[name.trim()]) runtimeOnly "curse.maven:${devFiles[name.trim()]}" }
     }
 }
+
+// Forge loads a mod from one folder, so dev runs need classes and resources together
+sourceSets.configureEach {
+    def dir = layout.buildDirectory.dir("sourcesSets/$it.name")
+    it.output.resourcesDir = dir
+    it.java.destinationDirectory = dir
+}
+// resources first: on a clean build their copy would otherwise wipe the classes already in the folder
+tasks.named('compileJava') { dependsOn 'processResources' }
