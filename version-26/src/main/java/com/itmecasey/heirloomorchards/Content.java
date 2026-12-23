@@ -22,7 +22,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.core.Direction;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.BoatItem;
 import net.minecraft.world.item.HangingSignItem;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.StandingAndWallBlockItem;
@@ -38,11 +37,9 @@ import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.level.block.PressurePlateBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SlabBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.WoodType;
 
 /** Registers everything listed in {@code content.json}, which scripts/gen_assets.py writes from the art. Saplings and fruit grow; the rest is looks. */
@@ -129,10 +126,10 @@ public final class Content {
         }
         for (String set : Woods.SETS) {
             if (id.equals(set + "_boat")) {
-                return new BoatItem(Woods.BOATS.get(set).get(), Game.boat(properties));
+                return Game.boat(Woods.BOATS.get(set).get(), properties);
             }
             if (id.equals(set + "_chest_boat")) {
-                return new BoatItem(Woods.CHEST_BOATS.get(set).get(), Game.boat(properties));
+                return Game.boat(Woods.CHEST_BOATS.get(set).get(), properties);
             }
         }
         return switch (id) {
@@ -153,29 +150,29 @@ public final class Content {
     }
 
     private static Block create(String id, String type, int stages, BlockBehaviour.Properties base) {
-        BlockBehaviour.Properties wood = base.strength(2.0F, 3.0F).sound(SoundType.WOOD);
+        BlockBehaviour.Properties wood = Game.wood(base.strength(2.0F, 3.0F));
         return switch (type) {
             case "cube" -> new Block(wood);
             case "pillar" -> new RotatedPillarBlock(wood);
             case "sap_tap" -> new SapTapBlock(wood.noOcclusion());
-            case "leaves" -> Game.leaves(base.strength(0.2F).sound(SoundType.GRASS).randomTicks().noOcclusion());
+            case "leaves" -> Game.leaves(Game.grass(base.strength(0.2F)).randomTicks().noOcclusion());
             case "sapling" -> new OrchardSaplingBlock(Species.valueOf(id.replace("_sapling", "").toUpperCase(java.util.Locale.ROOT)),
-                    base.noCollision().instabreak().sound(SoundType.GRASS).noOcclusion().randomTicks());
-            case "fruit" -> fruit(id, base.strength(0.2F).sound(SoundType.GRASS).noCollision().noOcclusion());
+                    Game.grass(base.noCollision().instabreak()).noOcclusion().randomTicks());
+            case "fruit" -> fruit(id, Game.grass(base.strength(0.2F)).noCollision().noOcclusion());
             case "stairs" -> new StairBlock(Blocks.OAK_PLANKS.defaultBlockState(), wood) { };
             case "slab" -> new SlabBlock(wood);
             case "fence" -> new FenceBlock(wood);
             case "fence_gate" -> new FenceGateBlock(WoodType.OAK, wood);
-            case "button" -> new ButtonBlock(BlockSetType.OAK, 30, base.noCollision().strength(0.5F)) { };
-            case "pressure_plate" -> new PressurePlateBlock(BlockSetType.OAK, wood.noCollision()) { };
-            case "door" -> new DoorBlock(BlockSetType.OAK, wood.noOcclusion()) { };
-            case "trapdoor" -> new TrapDoorBlock(BlockSetType.OAK, wood.noOcclusion()) { };
+            case "button" -> new ButtonBlock(Game.woodSet(), 30, base.noCollision().strength(0.5F)) { };
+            case "pressure_plate" -> new PressurePlateBlock(Game.woodSet(), wood.noCollision()) { };
+            case "door" -> new DoorBlock(Game.woodSet(), wood.noOcclusion()) { };
+            case "trapdoor" -> new TrapDoorBlock(Game.woodSet(), wood.noOcclusion()) { };
             case "press" -> new StationBlock(true, wood.noOcclusion());
             case "rack" -> new StationBlock(false, wood.noOcclusion());
             case "sign", "wall_sign", "hanging_sign", "wall_hanging_sign" -> Woods.sign(id, type, wood);
-            case "banana_stem" -> new BananaStemBlock(base.strength(0.5F).sound(SoundType.GRASS).noOcclusion());
+            case "banana_stem" -> new BananaStemBlock(Game.grass(base.strength(0.5F)).noOcclusion());
             case "staged" -> StagedBlock.of(stages, wood.noOcclusion());
-            case "crop" -> StagedBlock.of(stages, base.noCollision().instabreak().sound(SoundType.GRASS).noOcclusion());
+            case "crop" -> StagedBlock.of(stages, Game.grass(base.noCollision().instabreak()).noOcclusion());
             default -> throw new IllegalStateException("content.json has an unknown block type: " + type);
         };
     }

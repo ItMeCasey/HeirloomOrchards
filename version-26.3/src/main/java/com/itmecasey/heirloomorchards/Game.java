@@ -7,10 +7,16 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.vehicle.boat.AbstractBoat;
+import net.minecraft.world.item.BoatItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.UntintedParticleLeavesBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.BlockSetType;
+import net.minecraft.world.level.block.state.properties.WoodType;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
@@ -35,13 +41,33 @@ final class Game {
         return time == null ? properties : properties.cookingFuel(time);
     }
 
+    static BlockSetType woodSet() {
+        return BlockSetType.OAK;
+    }
+
+    static WoodType woodType(String name) {
+        return WoodType.register(new WoodType(name, BlockSetType.OAK));
+    }
+
+    static BlockBehaviour.Properties wood(BlockBehaviour.Properties properties) {
+        return properties.sound(SoundType.WOOD);
+    }
+
+    static BlockBehaviour.Properties grass(BlockBehaviour.Properties properties) {
+        return properties.sound(SoundType.GRASS);
+    }
+
+    static SoundEvent woodPlace() {
+        return SoundEvents.WOOD_PLACE;
+    }
+
     /** A sign's item. */
     static Item.Properties sign(Item.Properties properties) {
         return properties.stacksTo(16).signText();
     }
 
-    static Item.Properties boat(Item.Properties properties) {
-        return properties.stacksTo(1).cookingFuel(ContextIntProviders.COOKING_TIME_BOATS);
+    static <T extends AbstractBoat> Item boat(EntityType<T> type, Item.Properties properties) {
+        return new BoatItem(type, properties.stacksTo(1).cookingFuel(ContextIntProviders.COOKING_TIME_BOATS));
     }
 
     static Block leaves(BlockBehaviour.Properties properties) {

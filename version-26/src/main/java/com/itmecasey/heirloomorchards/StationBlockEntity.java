@@ -7,9 +7,6 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerLevel;
@@ -23,7 +20,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -36,7 +32,7 @@ import net.minecraft.world.level.storage.ValueOutput;
  * <p>Hoppers and pipes put things in from the top and sides and take what is made from the bottom. The press's slots are
  * fruit, container and output; the rack has one slot for each piece.
  */
-public final class StationBlockEntity extends BlockEntity implements WorldlyContainer {
+public final class StationBlockEntity extends SyncedBlockEntity implements WorldlyContainer {
     private static final int FRUIT = 0;
     private static final int BOTTLE = 1;
     private static final int OUTPUT = 2;
@@ -158,7 +154,7 @@ public final class StationBlockEntity extends BlockEntity implements WorldlyCont
         stack.consume(moved, player);
         held.clear();
         held.add(new Held(now, 0, ItemStack.EMPTY));
-        sound(level, SoundEvents.WOOD_PLACE);
+        sound(level, Game.woodPlace());
         update(level);
         // a recipe that needs no container starts as soon as it is full
         recipes.stream().filter(r -> r.container().isEmpty() && r.ingredient().test(now) && now.getCount() >= r.count()).findFirst()
@@ -200,7 +196,7 @@ public final class StationBlockEntity extends BlockEntity implements WorldlyCont
         }
         stack.consume(r.count(), player);
         set(slot, drying(level, r, piece));
-        sound(level, SoundEvents.WOOD_PLACE);
+        sound(level, Game.woodPlace());
         schedule(level);
         update(level);
         return true;
@@ -360,7 +356,7 @@ public final class StationBlockEntity extends BlockEntity implements WorldlyCont
                     var recipe = Processes.drying(level, h.item());
                     if (recipe.isPresent() && h.item().getCount() >= recipe.get().count()) {
                         held.set(i, drying(level, recipe.get(), h.item()));
-                        sound(level, SoundEvents.WOOD_PLACE);
+                        sound(level, Game.woodPlace());
                     }
                 }
             }
@@ -480,16 +476,6 @@ public final class StationBlockEntity extends BlockEntity implements WorldlyCont
         if (level instanceof ServerLevel server && !isRemoved()) {
             server.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
         }
-    }
-
-    @Override
-    public ClientboundBlockEntityDataPacket getUpdatePacket() {
-        return ClientboundBlockEntityDataPacket.create(this);
-    }
-
-    @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        return saveCustomOnly(registries);
     }
 
     /** The press holds one batch of fruit ahead; a rack slot holds one piece's worth. */

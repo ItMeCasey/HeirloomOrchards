@@ -21,11 +21,12 @@ sourceSets {
     main {
         java.srcDir '../version-26/src/main/java'
         java.srcDir '../version-26.4/src/main/java'
+        java.srcDir '../version-26.3plus/src/main/java'
         java.srcDir '../common/src/main/java'
         java.srcDir '../version-26/src/jei/java'
         java.srcDir '../version-26/src/rei/java'
         java.srcDir '../version-26/src/jade/java'
-        resources.srcDir '../version-26.4/src/main/resources'
+        resources.srcDir '../version-26.3/src/main/resources'
         resources.srcDir '../common/src/main/resources'
     }
 }

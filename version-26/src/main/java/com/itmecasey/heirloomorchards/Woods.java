@@ -27,7 +27,6 @@ import net.minecraft.world.level.block.entity.HangingSignBlockEntity;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.WoodType;
 
 /** The signs and boats of the ten wood sets. */
@@ -47,7 +46,7 @@ public final class Woods {
 
     static {
         for (String set : SETS) {
-            TYPES.put(set, WoodType.register(new WoodType(ModInfo.ID + ":" + set, BlockSetType.OAK)));
+            TYPES.put(set, Game.woodType(ModInfo.ID + ":" + set));
         }
     }
 

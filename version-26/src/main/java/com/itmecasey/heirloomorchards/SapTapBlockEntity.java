@@ -1,9 +1,6 @@
 package com.itmecasey.heirloomorchards;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
@@ -13,7 +10,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -22,7 +18,7 @@ import net.minecraft.world.level.storage.ValueOutput;
  * A tap's side of hoppers and pipes: empty buckets go in from the top and sides, and a full tap's sap bucket or resin comes out
  * of the bottom. A rubber tap's resin waits here while the tap still shows full; taking it empties the tap.
  */
-public final class SapTapBlockEntity extends BlockEntity implements WorldlyContainer {
+public final class SapTapBlockEntity extends SyncedBlockEntity implements WorldlyContainer {
     static final int BUCKET = 0;
     static final int OUTPUT = 1;
 
@@ -88,16 +84,6 @@ public final class SapTapBlockEntity extends BlockEntity implements WorldlyConta
         if (level instanceof ServerLevel server && !isRemoved()) {
             server.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
         }
-    }
-
-    @Override
-    public ClientboundBlockEntityDataPacket getUpdatePacket() {
-        return ClientboundBlockEntityDataPacket.create(this);
-    }
-
-    @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        return saveCustomOnly(registries);
     }
 
     @Override
