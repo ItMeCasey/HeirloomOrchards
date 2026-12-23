@@ -6,6 +6,8 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.Container;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import snownee.jade.api.BlockAccessor;
 import snownee.jade.api.IComponentProvider;
@@ -36,7 +38,10 @@ public class OrchardJadePlugin implements IWailaPlugin {
 
         @Override
         public List<LookAt.Row> streamData(BlockAccessor accessor) {
-            return LookAt.block(accessor.getLevel(), accessor.getPosition(), accessor.getBlockEntity());
+            var rows = LookAt.block(accessor.getLevel(), accessor.getPosition(), accessor.getBlockEntity());
+            // Jade lists what a container holds by itself, so those lines are left out
+            return accessor.getBlockEntity() instanceof Container box ? rows.stream().filter(row -> row.item().isEmpty()
+                    || !box.hasAnyMatching(held -> ItemStack.isSameItemSameComponents(held, row.item()))).toList() : rows;
         }
 
         @Override

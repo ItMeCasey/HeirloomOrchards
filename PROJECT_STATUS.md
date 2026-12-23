@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-23
-Summary: Built on NeoForge 26.3 and approved by Casey; banners, listing and gallery are ready; the CurseForge project is made, the wiki is live and CI is green; Casey's gallery review, the gallery upload and the first release are left.
+Summary: Version 2026.12.1 is released on GitHub and uploaded to CurseForge, waiting for moderator approval, with its description and gallery; Jade and KubeJS support added since then is not released.
 Spend: none
 
 ## Design
@@ -42,11 +42,13 @@ Spend: none
 ## Branding and listing
 - [x] Banners, CurseForge description and listing kit (w:2)
 - [x] Gallery pictures rendered with Diorama, with the press, rack, tap and banana plant as they look now (w:2)
-- [ ] Gallery reviewed by Casey and uploaded (w:1)
+- [x] Gallery pictures uploaded to CurseForge and the first ones featured (w:1)
 - [x] CurseForge project created and id recorded (w:1)
 - [x] Wiki built (w:2)
 - [x] Wiki live (w:1)
 
 ## Testing and release
 - [x] Shared CI installed and green (w:1)
-- [ ] First release on CurseForge (w:1)
+- [~] First release on CurseForge: uploaded, waiting for approval (w:1)
+- [x] Jade lines and a KubeJS bridge, checked with and without Jade; KubeJS has no 26.3 build (w:2)
+- [ ] Release 2026.12.2 with Jade and KubeJS, with its description and wiki updates (w:1)
