@@ -52,6 +52,7 @@ neoForge {
 }
 
 repositories {
+    maven { name = 'Cursemaven'; url = 'https://cursemaven.com'; content { includeGroup 'curse.maven' } }
     maven { name = 'BlameJared'; url = 'https://maven.blamejared.com'; content { includeGroup 'mezz.jei'; includeGroup 'net.mezzdev.config' } }
     maven { name = 'Shedaniel'; url = 'https://maven.shedaniel.me'; content { includeGroup 'me.shedaniel'; includeGroup 'me.shedaniel.cloth' } }
     maven { name = 'Architectury'; url = 'https://maven.architectury.dev'; content { includeGroup 'dev.architectury' } }
@@ -76,6 +77,7 @@ dependencies {
     compileOnly 'com.itmecasey:arceffects:26.3-neoforge-2026.12.3'
     compileOnly 'com.itmecasey:bei-api:26.3-neoforge-2026.11.20'
     compileOnly 'com.itmecasey:smwti-api:26.3-neoforge-2026.11.3'
+    compileOnly 'curse.maven:jade-324717:9042207'
     compileOnly 'mezz.jei:jei-26.3-neoforge-api:31.25.0.136'
     compileOnly('me.shedaniel:RoughlyEnoughItems-api-neoforge:26.3.825') { transitive = false }
     compileOnly 'me.shedaniel.cloth:basic-math:0.6.1'
@@ -90,6 +92,7 @@ dependencies {
         localRuntime('dev.architectury:architectury-neoforge:22.1.8') { transitive = false }
     }
     if (devMods.contains('smwti')) localRuntime 'com.itmecasey:smwti:26.3-neoforge-2026.11.3'
+    if (devMods.contains('jade')) localRuntime 'curse.maven:jade-324717:9042207'
     if (devMods.contains('arceffects')) localRuntime 'com.itmecasey:arceffects:26.3-neoforge-2026.12.3'
     testImplementation platform('org.junit:junit-bom:5.11.4')
     testImplementation 'org.junit.jupiter:junit-jupiter'
