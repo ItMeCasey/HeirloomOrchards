@@ -1,5 +1,6 @@
 package com.itmecasey.heirloomorchards;
 
+// core-bypass: Core has no wood type registration, and Fabric keeps the game's method private
 import net.fabricmc.fabric.api.object.builder.v1.block.type.WoodTypeBuilder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
