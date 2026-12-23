@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026.12.2
+
+- Jade shows a tree's traits and age, and what the press and drying rack hold.
+
 ## 2026.12.1
 
 First release.

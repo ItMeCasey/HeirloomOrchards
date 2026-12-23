@@ -31,7 +31,7 @@ Growth, ripening, traits, climate, wild trees, processing times, trader prices a
 Requires **Barely Core**.
 
 - **BEI, JEI and REI:** recipe pages for the press, the rack and what each tree gives.
-- **SMWTI:** a tree's traits and age, and what the press and rack hold, when you look at them.
+- **SMWTI and Jade:** a tree's traits and age, and what the press and rack hold, when you look at them.
 - **ModJS:** a `HeirloomOrchards` script global.
 - **Heirloom Kitchen:** cooks with the fruit and nuts.
 
