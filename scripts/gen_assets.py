@@ -146,4 +146,6 @@ for sound, subtitle in SOUNDS.items():
 m.write("sounds.json", {sound: {"subtitle": f"subtitles.{m.id}.{sound}", "sounds": recorded[sound]} for sound in SOUNDS})
 
 exec((ART.parent / "scripts/gen_data.py").read_text(encoding="utf-8"))
+# the name Jade's own settings screen gives these lines
+m.lang["config.jade.plugin_heirloomorchards.block"] = "Heirloom Orchards"
 m.finish()
