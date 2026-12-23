@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-23
-Summary: Porting to every loader and version: the 26.x builds compile and load on NeoForge, Forge and Fabric; two Barely Core gaps remain, and 1.21.1 and 1.20.1 are not started.
+Summary: All twelve 26.x builds on NeoForge, Forge and Fabric pass the self test; viewers and scripting on Forge and Fabric, and 1.21.1 and 1.20.1, are still to do.
 Spend: none
 
 ## Design
@@ -55,8 +55,8 @@ Spend: none
 
 ## Ports
 - [x] NeoForge 26.1.2, 26.2, 26.3 and 26.4 pass the self test (w:4)
-- [~] Forge 26.x passes except pipes overfilling a slot, which needs a Barely Core fix (w:3)
-- [~] Fabric 26.x passes except wild trees, which need a public Barely Core method (26.1.2 also has the pipe fault) (w:3)
+- [x] Forge 26.1.2, 26.2, 26.3 and 26.4 pass the self test on Barely Core 2026.12.28 (w:3)
+- [x] Fabric 26.1.2, 26.2, 26.3 and 26.4 pass the self test on Barely Core 2026.12.28 (w:3)
 - [ ] NeoForge, Forge and Fabric 1.21.1 (w:4)
 - [ ] Forge and Fabric 1.20.1 (w:4)
 - [ ] Recipe viewers, Jade, SMWTI, ModJS and KubeJS checked on every build (w:3)
