@@ -8,7 +8,7 @@ final class LoaderWood {
     private LoaderWood() {
     }
 
-    static WoodType register(String name) {
-        return WoodType.register(new WoodType(name, BlockSetType.OAK));
+    static WoodType register(String name, BlockSetType set) {
+        return WoodType.register(new WoodType(name, set));
     }
 }

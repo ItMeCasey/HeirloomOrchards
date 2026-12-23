@@ -65,6 +65,7 @@ public final class Content {
                 Woods.remember(type, block);
             }
         }
+        Woods.boats();
         for (JsonElement element : content.getAsJsonArray("items")) {
             String id = element.getAsString();
             item(id, properties -> plain(id, properties));

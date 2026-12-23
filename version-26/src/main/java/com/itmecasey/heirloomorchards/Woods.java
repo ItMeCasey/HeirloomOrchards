@@ -66,11 +66,8 @@ public final class Woods {
         (type.contains("hanging") ? HANGING : SIGNS).add(block);
     }
 
-    static void register() {
-        SIGN = BarelyCoreRegistrations.register(ModInfo.ID, Registries.BLOCK_ENTITY_TYPE, "sign",
-                name -> BarelyCoreRegistrations.blockEntityType(Sign::new, SIGNS.stream().map(Supplier::get).toArray(Block[]::new)));
-        HANGING_SIGN = BarelyCoreRegistrations.register(ModInfo.ID, Registries.BLOCK_ENTITY_TYPE, "hanging_sign",
-                name -> BarelyCoreRegistrations.blockEntityType(HangingSign::new, HANGING.stream().map(Supplier::get).toArray(Block[]::new)));
+    /** The boat entities, ahead of their items: some loaders register on the spot. */
+    static void boats() {
         for (String set : SETS) {
             BOATS.put(set, BarelyCoreRegistrations.register(ModInfo.ID, Registries.ENTITY_TYPE, set + "_boat",
                     name -> boat((EntityType<Boat> type, Level level) -> new Boat(type, level, () -> Content.item(set + "_boat")))
@@ -79,6 +76,13 @@ public final class Woods {
                     name -> boat((EntityType<ChestBoat> type, Level level) -> new ChestBoat(type, level, () -> Content.item(set + "_chest_boat")))
                             .build(ResourceKey.create(Registries.ENTITY_TYPE, name))));
         }
+    }
+
+    static void register() {
+        SIGN = BarelyCoreRegistrations.register(ModInfo.ID, Registries.BLOCK_ENTITY_TYPE, "sign",
+                name -> BarelyCoreRegistrations.blockEntityType(Sign::new, SIGNS.stream().map(Supplier::get).toArray(Block[]::new)));
+        HANGING_SIGN = BarelyCoreRegistrations.register(ModInfo.ID, Registries.BLOCK_ENTITY_TYPE, "hanging_sign",
+                name -> BarelyCoreRegistrations.blockEntityType(HangingSign::new, HANGING.stream().map(Supplier::get).toArray(Block[]::new)));
     }
 
     private static <T extends net.minecraft.world.entity.Entity> EntityType.Builder<T> boat(EntityType.EntityFactory<T> factory) {
@@ -95,6 +99,12 @@ public final class Woods {
     public static final class HangingSign extends HangingSignBlockEntity {
         HangingSign(BlockPos pos, BlockState state) {
             super(pos, state);
+        }
+
+        // vanilla's constructor checks the block against its own hanging sign type, not against getType()
+        @Override
+        public boolean isValidBlockState(BlockState state) {
+            return HANGING_SIGN.get().isValid(state);
         }
 
         @Override

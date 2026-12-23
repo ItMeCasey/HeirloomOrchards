@@ -10,7 +10,7 @@ final class LoaderWood {
     private LoaderWood() {
     }
 
-    static WoodType register(String name) {
-        return new WoodTypeBuilder().register(Identifier.parse(name), BlockSetType.OAK);
+    static WoodType register(String name, BlockSetType set) {
+        return new WoodTypeBuilder().register(Identifier.parse(name), set);
     }
 }
