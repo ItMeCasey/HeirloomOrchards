@@ -1,4 +1,4 @@
-// Every plugin and library version here is exact. No ranges, no snapshots; a new plugin version is mirrored to our Maven first.
+// Every plugin and library version here is exact. No ranges, no snapshots.
 plugins {
     id 'java-library'
     id 'idea'
@@ -15,19 +15,25 @@ base {
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
 sourceSets {
-    main {
-        java.srcDir '../common/src/main/java'
-        java.srcDir 'src/jei/java'
-        java.srcDir 'src/rei/java'
-        resources.srcDir '../common/src/main/resources'
-        // The headless self test only exists with -PdevTools; release jars never contain it.
-        if (project.hasProperty('devTools')) {
-            java.srcDir 'src/dev/java'
-        }
-    }
     test {
         java.srcDir '../common/src/test/java'
     }
+    main {
+        java.srcDir '../version-26/src/main/java'
+        java.srcDir '../version-26.3/src/main/java'
+        java.srcDir '../common/src/main/java'
+        java.srcDir '../version-26/src/jei/java'
+        java.srcDir '../version-26/src/rei/java'
+        java.srcDir '../version-26/src/jade/java'
+        resources.srcDir '../version-26.3/src/main/resources'
+        resources.srcDir '../common/src/main/resources'
+    }
+}
+
+// The headless self test and the dev camera tours exist only with -PdevTools; release jars never contain them.
+if (project.hasProperty('devTools')) {
+    sourceSets.main.java.srcDir '../version-26/src/dev/java'
+    sourceSets.main.java.srcDir '../version-26.3/src/dev/java'
 }
 
 neoForge {
@@ -52,19 +58,24 @@ neoForge {
 }
 
 repositories {
-    maven { name = 'Cursemaven'; url = 'https://cursemaven.com'; content { includeGroup 'curse.maven' } }
-    maven { name = 'BlameJared'; url = 'https://maven.blamejared.com'; content { includeGroup 'mezz.jei'; includeGroup 'net.mezzdev.config' } }
-    maven { name = 'Shedaniel'; url = 'https://maven.shedaniel.me'; content { includeGroup 'me.shedaniel'; includeGroup 'me.shedaniel.cloth' } }
-    maven { name = 'Architectury'; url = 'https://maven.architectury.dev'; content { includeGroup 'dev.architectury' } }
     def imcUser = System.getenv('IMC_MAVEN_USER') ?: project.findProperty('imcMavenUser')
     def imcPass = System.getenv('IMC_MAVEN_PASSWORD') ?: project.findProperty('imcMavenPassword')
+    maven {
+        name = 'ItMeCasey Maven'
+        url = 'https://itmecasey.com/maven'
+        content { includeGroup 'com.itmecasey' }
+    }
     if (imcUser && imcPass) {
         maven {
+            name = 'ItMeCasey mirror'
             url = 'https://itmecasey.com/maven'
             credentials { username = imcUser; password = imcPass }
-            content { includeGroup 'com.itmecasey' }
+            content { includeGroup 'com.itmecasey'; includeGroup 'curse.maven'; includeGroup 'me.shedaniel.cloth' }
         }
     }
+    maven { name = 'Cursemaven (fallback)'; url = 'https://cursemaven.com'; content { includeGroup 'curse.maven' } }
+    maven { name = 'Shedaniel'; url = 'https://maven.shedaniel.me'; content { includeGroup 'me.shedaniel.cloth' } }
+    maven { name = 'BlameJared'; url = 'https://maven.blamejared.com'; content { includeGroup 'mezz.jei' } }
 }
 
 configurations {
@@ -73,27 +84,18 @@ configurations {
 
 dependencies {
     implementation "com.itmecasey:barelycore:${minecraft_version}-neoforge-${barelycore_version}"
-    // optional: only loaded when the mod is installed
+    // optional mods, compiled against only: each plugin loads only when the other mod is installed
     compileOnly 'com.itmecasey:arceffects:26.3-neoforge-2026.12.3'
-    compileOnly 'com.itmecasey:bei-api:26.3-neoforge-2026.11.20'
-    compileOnly 'com.itmecasey:smwti-api:26.3-neoforge-2026.11.3'
-    compileOnly 'curse.maven:jade-324717:9042207'
-    compileOnly 'mezz.jei:jei-26.3-neoforge-api:31.25.0.136'
-    compileOnly('me.shedaniel:RoughlyEnoughItems-api-neoforge:26.3.825') { transitive = false }
+    compileOnly 'com.itmecasey:bei-api:26.3-neoforge-2026.12.9'
+    compileOnly 'com.itmecasey:smwti-api:26.3-neoforge-2026.11.7'
+    compileOnly('mezz.jei:jei-26.3-common-api:31.25.0.136') { transitive = false }
+    compileOnly('mezz.jei:jei-26.3-neoforge-api:31.25.0.136') { transitive = false }
+    compileOnly 'curse.maven:roughly-enough-items-310111:10267927'
+    compileOnly 'curse.maven:architectury-api-419699:10516099'
     compileOnly 'me.shedaniel.cloth:basic-math:0.6.1'
-    compileOnly('dev.architectury:architectury-neoforge:22.1.8') { transitive = false }
-    // optional mods in a dev run, with -PdevMods=jei,rei,smwti,arceffects
+    compileOnly 'curse.maven:jade-324717:9042207'
+    // Arc Effects in a dev run; the other optional mods come from the list at the end of this file
     def devMods = (project.findProperty('devMods') ?: '').split(',') as List
-    if (devMods.contains('jei')) localRuntime 'mezz.jei:jei-26.3-neoforge:31.25.0.136'
-    if (devMods.contains('rei')) {
-        localRuntime('me.shedaniel:RoughlyEnoughItems-neoforge:26.3.825') { transitive = false }
-        localRuntime('me.shedaniel.cloth:cloth-config-neoforge:26.3.159') { transitive = false }
-        localRuntime('me.shedaniel.cloth:basic-math:0.6.1') { transitive = false }
-        localRuntime('dev.architectury:architectury-neoforge:22.1.8') { transitive = false }
-    }
-    if (devMods.contains('smwti')) localRuntime 'com.itmecasey:smwti:26.3-neoforge-2026.11.3'
-    if (devMods.contains('jade')) localRuntime 'curse.maven:jade-324717:9042207'
-    if (devMods.contains('bei')) localRuntime 'com.itmecasey:bei:26.3-neoforge-2026.12.9'
     if (devMods.contains('arceffects')) localRuntime 'com.itmecasey:arceffects:26.3-neoforge-2026.12.3'
     testImplementation platform('org.junit:junit-bom:5.11.4')
     testImplementation 'org.junit.jupiter:junit-jupiter'
@@ -110,8 +112,7 @@ tasks.withType(Test).configureEach {
 
 var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
     var replaceProperties = [
-        minecraft_version_range: minecraft_version_range, neo_version_range: neo_version_range,
-        loader_version_range: loader_version_range, barelycore_version: barelycore_version,
+        neo_version_range: neo_version_range, loader_version_range: loader_version_range, minecraft_version: minecraft_version, minecraft_version_range: minecraft_version_range, barelycore_version: barelycore_version,
         mod_id: mod_id, mod_name: mod_name, mod_license: mod_license, mod_version: mod_version,
         mod_authors: mod_authors, mod_description: mod_description,
     ]
@@ -121,3 +122,11 @@ var generateModMetadata = tasks.register('generateModMetadata', ProcessResources
     into 'build/generated/sources/modMetadata'
 }
 sourceSets.main.resources.srcDir generateModMetadata
+
+// Optional mods in a dev run: -PdevMods=bei,jei,rei,jade,smwti,modjs (whichever this build has). Nothing here ships.
+def devFiles = [bei: 'bei-1783910:10530478', modjs: 'modjs-1783874:10533504', smwti: 'smwti-1781438:9615905', jei: 'jei-238222:9885462', rei: 'roughly-enough-items-310111:10267927', architectury: 'architectury-api-419699:10516099', cloth: 'cloth-config-348521:10271456', jade: 'jade-324717:9042207']
+if (project.hasProperty('devMods')) {
+    dependencies {
+        project.property('devMods').split(',').each { name -> if (devFiles[name.trim()]) runtimeOnly "curse.maven:${devFiles[name.trim()]}" }
+    }
+}

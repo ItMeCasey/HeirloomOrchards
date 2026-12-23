@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "${mod_id}",
+  "version": "${mod_version}",
+  "name": "${mod_name}",
+  "description": "${mod_description}",
+  "authors": ["${mod_authors}"],
+  "license": "${mod_license}",
+  "icon": "icon.png",
+  "contact": {
+    "homepage": "https://itmecasey.com/wiki/heirloomorchards/",
+    "sources": "https://github.com/ItMeCasey/HeirloomOrchards",
+    "issues": "https://github.com/ItMeCasey/HeirloomOrchards/issues"
+  },
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.itmecasey.heirloomorchards.fabric.FabricEntry"],
+    "client": ["com.itmecasey.heirloomorchards.fabric.FabricClientEntry"],
+    "bei": ["com.itmecasey.heirloomorchards.compat.OrchardBeiPlugin"],
+    "jei_mod_plugin": ["com.itmecasey.heirloomorchards.compat.OrchardJeiPlugin"],
+    "rei_client": ["com.itmecasey.heirloomorchards.compat.OrchardReiPlugin"],
+    "jade": ["com.itmecasey.heirloomorchards.compat.OrchardJadePlugin"]
+  },
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "minecraft": "~${minecraft_version}",
+    "java": ">=25",
+    "fabric-api": "*",
+    "barelycore": ">=${barelycore_version}"
+  }
+}

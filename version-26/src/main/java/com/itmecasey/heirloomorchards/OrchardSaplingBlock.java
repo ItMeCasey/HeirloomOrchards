@@ -1,0 +1,146 @@
+package com.itmecasey.heirloomorchards;
+
+import com.itmecasey.heirloomorchards.ModInfo;
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.BonemealSource;
+import net.minecraft.world.level.block.BonemealableBlock;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.VegetationBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
+
+/** A sapling that grows like a vanilla one: in light, on random ticks, hurried by bone meal. The long wait is the fruit's. */
+public final class OrchardSaplingBlock extends VegetationBlock implements BonemealableBlock, EntityBlock {
+    public static final IntegerProperty STAGE = BlockStateProperties.STAGE;
+    /** The warm-climate trees that grow wild in savannas and badlands. */
+    private static final TagKey<Block> RED_SAND_SAPLINGS = TagKey.create(Registries.BLOCK,
+            Identifier.fromNamespaceAndPath(ModInfo.ID, "red_sand_saplings"));
+    public final Species species;
+
+    public OrchardSaplingBlock(Species species, Properties properties) {
+        super(properties);
+        this.species = species;
+        registerDefaultState(defaultBlockState().setValue(STAGE, 0));
+    }
+
+    /** Palms grow wild on beaches and in deserts, so their saplings take sand too, and badlands trees take red sand. */
+    @Override
+    protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
+        return super.mayPlaceOn(state, level, pos) || species.shape == Species.Shape.PALM && state.is(BlockTags.SAND)
+                || state.is(Blocks.RED_SAND) && defaultBlockState().is(RED_SAND_SAPLINGS);
+    }
+
+    @Override
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return ModelShapes.outline(state);
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(STAGE);
+    }
+
+    @Override
+    protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        if (level.isAreaLoaded(pos, 1) && level.getMaxLocalRawBrightness(pos.above()) >= 9
+                && random.nextDouble() * Settings.saplingChance.get() * Settings.speedFactor(TreeBlockEntity.traits(level, pos)) < 1) {
+            advance(level, pos, state, random);
+        }
+    }
+
+    /** One step, as vanilla saplings take two to become a tree. A tree with no room stays a sapling and tries again. */
+    private void advance(ServerLevel level, BlockPos pos, BlockState state, RandomSource random) {
+        if (state.getValue(STAGE) == 0) {
+            level.setBlock(pos, state.setValue(STAGE, 1), 260);
+        } else if (Growth.grow(species, level, pos, random)) {
+            com.itmecasey.heirloomorchards.script.ScriptEvents.fire("grow", "x", pos.getX(), "y", pos.getY(), "z", pos.getZ(),
+                    "tree", species.id());
+        }
+    }
+
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new TreeBlockEntity(pos, state);
+    }
+
+    @Override
+    public void setPlacedBy(Level level, BlockPos pos, BlockState state, LivingEntity by, ItemStack stack) {
+        if (level.getBlockEntity(pos) instanceof TreeBlockEntity entity) {
+            entity.set(stack.getOrDefault(OrchardContent.TRAITS.get(), Traits.WILD), pos.asLong());
+        }
+    }
+
+    /** A rootstock makes the tree this sapling becomes dwarf or giant. A banana plant takes none. */
+    @Override
+    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+            InteractionHand hand, BlockHitResult hit) {
+        int size = stack.is(Content.item("dwarf_rootstock")) ? TreeBlockEntity.DWARF
+                : stack.is(Content.item("giant_rootstock")) ? TreeBlockEntity.GIANT : TreeBlockEntity.STANDARD;
+        if (size == TreeBlockEntity.STANDARD || species == Species.BANANA) {
+            return super.useItemOn(stack, state, level, pos, player, hand, hit);
+        }
+        if (level.getBlockEntity(pos) instanceof TreeBlockEntity entity) {
+            if (entity.size() != TreeBlockEntity.STANDARD) {
+                return InteractionResult.FAIL;
+            }
+            entity.grown(TreeBlockEntity.UNKNOWN, size);
+            stack.consume(1, player);
+            level.playSound(null, pos, SoundEvents.AXE_STRIP.value(), SoundSource.BLOCKS, 0.8F, 1.1F);
+        }
+        return InteractionResult.SUCCESS;
+    }
+
+    @Override
+    protected List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
+        List<ItemStack> drops = super.getDrops(state, params);
+        if (params.getOptionalParameter(LootContextParams.BLOCK_ENTITY) instanceof TreeBlockEntity entity) {
+            drops.forEach(entity.traits()::sapling);
+            if (entity.size() != TreeBlockEntity.STANDARD) {
+                drops.add(new ItemStack(Content.item(entity.size() == TreeBlockEntity.DWARF ? "dwarf_rootstock" : "giant_rootstock")));
+            }
+        }
+        return drops;
+    }
+
+    @Override
+    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, BonemealSource source) {
+        return true;
+    }
+
+    @Override
+    public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state, BonemealSource source) {
+        return random.nextFloat() < 0.45F;
+    }
+
+    @Override
+    public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state, BonemealSource source) {
+        advance(level, pos, state, random);
+    }
+}
