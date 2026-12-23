@@ -126,3 +126,5 @@ if (project.hasProperty('devMods')) {
         project.property('devMods').split(',').each { name -> if (devFiles[name.trim()]) runtimeOnly "curse.maven:${devFiles[name.trim()]}" }
     }
 }
+// 26.4 makes its wood types without the game's list
+sourceSets.main.java.exclude '**/LoaderWood.java'

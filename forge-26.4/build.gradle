@@ -122,3 +122,5 @@ sourceSets.configureEach {
 }
 // resources first: on a clean build their copy would otherwise wipe the classes already in the folder
 tasks.named('compileJava') { dependsOn 'processResources' }
+// 26.4 makes its wood types without the game's list
+sourceSets.main.java.exclude '**/LoaderWood.java'
