@@ -1,6 +1,6 @@
 # Project Status
 <!-- status-format: 1 -->
-Updated: 2026-12-22
+Updated: 2026-12-23
 Summary: Built on NeoForge 26.3 and approved by Casey; banners, listing and gallery are ready; the CurseForge project is made, the wiki is live and CI is green; Casey's gallery review, the gallery upload and the first release are left.
 Spend: none
 
@@ -33,7 +33,7 @@ Spend: none
 
 - [x] Hoppers and pipes on the press, rack and sap tap, self tested with real hoppers (w:2)
 - [x] Cinnamon bark, sand and red sand planting, ancient logs, broken press and recipe viewer harvest pages checked in a hidden client (w:2)
-- [x] Sounds: vanilla sounds at other pitches for the press, grafting, pruning, shaking and sap, with subtitles, self tested (w:2)
+- [x] Sounds: our own clips, picked by Casey, for the press, grafting, pruning, shaking and sap, with subtitles, self tested (w:2)
 - [x] Outlines and collision taken from the models and z-fighting faces removed, self tested, checked in a hidden client (w:2)
 - [x] One box per block state for outline and collision to keep lag down, self tested (w:1)
 - [x] Press, rack and sap tap show the real items, juice and sap they hold, synced to players, self tested, checked in a hidden client (w:3)

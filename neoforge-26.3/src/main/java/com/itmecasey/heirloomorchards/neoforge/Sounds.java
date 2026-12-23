@@ -8,7 +8,7 @@ import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.sounds.SoundEvent;
 
-/** The mod's sound events. {@code sounds.json} points each one at vanilla sounds, so the mod ships no audio. */
+/** The mod's sound events. {@code sounds.json}, from scripts/gen_assets.py, gives each its own clips. */
 public final class Sounds {
     /** The names of every event, for tests. */
     public static final List<String> NAMES = new ArrayList<>();

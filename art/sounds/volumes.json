@@ -1,0 +1,26 @@
+{
+ "press_working": {
+  "press_working": 0.45
+ },
+ "take_cutting": {
+  "take_cutting": 0.72
+ },
+ "graft_branch": {
+  "graft_branch": 0.77
+ },
+ "prune": {
+  "prune": 1.0
+ },
+ "shake_tree": {
+  "shake_tree": 0.47
+ },
+ "sap_drip": {
+  "sap_drip": 0.3
+ },
+ "collect_sap": {
+  "collect_sap": 0.72
+ },
+ "collect_resin": {
+  "collect_resin": 0.59
+ }
+}

@@ -51,14 +51,15 @@ public final class OrchardTour {
         BarelyCoreClient.tick(OrchardTour::tick);
     }
 
-    /** Every sound event must resolve to a vanilla sound, whichever of its picks comes up. */
+    /** Every sound event must resolve to a sound file, whichever of its picks comes up. */
     private static void sounds(Minecraft mc) {
         for (String name : Sounds.NAMES) {
             var event = mc.getSoundManager().getSoundEvent(Identifier.fromNamespaceAndPath(ModInfo.ID, name));
             var random = RandomSource.create(1);
             boolean ok = event != null;
             for (int i = 0; ok && i < 100; i++) {
-                ok = event.getSound(random) != SoundManager.EMPTY_SOUND;
+                var sound = event.getSound(random);
+                ok = sound != SoundManager.EMPTY_SOUND && mc.getResourceManager().getResource(sound.getPath()).isPresent();
             }
             System.out.println("ORCHARD-SOUND " + (ok ? "ok " : "MISSING ") + name);
         }

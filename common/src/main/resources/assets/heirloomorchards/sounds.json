@@ -3,22 +3,8 @@
   "subtitle": "subtitles.heirloomorchards.press_working",
   "sounds": [
    {
-    "name": "minecraft:block.piston.extend",
-    "type": "event",
-    "pitch": 0.6,
-    "volume": 0.4
-   },
-   {
-    "name": "minecraft:block.honey_block.slide",
-    "type": "event",
-    "pitch": 0.7,
-    "volume": 0.8
-   },
-   {
-    "name": "minecraft:block.honey_block.break",
-    "type": "event",
-    "pitch": 0.6,
-    "volume": 0.6
+    "name": "heirloomorchards:press_working",
+    "volume": 0.45
    }
   ]
  },
@@ -26,10 +12,8 @@
   "subtitle": "subtitles.heirloomorchards.take_cutting",
   "sounds": [
    {
-    "name": "minecraft:entity.sheep.shear",
-    "type": "event",
-    "pitch": 1.5,
-    "volume": 0.7
+    "name": "heirloomorchards:take_cutting",
+    "volume": 0.72
    }
   ]
  },
@@ -37,16 +21,8 @@
   "subtitle": "subtitles.heirloomorchards.graft_branch",
   "sounds": [
    {
-    "name": "minecraft:item.axe.strip",
-    "type": "event",
-    "pitch": 1.4,
-    "volume": 0.7
-   },
-   {
-    "name": "minecraft:item.axe.strip",
-    "type": "event",
-    "pitch": 1.25,
-    "volume": 0.7
+    "name": "heirloomorchards:graft_branch",
+    "volume": 0.77
    }
   ]
  },
@@ -54,16 +30,8 @@
   "subtitle": "subtitles.heirloomorchards.prune",
   "sounds": [
    {
-    "name": "minecraft:entity.sheep.shear",
-    "type": "event",
-    "pitch": 0.75,
-    "volume": 0.9
-   },
-   {
-    "name": "minecraft:block.growing_plant.crop",
-    "type": "event",
-    "pitch": 0.8,
-    "volume": 0.9
+    "name": "heirloomorchards:prune",
+    "volume": 1.0
    }
   ]
  },
@@ -71,10 +39,8 @@
   "subtitle": "subtitles.heirloomorchards.shake_tree",
   "sounds": [
    {
-    "name": "minecraft:block.azalea_leaves.break",
-    "type": "event",
-    "pitch": 0.7,
-    "volume": 1.0
+    "name": "heirloomorchards:shake_tree",
+    "volume": 0.47
    }
   ]
  },
@@ -82,16 +48,8 @@
   "subtitle": "subtitles.heirloomorchards.sap_drip",
   "sounds": [
    {
-    "name": "minecraft:block.beehive.drip",
-    "type": "event",
-    "pitch": 0.7,
-    "volume": 0.8
-   },
-   {
-    "name": "minecraft:block.pointed_dripstone.drip_water",
-    "type": "event",
-    "pitch": 0.6,
-    "volume": 0.6
+    "name": "heirloomorchards:sap_drip",
+    "volume": 0.3
    }
   ]
  },
@@ -99,10 +57,8 @@
   "subtitle": "subtitles.heirloomorchards.collect_sap",
   "sounds": [
    {
-    "name": "minecraft:item.bucket.fill",
-    "type": "event",
-    "pitch": 0.7,
-    "volume": 0.9
+    "name": "heirloomorchards:collect_sap",
+    "volume": 0.72
    }
   ]
  },
@@ -110,10 +66,8 @@
   "subtitle": "subtitles.heirloomorchards.collect_resin",
   "sounds": [
    {
-    "name": "minecraft:block.resin.break",
-    "type": "event",
-    "pitch": 0.9,
-    "volume": 1.0
+    "name": "heirloomorchards:collect_resin",
+    "volume": 0.59
    }
   ]
  }

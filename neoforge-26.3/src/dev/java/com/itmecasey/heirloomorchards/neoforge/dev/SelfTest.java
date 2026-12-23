@@ -154,7 +154,7 @@ public final class SelfTest {
         command(server, "tick sprint " + LIMIT + "t");
     }
 
-    /** Every sound event is registered, has an entry in sounds.json and a subtitle in the language file. */
+    /** Every sound event is registered, has a subtitle in the language file, and every clip it names is in the mod. */
     private static void sounds() {
         String root = "/assets/" + ModInfo.ID + "/";
         try (var sounds = SelfTest.class.getResourceAsStream(root + "sounds.json");
@@ -164,7 +164,10 @@ public final class SelfTest {
             for (String name : Sounds.NAMES) {
                 check("sound event " + name + " is registered, defined and subtitled",
                         BuiltInRegistries.SOUND_EVENT.containsKey(Identifier.fromNamespaceAndPath(ModInfo.ID, name))
-                                && events.has(name) && names.has("subtitles." + ModInfo.ID + "." + name));
+                                && events.has(name) && names.has("subtitles." + ModInfo.ID + "." + name)
+                                && !events.getAsJsonObject(name).getAsJsonArray("sounds").isEmpty()
+                                && events.getAsJsonObject(name).getAsJsonArray("sounds").asList().stream().allMatch(clip -> SelfTest.class.getResource(root
+                                        + "sounds/" + Identifier.parse(clip.getAsJsonObject().get("name").getAsString()).getPath() + ".ogg") != null));
             }
             check("sounds.json has no event that is not registered", events.size() == Sounds.NAMES.size());
         } catch (IOException e) {

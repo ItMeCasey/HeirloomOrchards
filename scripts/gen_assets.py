@@ -129,24 +129,21 @@ for folder, prefix in (("items/empty", ""), ("items/harvest", ""), ("items/proce
     for png in sorted((ART / folder).glob("*.png")):
         if png.stem not in taken:
             m.item(png.stem, f"{folder}/{png.name}")
-# the mod's sounds are vanilla ones at another pitch: subtitle, then (vanilla event, pitch, volume) picked from at random
+# the mod's sounds and their subtitles; the clips and volumes are in art/sounds
 SOUNDS = {
-    "press_working": ("Press squeezes", [("block.piston.extend", 0.6, 0.4), ("block.honey_block.slide", 0.7, 0.8),
-                                         ("block.honey_block.break", 0.6, 0.6)]),
-    "take_cutting": ("Cutting snipped", [("entity.sheep.shear", 1.5, 0.7)]),
-    "graft_branch": ("Branch grafted", [("item.axe.strip", 1.4, 0.7), ("item.axe.strip", 1.25, 0.7)]),
-    "prune": ("Tree pruned", [("entity.sheep.shear", 0.75, 0.9), ("block.growing_plant.crop", 0.8, 0.9)]),
-    "shake_tree": ("Tree shakes", [("block.azalea_leaves.break", 0.7, 1.0)]),
-    "sap_drip": ("Sap drips", [("block.beehive.drip", 0.7, 0.8), ("block.pointed_dripstone.drip_water", 0.6, 0.6)]),
-    "collect_sap": ("Sap collected", [("item.bucket.fill", 0.7, 0.9)]),
-    "collect_resin": ("Resin collected", [("block.resin.break", 0.9, 1.0)]),
+    "press_working": "Press squeezes",
+    "take_cutting": "Cutting snipped",
+    "graft_branch": "Branch grafted",
+    "prune": "Tree pruned",
+    "shake_tree": "Tree shakes",
+    "sap_drip": "Sap drips",
+    "collect_sap": "Sap collected",
+    "collect_resin": "Resin collected",
 }
-for sound, (subtitle, picks) in SOUNDS.items():
+recorded = m.recorded()
+for sound, subtitle in SOUNDS.items():
     m.lang[f"subtitles.{m.id}.{sound}"] = subtitle
-m.write("sounds.json", {sound: {"subtitle": f"subtitles.{m.id}.{sound}",
-                                "sounds": [{"name": f"minecraft:{name}", "type": "event", "pitch": pitch, "volume": volume}
-                                           for name, pitch, volume in picks]}
-                        for sound, (subtitle, picks) in SOUNDS.items()})
+m.write("sounds.json", {sound: {"subtitle": f"subtitles.{m.id}.{sound}", "sounds": recorded[sound]} for sound in SOUNDS})
 
 exec((ART.parent / "scripts/gen_data.py").read_text(encoding="utf-8"))
 m.finish()
