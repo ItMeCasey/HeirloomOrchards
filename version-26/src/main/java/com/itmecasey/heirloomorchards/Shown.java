@@ -54,15 +54,15 @@ final class Shown {
     void submit(PoseStack pose, SubmitNodeCollector collector, int light, float turn) {
         pose.pushPose();
         pose.translate(0.5F, 0.0F, 0.5F);
-        pose.rotateDegrees(Axis.YP, turn);
+        Game.rotate(pose, Axis.YP, turn);
         pose.translate(-0.5F, 0.0F, -0.5F);
         for (Item it : items) {
             pose.pushPose();
             pose.translate(it.x() / 16, it.y() / 16, it.z() / 16);
             pose.scale(1.0F, it.squash(), 1.0F);
-            pose.rotateDegrees(Axis.YP, it.yaw());
+            Game.rotate(pose, Axis.YP, it.yaw());
             if (it.flat()) {
-                pose.rotateDegrees(Axis.XP, 90.0F);
+                Game.rotate(pose, Axis.XP, 90.0F);
             }
             float size = it.size() / 16;
             pose.scale(size, size, size);

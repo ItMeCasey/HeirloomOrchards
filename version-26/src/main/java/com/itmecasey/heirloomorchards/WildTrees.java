@@ -1,9 +1,6 @@
 package com.itmecasey.heirloomorchards;
 
 import com.itmecasey.heirloomorchards.ModInfo;
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
-import com.mojang.serialization.Codec;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -12,29 +9,15 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
-import net.minecraft.world.level.chunk.ChunkGenerator;
-import net.minecraft.world.level.levelgen.feature.Feature;
 
-/**
- * A wild orchard tree, or with {@code ancient} a rare giant one with better traits. The datapack's feature lists which kinds
- * grow in a place; of those, only the ones that like its climate and whose sapling could be planted there do. How often it is tried is in the config.
- */
-public record WildTreeFeature(List<String> species, boolean ancient) implements Feature {
-    public static final MapCodec<WildTreeFeature> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-            Codec.STRING.listOf().fieldOf("species").forGetter(WildTreeFeature::species),
-            Codec.BOOL.optionalFieldOf("ancient", false).forGetter(WildTreeFeature::ancient)).apply(i, WildTreeFeature::new));
-
-    @Override
-    public MapCodec<WildTreeFeature> codec() {
-        return CODEC;
+/** Growing a wild orchard tree; each version's feature class only reads its own datapack format. */
+final class WildTrees {
+    private WildTrees() {
     }
 
-    @Override
-    public boolean place(WorldGenLevel level, ChunkGenerator generator, RandomSource random, BlockPos origin) {
-        if (!Settings.wildTrees.get() || random.nextInt(ancient ? Settings.ancientRarity.get() : Settings.wildRarity.get()) != 0) {
-            return false;
-        }
-        return plant(level, random, origin);
+    /** The rarity roll the world generator makes before it plants one. */
+    static boolean lucky(boolean ancient, RandomSource random) {
+        return Settings.wildTrees.get() && random.nextInt(ancient ? Settings.ancientRarity.get() : Settings.wildRarity.get()) == 0;
     }
 
     /** Whether the tree's sapling takes this ground, so a wild tree can always be replanted where it stood. */
@@ -44,7 +27,7 @@ public record WildTreeFeature(List<String> species, boolean ancient) implements 
     }
 
     /** Grows one tree here without the rarity roll. */
-    public boolean plant(WorldGenLevel level, RandomSource random, BlockPos origin) {
+    static boolean plant(List<String> species, boolean ancient, WorldGenLevel level, RandomSource random, BlockPos origin) {
         if (!level.getBlockState(origin.below()).is(BlockTags.SUPPORTS_VEGETATION) && !level.getBlockState(origin.below()).is(BlockTags.SAND)
                 || !level.getFluidState(origin).isEmpty()) {
             return false;

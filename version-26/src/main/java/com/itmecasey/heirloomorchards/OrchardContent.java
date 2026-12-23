@@ -42,7 +42,6 @@ public final class OrchardContent {
         // hoppers and pipes: the block entities say what each side takes and gives
         BarelyCoreStorages.exposeItems(STATION, (station, side) -> station);
         BarelyCoreStorages.exposeItems(SAP_TAP, (tap, side) -> tap);
-        BarelyCoreRegistrations.register(ModInfo.ID, Registries.FEATURE_TYPE, "wild_tree", name -> WildTreeFeature.CODEC);
-        BarelyCoreRegistrations.register(ModInfo.ID, Registries.CONTEXT_INT_PROVIDER_TYPE, "config", name -> TraderNumber.CODEC);
+        Game.registerWorldgen();
     }
 }

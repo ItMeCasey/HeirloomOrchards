@@ -19,10 +19,9 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.BonemealSource;
-import net.minecraft.world.level.block.BonemealableBlock;
+import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.VegetationBlock;
+
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -37,7 +36,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** A sapling that grows like a vanilla one: in light, on random ticks, hurried by bone meal. The long wait is the fruit's. */
-public final class OrchardSaplingBlock extends VegetationBlock implements BonemealableBlock, EntityBlock {
+public final class OrchardSaplingBlock extends SaplingBase implements Bonemeal, EntityBlock {
     public static final IntegerProperty STAGE = BlockStateProperties.STAGE;
     /** The warm-climate trees that grow wild in savannas and badlands. */
     private static final TagKey<Block> RED_SAND_SAPLINGS = TagKey.create(Registries.BLOCK,
@@ -112,7 +111,7 @@ public final class OrchardSaplingBlock extends VegetationBlock implements Boneme
             }
             entity.grown(TreeBlockEntity.UNKNOWN, size);
             stack.consume(1, player);
-            level.playSound(null, pos, SoundEvents.AXE_STRIP.value(), SoundSource.BLOCKS, 0.8F, 1.1F);
+            level.playSound(null, pos, Game.axeStrip(), SoundSource.BLOCKS, 0.8F, 1.1F);
         }
         return InteractionResult.SUCCESS;
     }
@@ -130,17 +129,22 @@ public final class OrchardSaplingBlock extends VegetationBlock implements Boneme
     }
 
     @Override
-    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, BonemealSource source) {
+    public boolean canBonemeal(LevelReader level, BlockPos pos, BlockState state) {
         return true;
     }
 
     @Override
-    public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state, BonemealSource source) {
+    public boolean bonemealWorks(Level level, RandomSource random, BlockPos pos, BlockState state) {
         return random.nextFloat() < 0.45F;
     }
 
     @Override
-    public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state, BonemealSource source) {
+    public void bonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state) {
         advance(level, pos, state, random);
+    }
+
+    /** A sapling like this one with other properties, for the versions whose blocks have a codec. */
+    OrchardSaplingBlock copy(BlockBehaviour.Properties properties) {
+        return new OrchardSaplingBlock(species, properties);
     }
 }

@@ -16,7 +16,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
 import java.util.function.Supplier;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
@@ -29,7 +28,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.StandingAndWallBlockItem;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.component.Consumables;
-import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -43,8 +41,6 @@ import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
-import net.minecraft.world.level.block.UntintedParticleLeavesBlock;
-import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.WoodType;
@@ -85,12 +81,12 @@ public final class Content {
             }
             item(id, properties -> {
                 Block block = Growth.block(id);
-                properties = wooden(type, properties).useBlockDescriptionPrefix();
+                properties = Game.wooden(type, properties).useBlockDescriptionPrefix();
                 return switch (type) {
                     case "sign" -> new StandingAndWallBlockItem(block, Growth.block(id.replace("_sign", "_wall_sign")), Direction.DOWN,
-                            properties.stacksTo(16).signText());
+                            Game.sign(properties));
                     case "hanging_sign" -> new HangingSignItem(block,
-                            Growth.block(id.replace("_hanging_sign", "_wall_hanging_sign")), properties.stacksTo(16).signText());
+                            Growth.block(id.replace("_hanging_sign", "_wall_hanging_sign")), Game.sign(properties));
                     default -> new BlockItem(block, properties);
                 };
             });
@@ -120,22 +116,6 @@ public final class Content {
         }
     }
 
-    /** Wood burns in a furnace as vanilla wood does. */
-    private static Item.Properties wooden(String type, Item.Properties properties) {
-        var time = switch (type) {
-            case "pillar", "cube", "stairs", "fence", "fence_gate" -> ContextIntProviders.COOKING_TIME_WOOD_BLOCKS;
-            case "slab" -> ContextIntProviders.COOKING_TIME_WOOD_SLABS;
-            case "button", "sapling" -> ContextIntProviders.COOKING_TIME_DRY_PLANTS;
-            case "hanging_sign" -> ContextIntProviders.COOKING_TIME_HANGING_SIGNS;
-            case "sign", "door", "trapdoor", "pressure_plate" -> ContextIntProviders.COOKING_TIME_WOOD_ITEMS_LARGE;
-            default -> null;
-        };
-        if (type.equals("sapling") || type.equals("leaves")) {
-            properties = properties.compostable(ContextIntProviders.COMPOSTABLE_LOW);
-        }
-        return time == null ? properties : properties.cookingFuel(time);
-    }
-
     private static Item plain(String id, Item.Properties properties) {
         Foods.Food food = Foods.of(id);
         if (food != null) {
@@ -149,10 +129,10 @@ public final class Content {
         }
         for (String set : Woods.SETS) {
             if (id.equals(set + "_boat")) {
-                return new BoatItem(Woods.BOATS.get(set).get(), properties.stacksTo(1).cookingFuel(ContextIntProviders.COOKING_TIME_BOATS));
+                return new BoatItem(Woods.BOATS.get(set).get(), Game.boat(properties));
             }
             if (id.equals(set + "_chest_boat")) {
-                return new BoatItem(Woods.CHEST_BOATS.get(set).get(), properties.stacksTo(1).cookingFuel(ContextIntProviders.COOKING_TIME_BOATS));
+                return new BoatItem(Woods.CHEST_BOATS.get(set).get(), Game.boat(properties));
             }
         }
         return switch (id) {
@@ -178,8 +158,7 @@ public final class Content {
             case "cube" -> new Block(wood);
             case "pillar" -> new RotatedPillarBlock(wood);
             case "sap_tap" -> new SapTapBlock(wood.noOcclusion());
-            case "leaves" -> new UntintedParticleLeavesBlock(0.0F, ParticleTypes.CHERRY_LEAVES, AmbientLeavesBlockSoundPlayer.noAmbientSound(),
-                    base.strength(0.2F).sound(SoundType.GRASS).randomTicks().noOcclusion());
+            case "leaves" -> Game.leaves(base.strength(0.2F).sound(SoundType.GRASS).randomTicks().noOcclusion());
             case "sapling" -> new OrchardSaplingBlock(Species.valueOf(id.replace("_sapling", "").toUpperCase(java.util.Locale.ROOT)),
                     base.noCollision().instabreak().sound(SoundType.GRASS).noOcclusion().randomTicks());
             case "fruit" -> fruit(id, base.strength(0.2F).sound(SoundType.GRASS).noCollision().noOcclusion());

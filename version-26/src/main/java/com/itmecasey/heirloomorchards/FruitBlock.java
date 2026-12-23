@@ -25,8 +25,6 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.BonemealSource;
-import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -41,7 +39,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * Fruit hanging under leaves, or the crown of the banana plant holding its bunch. It grows a size at a time from stage 0 to
  * {@link #RIPE}; right clicking ripe fruit picks it and the growing starts over.
  */
-public final class FruitBlock extends Block implements BonemealableBlock, EntityBlock {
+public final class FruitBlock extends Block implements Bonemeal, EntityBlock {
     public static final int RIPE = 3;
     public static final IntegerProperty STAGE = IntegerProperty.create("stage", 0, RIPE);
     public final Species species;
@@ -318,17 +316,17 @@ public final class FruitBlock extends Block implements BonemealableBlock, Entity
     }
 
     @Override
-    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, BonemealSource source) {
+    public boolean canBonemeal(LevelReader level, BlockPos pos, BlockState state) {
         return state.getValue(STAGE) < RIPE;
     }
 
     @Override
-    public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state, BonemealSource source) {
+    public boolean bonemealWorks(Level level, RandomSource random, BlockPos pos, BlockState state) {
         return true;
     }
 
     @Override
-    public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state, BonemealSource source) {
+    public void bonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state) {
         grow(level, pos, state);
     }
 }
