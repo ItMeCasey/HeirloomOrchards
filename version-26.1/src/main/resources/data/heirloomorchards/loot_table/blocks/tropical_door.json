@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "heirloomorchards:tropical_door",
+     "conditions": [
+      {
+       "condition": "minecraft:block_state_property",
+       "block": "heirloomorchards:tropical_door",
+       "properties": {
+        "half": "lower"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

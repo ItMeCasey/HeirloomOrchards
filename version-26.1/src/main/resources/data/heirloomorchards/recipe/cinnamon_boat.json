@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "# #",
+  "###"
+ ],
+ "key": {
+  "#": "heirloomorchards:cinnamon_planks"
+ },
+ "result": {
+  "id": "heirloomorchards:cinnamon_boat"
+ }
+}

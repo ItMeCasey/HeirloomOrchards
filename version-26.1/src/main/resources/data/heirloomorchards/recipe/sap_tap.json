@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "SI",
+  " B"
+ ],
+ "key": {
+  "S": "minecraft:stick",
+  "I": "minecraft:iron_ingot",
+  "B": "minecraft:bucket"
+ },
+ "result": {
+  "id": "heirloomorchards:sap_tap"
+ }
+}

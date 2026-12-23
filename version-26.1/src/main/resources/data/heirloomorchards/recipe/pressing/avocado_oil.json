@@ -1,0 +1,9 @@
+{
+ "type": "heirloomorchards:pressing",
+ "ingredient": "heirloomorchards:avocado",
+ "count": 3,
+ "container": "heirloomorchards:empty_olive_oil",
+ "result": {
+  "id": "heirloomorchards:avocado_oil"
+ }
+}

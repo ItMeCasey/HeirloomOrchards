@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "heirloomorchards:maple_sap_bucket",
+  "heirloomorchards:empty_maple_syrup",
+  "heirloomorchards:empty_maple_syrup",
+  "#minecraft:coals"
+ ],
+ "result": {
+  "id": "heirloomorchards:maple_syrup",
+  "count": 2
+ }
+}

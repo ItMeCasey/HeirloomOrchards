@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "##",
+  "##",
+  "##"
+ ],
+ "key": {
+  "#": "heirloomorchards:orchardwood_planks"
+ },
+ "result": {
+  "id": "heirloomorchards:orchardwood_door",
+  "count": 3
+ }
+}

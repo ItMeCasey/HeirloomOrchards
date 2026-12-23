@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  "#heirloomorchards:rubberwood_logs"
+ ],
+ "result": {
+  "id": "heirloomorchards:rubberwood_planks",
+  "count": 4
+ }
+}

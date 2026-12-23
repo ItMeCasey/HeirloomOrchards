@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "##",
+  "##",
+  "##"
+ ],
+ "key": {
+  "#": "heirloomorchards:rubberwood_planks"
+ },
+ "result": {
+  "id": "heirloomorchards:rubberwood_door",
+  "count": 3
+ }
+}

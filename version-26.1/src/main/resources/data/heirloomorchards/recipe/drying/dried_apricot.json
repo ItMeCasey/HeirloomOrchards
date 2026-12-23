@@ -1,0 +1,7 @@
+{
+ "type": "heirloomorchards:drying",
+ "ingredient": "heirloomorchards:apricot",
+ "result": {
+  "id": "heirloomorchards:dried_apricot"
+ }
+}

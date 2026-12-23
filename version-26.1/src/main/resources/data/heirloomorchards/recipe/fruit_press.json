@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " I ",
+  "PPP",
+  "S S"
+ ],
+ "key": {
+  "I": "minecraft:iron_ingot",
+  "P": "#minecraft:planks",
+  "S": "minecraft:stick"
+ },
+ "result": {
+  "id": "heirloomorchards:fruit_press"
+ }
+}

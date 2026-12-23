@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "###",
+  "###",
+  " X "
+ ],
+ "key": {
+  "#": "heirloomorchards:tropical_planks",
+  "X": "minecraft:stick"
+ },
+ "result": {
+  "id": "heirloomorchards:tropical_sign",
+  "count": 3
+ }
+}

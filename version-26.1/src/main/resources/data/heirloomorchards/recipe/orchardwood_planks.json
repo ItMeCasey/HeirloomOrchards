@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  "#heirloomorchards:orchardwood_logs"
+ ],
+ "result": {
+  "id": "heirloomorchards:orchardwood_planks",
+  "count": 4
+ }
+}

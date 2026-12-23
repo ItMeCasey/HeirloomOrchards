@@ -1,0 +1,75 @@
+"""Writes the datapack of Minecraft 26.1.2 and 26.2 from the 26.3 one. Run after gen_assets.py."""
+import json
+import shutil
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+FROM = ROOT / "version-26.3/src/main/resources/data"
+TO = ROOT / "version-26.1/src/main/resources/data"
+
+# the named tool checks of 26.3, spelled out as vanilla does before it
+TOOLS = {
+    "minecraft:tool/can_shear": {"condition": "minecraft:match_tool", "predicate": {"items": "minecraft:shears"}},
+    "minecraft:tool/can_silk_touch": {"condition": "minecraft:match_tool", "predicate": {"predicates": {
+        "minecraft:enchantments": [{"enchantments": "minecraft:silk_touch", "levels": {"min": 1}}]}}},
+}
+
+
+def condition(value):
+    if isinstance(value, str):
+        return TOOLS[value]
+    value = dict(value)
+    kind = value.pop("type")
+    if kind == "minecraft:match_block":
+        return {"condition": "minecraft:block_state_property", "block": value["blocks"], "properties": value.get("state", {})}
+    if "terms" in value:
+        value["terms"] = [condition(term) for term in value["terms"]]
+    return {"condition": kind, **value}
+
+
+def loot(value):
+    """Pools, entries and functions: the conditions and functions become lists under their older names."""
+    if isinstance(value, list):
+        return [loot(each) for each in value]
+    if not isinstance(value, dict):
+        return value
+    out = {}
+    for key, each in value.items():
+        if key == "condition":
+            out["conditions"] = [condition(each)]
+        elif key == "modifier":
+            out["functions"] = []
+            for function in each if isinstance(each, list) else [each]:
+                function = loot(function)
+                out["functions"].append({"function": function.pop("type"), **function})
+        else:
+            out[key] = loot(each)
+    return out
+
+
+def write(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, indent=1) + "\n", encoding="utf-8", newline="\n")
+
+
+def main():
+    shutil.rmtree(TO, ignore_errors=True)
+    saplings, leaves = set(), set()
+    for source in sorted(FROM.rglob("*.json")):
+        relative = source.relative_to(FROM)
+        value = json.loads(source.read_text(encoding="utf-8"))
+        parts = relative.parts
+        if parts[1] == "loot_table":
+            value = loot(value)
+        elif parts[1:3] == ("worldgen", "feature"):
+            relative = Path(parts[0], "worldgen", "configured_feature", *parts[3:])
+            value = {"type": value.pop("type"), "config": value}
+        write(TO / relative, value)
+    # fuel comes from the vanilla wood tags; what can be composted is a data map
+    content = json.loads(next((ROOT / "common/src/main/resources").rglob("content.json")).read_text(encoding="utf-8"))
+    compost = {"heirloomorchards:" + block["id"]: {"chance": 0.3}
+               for block in content["blocks"] if block["type"] in ("sapling", "leaves")}
+    write(TO / "neoforge/data_maps/item/compostables.json", {"values": compost})
+
+
+main()

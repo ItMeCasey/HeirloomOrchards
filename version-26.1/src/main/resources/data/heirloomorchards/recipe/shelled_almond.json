@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "heirloomorchards:almond",
+  "heirloomorchards:nut_cracker"
+ ],
+ "result": {
+  "id": "heirloomorchards:shelled_almond"
+ }
+}

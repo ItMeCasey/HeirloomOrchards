@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "heirloomorchards:green_apple"
+    }
+   ],
+   "conditions": [
+    {
+     "condition": "minecraft:block_state_property",
+     "block": "heirloomorchards:hanging_apple_green",
+     "properties": {
+      "stage": "3"
+     }
+    }
+   ]
+  }
+ ]
+}

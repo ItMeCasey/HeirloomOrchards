@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "C C",
+  " C "
+ ],
+ "key": {
+  "C": "minecraft:clay_ball"
+ },
+ "result": {
+  "id": "heirloomorchards:empty_apple_cider"
+ }
+}

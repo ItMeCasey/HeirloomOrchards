@@ -1,0 +1,9 @@
+{
+ "type": "heirloomorchards:pressing",
+ "ingredient": "heirloomorchards:apricot",
+ "count": 2,
+ "container": "minecraft:glass_bottle",
+ "result": {
+  "id": "heirloomorchards:apricot_juice"
+ }
+}

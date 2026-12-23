@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "##",
+  "##",
+  "##"
+ ],
+ "key": {
+  "#": "heirloomorchards:stonefruit_planks"
+ },
+ "result": {
+  "id": "heirloomorchards:stonefruit_door",
+  "count": 3
+ }
+}

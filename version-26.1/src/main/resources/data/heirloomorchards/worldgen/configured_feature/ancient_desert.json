@@ -1,0 +1,9 @@
+{
+ "type": "heirloomorchards:wild_tree",
+ "config": {
+  "species": [
+   "date"
+  ],
+  "ancient": true
+ }
+}

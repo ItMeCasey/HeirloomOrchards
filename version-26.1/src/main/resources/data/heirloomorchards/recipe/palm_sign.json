@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "###",
+  "###",
+  " X "
+ ],
+ "key": {
+  "#": "heirloomorchards:palm_planks",
+  "X": "minecraft:stick"
+ },
+ "result": {
+  "id": "heirloomorchards:palm_sign",
+  "count": 3
+ }
+}

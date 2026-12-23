@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "#  ",
+  "## ",
+  "###"
+ ],
+ "key": {
+  "#": "heirloomorchards:pomewood_planks"
+ },
+ "result": {
+  "id": "heirloomorchards:pomewood_stairs",
+  "count": 4
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "type": "heirloomorchards:pressing",
+ "ingredient": "heirloomorchards:shelled_hazelnut",
+ "count": 4,
+ "container": "heirloomorchards:empty_olive_oil",
+ "result": {
+  "id": "heirloomorchards:hazelnut_oil"
+ }
+}

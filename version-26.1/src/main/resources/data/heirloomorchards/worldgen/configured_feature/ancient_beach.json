@@ -1,0 +1,9 @@
+{
+ "type": "heirloomorchards:wild_tree",
+ "config": {
+  "species": [
+   "coconut"
+  ],
+  "ancient": true
+ }
+}

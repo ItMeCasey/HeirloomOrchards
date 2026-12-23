@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "##"
+ ],
+ "key": {
+  "#": "heirloomorchards:nutwood_planks"
+ },
+ "result": {
+  "id": "heirloomorchards:nutwood_pressure_plate"
+ }
+}

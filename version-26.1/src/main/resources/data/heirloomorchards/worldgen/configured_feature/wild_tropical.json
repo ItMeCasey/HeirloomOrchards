@@ -1,0 +1,19 @@
+{
+ "type": "heirloomorchards:wild_tree",
+ "config": {
+  "species": [
+   "avocado",
+   "mango",
+   "banana",
+   "cacao",
+   "coffee",
+   "cinnamon",
+   "rubber",
+   "orange",
+   "lime",
+   "grapefruit",
+   "lemon"
+  ],
+  "ancient": false
+ }
+}

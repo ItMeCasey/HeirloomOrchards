@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "###"
+ ],
+ "key": {
+  "#": "heirloomorchards:cinnamon_planks"
+ },
+ "result": {
+  "id": "heirloomorchards:cinnamon_slab",
+  "count": 6
+ }
+}

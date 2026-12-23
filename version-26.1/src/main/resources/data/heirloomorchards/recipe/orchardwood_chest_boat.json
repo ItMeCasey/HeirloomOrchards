@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:chest",
+  "heirloomorchards:orchardwood_boat"
+ ],
+ "result": {
+  "id": "heirloomorchards:orchardwood_chest_boat"
+ }
+}

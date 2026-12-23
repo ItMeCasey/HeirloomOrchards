@@ -1,0 +1,17 @@
+{
+ "wants": {
+  "id": "minecraft:emerald",
+  "count": {
+   "type": "heirloomorchards:config",
+   "number": "price"
+  }
+ },
+ "gives": {
+  "id": "heirloomorchards:mango_sapling"
+ },
+ "max_uses": {
+  "type": "heirloomorchards:config",
+  "number": "uses"
+ },
+ "reputation_discount": 0.05
+}

@@ -1,0 +1,9 @@
+{
+ "type": "minecraft:smelting",
+ "cookingtime": 200,
+ "experience": 0.1,
+ "ingredient": "heirloomorchards:rubber_resin",
+ "result": {
+  "id": "heirloomorchards:rubber"
+ }
+}
