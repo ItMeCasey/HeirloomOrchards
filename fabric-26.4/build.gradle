@@ -21,13 +21,14 @@ sourceSets {
     main {
         java.srcDir '../version-26/src/main/java'
         java.srcDir '../version-26.4/src/main/java'
+        java.srcDir '../version-26.3plus/src/main/java'
         java.srcDir '../common/src/main/java'
         java.srcDir '../version-26/src/jei/java'
         java.srcDir '../version-26/src/rei/java'
         java.srcDir '../version-26/src/jade/java'
         // SMWTI has no Fabric build, so its plugin stays out of this one.
         java.exclude '**/compat/OrchardSmwtiPlugin.java'
-        resources.srcDir '../version-26.4/src/main/resources'
+        resources.srcDir '../version-26.3/src/main/resources'
         resources.srcDir '../common/src/main/resources'
         // Biome modifiers of the other loaders; Fabric adds its world generation in code.
         resources.exclude 'data/*/neoforge/**', 'data/*/forge/**'
@@ -37,6 +38,7 @@ sourceSets {
 // The headless self test and the dev camera tours exist only with -PdevTools; release jars never contain them.
 if (project.hasProperty('devTools')) {
     sourceSets.main.java.srcDir '../version-26/src/dev/java'
+    sourceSets.main.java.srcDir '../version-26/src/devclient/java'
     sourceSets.main.java.srcDir '../version-26.4/src/dev/java'
 }
 
