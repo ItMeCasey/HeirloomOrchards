@@ -57,19 +57,19 @@ public final class ShapeTour {
 
     private static void tick(Minecraft mc) {
         if (!loading) {
-            if (mc.gui.overlay() == null && mc.level == null && mc.gui.screen() != null && ++ticks > 20) {
+            if (Client.overlay() == null && mc.level == null && Client.screen() != null && ++ticks > 20) {
                 start(mc);
             }
             return;
         }
-        if (mc.level == null || mc.player == null || mc.getSingleplayerServer() == null || mc.gui.screen() != null) {
+        if (mc.level == null || mc.player == null || mc.getSingleplayerServer() == null || Client.screen() != null) {
             return;
         }
         ticks++;
         if (shot < 0) {
             if (ticks > 40) {
                 y = mc.level.getHeight(Heightmap.Types.MOTION_BLOCKING, 0, 0);
-                mc.gui.hud.toggle();
+                Client.toggleHud();
                 run("kill @e[type=!player]", "clear @p", "time set noon", "weather clear", "gamemode spectator @p");
                 if (trees) {
                     planTrees();
@@ -88,7 +88,7 @@ public final class ShapeTour {
                 System.out.println("ORCHARD-SHAPES " + now.name() + " aims at " + (mc.hitResult instanceof net.minecraft.world.phys.BlockHitResult hit
                         ? mc.level.getBlockState(hit.getBlockPos()).toString() : "nothing"));
             }
-            Screenshot.grab(mc.gameDirectory, (trees ? "tree_" : "shape_") + now.name() + ".png", mc.gameRenderer.mainRenderTarget(), 1,
+            Screenshot.grab(mc.gameDirectory, (trees ? "tree_" : "shape_") + now.name() + ".png", Client.target(), 1,
                     message -> System.out.println("ORCHARD-SHAPES saved " + now.name()));
             if (++shot == SHOTS.size()) {
                 System.out.println("ORCHARD-SHAPES DONE");
@@ -107,7 +107,7 @@ public final class ShapeTour {
         if (next.aim()) {
             // the crosshair and the outline are part of the HUD, shown from the first aimed picture on
             if (!aiming) {
-                Minecraft.getInstance().gui.hud.toggle();
+                Client.toggleHud();
                 aiming = true;
             }
             lines.add("gamemode creative @p");

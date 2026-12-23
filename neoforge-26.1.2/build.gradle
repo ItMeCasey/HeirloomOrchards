@@ -33,6 +33,7 @@ sourceSets {
 // The headless self test and the dev camera tours exist only with -PdevTools; release jars never contain them.
 if (project.hasProperty('devTools')) {
     sourceSets.main.java.srcDir '../version-26/src/dev/java'
+    sourceSets.main.java.srcDir '../version-26.1.2/src/dev/java'
     sourceSets.main.java.srcDir '../version-26.1/src/dev/java'
 }
 

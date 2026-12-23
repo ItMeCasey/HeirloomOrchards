@@ -72,14 +72,14 @@ public final class OrchardTour {
 
     private static void tick(Minecraft mc) {
         if (!loading) {
-            if (mc.gui.overlay() == null && mc.level == null && mc.gui.screen() != null && ++ticks > 20) {
+            if (Client.overlay() == null && mc.level == null && Client.screen() != null && ++ticks > 20) {
                 sounds(mc);
                 start(mc);
             }
             return;
         }
         var server = mc.getSingleplayerServer();
-        if (mc.level == null || mc.player == null || mc.gui.screen() != null && step < 8 || server == null) {
+        if (mc.level == null || mc.player == null || Client.screen() != null && step < 8 || server == null) {
             return;
         }
         ticks++;
@@ -87,7 +87,7 @@ public final class OrchardTour {
             case 0 -> {
                 if (ticks > 40) {
                     y = mc.level.getHeight(Heightmap.Types.MOTION_BLOCKING, 0, 0);
-                    mc.gui.hud.toggle();
+                    Client.toggleHud();
                     run("kill @e[type=!player]", "clear @p", "tp @p 0 " + (y + 8) + " -10 0 18");
                     for (int i = 0; i < TREES.length; i++) {
                         run("setblock " + at(i).getX() + " " + y + " " + at(i).getZ() + " heirloomorchards:" + TREES[i] + "_sapling");
@@ -151,7 +151,7 @@ public final class OrchardTour {
             }
             case 8 -> {
                 if (ticks > 40) {
-                    System.out.println("ORCHARD-TOUR screen " + (mc.gui.screen() == null ? "none" : mc.gui.screen().getClass().getName()));
+                    System.out.println("ORCHARD-TOUR screen " + (Client.screen() == null ? "none" : Client.screen().getClass().getName()));
                     shot(mc, "viewer_" + System.getProperty("orchardViewer", System.getenv("ORCHARD_VIEWER")));
                     next();
                 }
@@ -183,8 +183,8 @@ public final class OrchardTour {
 
     /** Shows the HUD and looks at a filled drying rack, so an installed tooltip mod draws its lines. */
     private static void lookAtRack(Minecraft mc) {
-        mc.gui.setScreen(null);
-        mc.gui.hud.toggle();
+        Client.open(null);
+        Client.toggleHud();
         var server = mc.getSingleplayerServer();
         BlockPos rack = new BlockPos(0, y, -8);
         server.execute(() -> {
@@ -227,7 +227,7 @@ public final class OrchardTour {
             } else if ("bei".equals(viewer)) {
                 // BEI draws its recipe popup over an open inventory
                 Minecraft mc = Minecraft.getInstance();
-                mc.gui.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(mc.player));
+                Client.open(new net.minecraft.client.gui.screens.inventory.InventoryScreen(mc.player));
                 Class.forName("com.itmecasey.bei.client.ViewerFacade").getMethod("showCategories", java.util.List.class)
                         .invoke(null, java.util.List.of("heirloomorchards:" + category));
             }
@@ -271,7 +271,7 @@ public final class OrchardTour {
     }
 
     private static void shot(Minecraft mc, String name) {
-        Screenshot.grab(mc.gameDirectory, name + ".png", mc.gameRenderer.mainRenderTarget(), 1,
+        Screenshot.grab(mc.gameDirectory, name + ".png", Client.target(), 1,
                 message -> System.out.println("ORCHARD-TOUR saved " + name));
     }
 

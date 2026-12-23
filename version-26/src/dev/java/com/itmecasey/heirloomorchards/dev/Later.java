@@ -43,7 +43,7 @@ import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityTypes;
+
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingInput;
@@ -301,7 +301,7 @@ final class Later {
     }
 
     private static int count(ServerLevel level, BlockPos pos, ItemStack of) {
-        return level.getEntities(EntityTypes.ITEM, e -> e.getItem().is(of.getItem()) && e.blockPosition().closerThan(pos, 4)).stream()
+        return level.getEntities(Kinds.ITEM, e -> e.getItem().is(of.getItem()) && e.blockPosition().closerThan(pos, 4)).stream()
                 .mapToInt(e -> e.getItem().getCount()).sum();
     }
 
@@ -349,7 +349,7 @@ final class Later {
         BlockPos pos = new BlockPos(112, Y, 112);
         var player = fakePlayer(level);
         for (String name : new String[] {"cinnamon_log", "ancient_cinnamon_log"}) {
-            level.getEntities(EntityTypes.ITEM, e -> true).forEach(e -> e.discard());
+            level.getEntities(Kinds.ITEM, e -> true).forEach(e -> e.discard());
             level.setBlockAndUpdate(pos, block(name).defaultBlockState());
             var hit = new BlockHitResult(Vec3.atCenterOf(pos), Direction.SOUTH, pos, false);
             ItemStack axe = new ItemStack(Items.IRON_AXE);
@@ -410,15 +410,15 @@ final class Later {
         check("juice waits in the press until taken", press.output().is(Content.item("pear_juice")));
         press.take(level, null);
         check("an empty hand takes the juice and leaves the pear", press.output().isEmpty() && press.contents().size() == 1
-                && !level.getEntities(EntityTypes.ITEM, e -> e.getItem().is(Content.item("pear_juice"))).isEmpty());
+                && !level.getEntities(Kinds.ITEM, e -> e.getItem().is(Content.item("pear_juice"))).isEmpty());
         check("the plum on the rack is dried", level.getBlockState(RACK).getValue(StationBlock.STAGE) == 2);
         StationBlockEntity rack = (StationBlockEntity) level.getBlockEntity(RACK);
         rack.take(level, null);
         check("an empty hand takes the prune", rack.contents().isEmpty()
-                && !level.getEntities(EntityTypes.ITEM, e -> e.getItem().is(Content.item("prune"))).isEmpty());
+                && !level.getEntities(Kinds.ITEM, e -> e.getItem().is(Content.item("prune"))).isEmpty());
         config("pressSeconds", null);
         config("dryMinutes", null);
-        level.getEntities(EntityTypes.ITEM, e -> true).forEach(e -> e.discard());
+        level.getEntities(Kinds.ITEM, e -> true).forEach(e -> e.discard());
         hopperResults(level);
         pipes(level);
         pipeRackEmpty(level);
@@ -490,7 +490,7 @@ final class Later {
         int saplings = 0;
         boolean priced = true;
         for (int i = 0; i < 40; i++) {
-            var trader = EntityTypes.WANDERING_TRADER.create(level, EntitySpawnReason.COMMAND);
+            var trader = Kinds.WANDERING_TRADER.create(level, EntitySpawnReason.COMMAND);
             for (var offer : trader.getOffers()) {
                 if (BuiltInRegistries.ITEM.getKey(offer.getResult().getItem()).getNamespace().equals(ModInfo.ID)) {
                     saplings++;

@@ -37,7 +37,7 @@ public final class JadeTour {
 
     private static void tick(Minecraft mc) {
         if (!loading) {
-            if (mc.gui.overlay() == null && mc.level == null && mc.gui.screen() != null && ++ticks > 20) {
+            if (Client.overlay() == null && mc.level == null && Client.screen() != null && ++ticks > 20) {
                 start(mc);
             }
             return;
@@ -67,7 +67,7 @@ public final class JadeTour {
             run("tp @p " + (i * 4 + 0.5) + " " + y + " 1.3 0 38");
             server.execute(() -> setup(server.overworld(), pos, i));
         } else if (step % 80 == 60) {
-            Screenshot.grab(mc.gameDirectory, "jade_" + NAMES[i] + ".png", mc.gameRenderer.mainRenderTarget(), 1,
+            Screenshot.grab(mc.gameDirectory, "jade_" + NAMES[i] + ".png", Client.target(), 1,
                     message -> System.out.println("JADE-CHECK saved " + NAMES[i]));
         }
     }

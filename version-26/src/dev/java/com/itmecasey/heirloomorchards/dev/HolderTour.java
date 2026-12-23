@@ -51,7 +51,7 @@ public final class HolderTour {
 
     private static void plan() {
         then(40, () -> {
-            Minecraft.getInstance().gui.hud.toggle();
+            Client.toggleHud();
             run("gamemode spectator @p", "time set noon", "weather clear", "gamerule advance_time false", "kill @e[type=!player]",
                     "fill -20 " + Y + " -10 40 " + (Y + 4) + " 40 air");
         });
@@ -206,7 +206,7 @@ public final class HolderTour {
 
     private static void shot(String name) {
         then(40, () -> Screenshot.grab(Minecraft.getInstance().gameDirectory, "holder_" + name + ".png",
-                Minecraft.getInstance().gameRenderer.mainRenderTarget(), 1, message -> System.out.println("ORCHARD-TOUR saved " + name)));
+                Client.target(), 1, message -> System.out.println("ORCHARD-TOUR saved " + name)));
     }
 
     private static void then(int wait, Runnable action) {
@@ -215,12 +215,12 @@ public final class HolderTour {
 
     private static void tick(Minecraft mc) {
         if (!loading) {
-            if (mc.gui.overlay() == null && mc.level == null && mc.gui.screen() != null && ++ticks > 20) {
+            if (Client.overlay() == null && mc.level == null && Client.screen() != null && ++ticks > 20) {
                 start(mc);
             }
             return;
         }
-        if (mc.level == null || mc.player == null || mc.gui.screen() != null || mc.getSingleplayerServer() == null || step >= STEPS.size()) {
+        if (mc.level == null || mc.player == null || Client.screen() != null || mc.getSingleplayerServer() == null || step >= STEPS.size()) {
             return;
         }
         if (++ticks > STEPS.get(step).delay()) {
