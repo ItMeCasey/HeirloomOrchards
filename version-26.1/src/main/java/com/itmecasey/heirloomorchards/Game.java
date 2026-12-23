@@ -33,7 +33,7 @@ final class Game {
     }
 
     static WoodType woodType(String name) {
-        return WoodType.register(new WoodType(name, BlockSetType.OAK));
+        return LoaderWood.register(name);
     }
 
     static BlockBehaviour.Properties wood(BlockBehaviour.Properties properties) {

@@ -68,7 +68,7 @@ public final class OrchardSaplingBlock extends SaplingBase implements Bonemeal, 
 
     @Override
     protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        if (level.isAreaLoaded(pos, 1) && level.getMaxLocalRawBrightness(pos.above()) >= 9
+        if (level.hasChunksAt(pos.offset(-1, -1, -1), pos.offset(1, 1, 1)) && level.getMaxLocalRawBrightness(pos.above()) >= 9
                 && random.nextDouble() * Settings.saplingChance.get() * Settings.speedFactor(TreeBlockEntity.traits(level, pos)) < 1) {
             advance(level, pos, state, random);
         }
