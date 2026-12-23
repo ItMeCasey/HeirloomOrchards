@@ -78,7 +78,7 @@ STATION_TEXTURES = {
     f"{m.id}:block/stripped_pomewood_log": f"{m.id}:block/stripped_pomewood_log",
     f"{m.id}:block/nutwood_planks": f"{m.id}:block/nutwood_planks",
 }
-for name in ("fruit_mash", "juice", "sap", "fruit_fresh", "fruit_dried", "banana_stem", "banana_frond", "banana_flower", "banana_fruit"):
+for name in ("sap", "banana_stem", "banana_frond", "banana_flower", "banana_fruit"):
     STATION_TEXTURES[f"{m.id}:block/{name}"] = m.texture(f"models/station/{name}.png", f"block/{name}")
 
 
@@ -87,15 +87,17 @@ def station(ident, names, sprite=None):
     m.staged(ident, models, sprite=sprite)
 
 
-station("fruit_press", ["press_empty", "press_loaded", "press_pressing"])
+# What the press, rack and tap hold is drawn from the real items by their block entity renderers, so no model has any of it.
+# The stage still moves the press's lid down while it presses.
+station("fruit_press", ["press_empty", "press_empty", "press_pressing"])
 m.blocks[-1]["type"] = "press"
-station("drying_rack", ["drying_rack_empty", "drying_rack_fresh", "drying_rack_dried"])
+station("drying_rack", ["drying_rack_empty"] * 3)
 m.blocks[-1]["type"] = "rack"
-station("sap_tap", ["sap_tap_empty", "sap_tap_half", "sap_tap_full"])
+station("sap_tap", ["sap_tap_empty"] * 3)
 m.blocks[-1]["type"] = "sap_tap"
 m.variants("sap_tap", {f"facing={facing},stage={i}": {"model": f"{m.id}:block/{n}", **({"y": y} if y else {})}
                        for y, facing in zip((0, 90, 180, 270), ("north", "east", "south", "west"))
-                       for i, n in enumerate(("sap_tap_empty", "sap_tap_half", "sap_tap_full"))})
+                       for i, n in enumerate(["sap_tap_empty"] * 3)})
 # the banana bunch grows like the hanging fruit: the same plant, with its bunch and bud scaled about where they hang
 STATION_TEXTURES[f"{m.id}:block/banana_fruit_unripe"] = m.texture("models/station/banana_fruit_unripe.png", "block/banana_fruit_unripe")
 full = art_model("models/station/banana_plant.json", "banana_plant", STATION_TEXTURES)

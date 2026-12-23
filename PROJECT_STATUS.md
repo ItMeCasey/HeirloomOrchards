@@ -36,6 +36,7 @@ Spend: none
 - [x] Sounds: vanilla sounds at other pitches for the press, grafting, pruning, shaking and sap, with subtitles, self tested (w:2)
 - [x] Outlines and collision taken from the models and z-fighting faces removed, self tested, checked in a hidden client (w:2)
 - [x] One box per block state for outline and collision to keep lag down, self tested (w:1)
+- [x] Press, rack and sap tap show the real items, juice and sap they hold, synced to players, self tested, checked in a hidden client (w:3)
 
 ## Branding and listing
 - [x] Banners, CurseForge description and listing kit (w:2)

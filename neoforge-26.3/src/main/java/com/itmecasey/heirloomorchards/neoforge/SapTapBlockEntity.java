@@ -1,6 +1,9 @@
 package com.itmecasey.heirloomorchards.neoforge;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
@@ -77,6 +80,25 @@ public final class SapTapBlockEntity extends BlockEntity implements WorldlyConta
 
     /** Whether resin has been put out for the tap's current filling. */
     private boolean offered;
+
+    /** Sends what it holds to everyone who can see it; the game sends it once a tick however often this is asked. */
+    @Override
+    public void setChanged() {
+        super.setChanged();
+        if (level instanceof ServerLevel server && !isRemoved()) {
+            server.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+        }
+    }
+
+    @Override
+    public ClientboundBlockEntityDataPacket getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        return saveCustomOnly(registries);
+    }
 
     @Override
     public int getContainerSize() {

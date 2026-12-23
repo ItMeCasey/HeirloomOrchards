@@ -4,10 +4,10 @@
    "model": "heirloomorchards:block/drying_rack_empty"
   },
   "stage=1": {
-   "model": "heirloomorchards:block/drying_rack_fresh"
+   "model": "heirloomorchards:block/drying_rack_empty"
   },
   "stage=2": {
-   "model": "heirloomorchards:block/drying_rack_dried"
+   "model": "heirloomorchards:block/drying_rack_empty"
   }
  }
 }

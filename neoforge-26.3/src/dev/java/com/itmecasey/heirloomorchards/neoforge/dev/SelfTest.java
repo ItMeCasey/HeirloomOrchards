@@ -4,6 +4,7 @@ import com.itmecasey.barelycore.api.config.BarelyCoreConfigs;
 import com.itmecasey.barelycore.api.config.ConfigEntry;
 import com.itmecasey.barelycore.api.event.BarelyCoreEvents;
 import com.itmecasey.heirloomorchards.ModInfo;
+import com.itmecasey.heirloomorchards.neoforge.StationBlockEntity;
 import com.itmecasey.heirloomorchards.neoforge.Content;
 import com.itmecasey.heirloomorchards.neoforge.FruitBlock;
 import com.itmecasey.heirloomorchards.neoforge.Growth;
@@ -22,6 +23,10 @@ import com.itmecasey.heirloomorchards.neoforge.WildTreeFeature;
 import com.itmecasey.heirloomorchards.neoforge.OrchardContent;
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.Container;
+import net.minecraft.world.level.storage.TagValueInput;
+import net.minecraft.util.ProblemReporter;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
@@ -132,6 +137,7 @@ public final class SelfTest {
         traits(level);
         varieties(level);
         grafting(level);
+        shownContents(level);
         bananaFalls(level);
         Later.start(server, level);
         config("saplingChance", 1);
@@ -315,6 +321,27 @@ public final class SelfTest {
                 .filter(k -> k.getNamespace().equals(ModInfo.ID) && k.getPath().endsWith("_log") && !k.getPath().startsWith("stripped_"))
                 .allMatch(k -> BuiltInRegistries.BLOCK.containsKey(Identifier.fromNamespaceAndPath(ModInfo.ID,
                         "stripped_" + k.getPath().replace("ancient_", "")))));
+    }
+
+    /** What a client is sent to draw a rack and a tap by. */
+    private static void shownContents(ServerLevel level) {
+        BlockPos rack = new BlockPos(70, Y, 80);
+        level.setBlockAndUpdate(rack, block("drying_rack").defaultBlockState());
+        StationBlockEntity station = (StationBlockEntity) level.getBlockEntity(rack);
+        station.put(level, null, new ItemStack(Content.item("plum")));
+        StationBlockEntity seen = new StationBlockEntity(rack, level.getBlockState(rack));
+        seen.loadWithComponents(TagValueInput.create(ProblemReporter.DISCARDING, level.registryAccess(),
+                station.getUpdateTag(level.registryAccess())));
+        check("a rack sends what is on it", station.getUpdatePacket() != null && seen.getItem(0).is(Content.item("plum")));
+        BlockPos tap = new BlockPos(72, Y, 80);
+        level.setBlockAndUpdate(tap, block("sap_tap").defaultBlockState());
+        Container pail = (Container) level.getBlockEntity(tap);
+        pail.setItem(0, new ItemStack(Items.BUCKET, 2));
+        BlockEntity sent = (BlockEntity) pail;
+        check("a tap sends the buckets hung on it",
+                sent.getUpdatePacket() != null && !sent.getUpdateTag(level.registryAccess()).isEmpty());
+        level.removeBlock(rack, false);
+        level.removeBlock(tap, false);
     }
 
     private static boolean graft(ServerLevel level, BlockPos at, String fruit, Traits traits) {

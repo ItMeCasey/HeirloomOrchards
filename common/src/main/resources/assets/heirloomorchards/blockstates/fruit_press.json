@@ -4,7 +4,7 @@
    "model": "heirloomorchards:block/press_empty"
   },
   "stage=1": {
-   "model": "heirloomorchards:block/press_loaded"
+   "model": "heirloomorchards:block/press_empty"
   },
   "stage=2": {
    "model": "heirloomorchards:block/press_pressing"

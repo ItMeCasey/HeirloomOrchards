@@ -7,6 +7,9 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerLevel;
@@ -68,6 +71,8 @@ public final class StationBlockEntity extends BlockEntity implements WorldlyCont
     /** What went into the running batch, given back if the press is broken before it is done. */
     private final List<ItemStack> used = new ArrayList<>();
     private long done;
+    /** How long the running batch takes in all, so how far it is can be drawn. */
+    private int ticks;
 
     public StationBlockEntity(BlockPos pos, BlockState state) {
         super(OrchardContent.STATION.get(), pos, state);
@@ -89,6 +94,16 @@ public final class StationBlockEntity extends BlockEntity implements WorldlyCont
 
     public ItemStack making() {
         return making.copy();
+    }
+
+    /** What went into the running batch: the fruit, then the container if there is one. Empty when nothing is pressing. */
+    List<ItemStack> batch() {
+        return making.isEmpty() ? List.of() : used;
+    }
+
+    /** How far the running batch is, from 0 to 1. */
+    float progress(float partialTicks) {
+        return ticks <= 0 ? 1.0F : Math.clamp(1.0F - (done - level.getGameTime() - partialTicks) / ticks, 0.0F, 1.0F);
     }
 
     /** Ticks until the next thing is ready, or -1 when nothing is running. */
@@ -162,6 +177,7 @@ public final class StationBlockEntity extends BlockEntity implements WorldlyCont
     private void start(ServerLevel level, ProcessRecipe recipe, ItemStack result, List<ItemStack> batch) {
         int ticks = recipe.time() > 0 ? recipe.time() : Math.max(1, (int) Math.round(Settings.pressSeconds.get() * 20));
         making = result;
+        this.ticks = ticks;
         used.clear();
         used.addAll(batch);
         done = level.getGameTime() + ticks;
@@ -456,10 +472,24 @@ public final class StationBlockEntity extends BlockEntity implements WorldlyCont
         setChanged();
     }
 
+    /** Sends what it holds to everyone who can see it; the game sends it once a tick however often this is asked. */
     @Override
     public void setChanged() {
         super.setChanged();
         dirty = true;
+        if (level instanceof ServerLevel server && !isRemoved()) {
+            server.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+        }
+    }
+
+    @Override
+    public ClientboundBlockEntityDataPacket getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        return saveCustomOnly(registries);
     }
 
     /** The press holds one batch of fruit ahead; a rack slot holds one piece's worth. */
@@ -585,6 +615,7 @@ public final class StationBlockEntity extends BlockEntity implements WorldlyCont
         used.clear();
         input.read("used", ItemStack.CODEC.listOf()).ifPresent(used::addAll);
         done = input.getLongOr("done", 0L);
+        ticks = input.getIntOr("ticks", 0);
     }
 
     @Override
@@ -596,5 +627,6 @@ public final class StationBlockEntity extends BlockEntity implements WorldlyCont
         output.store("making", ItemStack.OPTIONAL_CODEC, making);
         output.store("used", ItemStack.CODEC.listOf(), List.copyOf(used));
         output.putLong("done", done);
+        output.putInt("ticks", ticks);
     }
 }

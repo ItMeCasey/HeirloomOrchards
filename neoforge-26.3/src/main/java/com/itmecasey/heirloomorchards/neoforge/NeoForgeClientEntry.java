@@ -10,6 +10,7 @@ public final class NeoForgeClientEntry {
     public NeoForgeClientEntry() {
         BarelyCoreClient.configScreen(ModInfo.ID);
         WoodsClient.register();
+        HolderRenderers.register();
         // the dev camera tour, only in builds made with -PdevTools
         if (System.getenv("HEIRLOOMORCHARDS_TOUR") != null) {
             try {
