@@ -108,7 +108,7 @@ final class Later {
             sapling.grown(TreeBlockEntity.UNKNOWN, size);
             if (size > 0) {
                 String stock = size == TreeBlockEntity.DWARF ? "dwarf_rootstock" : "giant_rootstock";
-                check("a sapling on a " + stock + " gives it back", Block.getDrops(level.getBlockState(pos), level, pos, sapling).stream()
+                check("a sapling on a " + stock + " gives it back", Block.getDrops(level.getBlockState(pos), level, pos, sapling, null, net.minecraft.world.item.ItemStack.EMPTY).stream()
                         .anyMatch(s -> s.is(Content.item(stock))));
             }
             Growth.grow(Species.APPLE, level, pos, level.getRandom());
@@ -435,7 +435,7 @@ final class Later {
             if (id.endsWith("_leaves") || id.startsWith("hanging_")) {
                 continue;
             }
-            if (Block.getDrops(block.defaultBlockState(), level, pos, null).isEmpty() && !id.equals("banana_plant") && !id.equals("banana_stem")) {
+            if (Block.getDrops(block.defaultBlockState(), level, pos, null, null, net.minecraft.world.item.ItemStack.EMPTY).isEmpty() && !id.equals("banana_plant") && !id.equals("banana_stem")) {
                 missing.add(id);
             }
         }

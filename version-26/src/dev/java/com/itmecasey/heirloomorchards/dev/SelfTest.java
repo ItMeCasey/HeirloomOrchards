@@ -195,8 +195,8 @@ public final class SelfTest {
         check(species.id() + " grows: " + about, ok);
         for (BlockPos at : fruit) {
             BlockState state = level.getBlockState(at);
-            List<net.minecraft.world.item.ItemStack> none = Block.getDrops(state, level, at, null);
-            List<net.minecraft.world.item.ItemStack> one = Block.getDrops(state.setValue(FruitBlock.STAGE, FruitBlock.RIPE), level, at, null);
+            List<net.minecraft.world.item.ItemStack> none = Block.getDrops(state, level, at, null, null, net.minecraft.world.item.ItemStack.EMPTY);
+            List<net.minecraft.world.item.ItemStack> one = Block.getDrops(state.setValue(FruitBlock.STAGE, FruitBlock.RIPE), level, at, null, null, net.minecraft.world.item.ItemStack.EMPTY);
             String wanted = ((FruitBlock) state.getBlock()).fruit.item();
             // a broken banana plant also gives its sapling back, ripe or not
             int extra = species == Species.BANANA ? 1 : 0;
@@ -267,7 +267,7 @@ public final class SelfTest {
         BlockState state = block("apple_sapling").defaultBlockState();
         level.setBlockAndUpdate(planted, state);
         state.getBlock().setPlacedBy(level, planted, state, null, sapling);
-        List<ItemStack> back = Block.getDrops(state, level, planted, level.getBlockEntity(planted));
+        List<ItemStack> back = Block.getDrops(state, level, planted, level.getBlockEntity(planted), null, net.minecraft.world.item.ItemStack.EMPTY);
         check("a planted sapling keeps its stars", back.size() == 1 && best.equals(back.getFirst().get(OrchardContent.TRAITS.get())));
     }
 

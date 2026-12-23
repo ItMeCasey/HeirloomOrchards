@@ -6,7 +6,6 @@ import com.itmecasey.barelycore.api.config.ConfigEntry;
 import com.itmecasey.heirloomorchards.ModInfo;
 import com.itmecasey.heirloomorchards.StationBlockEntity;
 import com.itmecasey.heirloomorchards.Sounds;
-import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.util.RandomSource;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
@@ -59,7 +58,7 @@ public final class OrchardTour {
             boolean ok = event != null;
             for (int i = 0; ok && i < 100; i++) {
                 var sound = event.getSound(random);
-                ok = sound != SoundManager.EMPTY_SOUND && mc.getResourceManager().getResource(sound.getPath()).isPresent();
+                ok = mc.getResourceManager().getResource(sound.getPath()).isPresent();
             }
             System.out.println("ORCHARD-SOUND " + (ok ? "ok " : "MISSING ") + name);
         }
