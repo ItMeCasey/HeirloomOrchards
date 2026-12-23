@@ -8,5 +8,6 @@ public final class FabricEntry implements ModInitializer {
     @Override
     public void onInitialize() {
         OrchardMod.init();
+        WildSpawns.add();
     }
 }

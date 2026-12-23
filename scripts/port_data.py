@@ -60,8 +60,38 @@ def forge_modifiers():
         write(source.parents[2] / "forge/biome_modifier" / source.name, value)
 
 
+def fabric_spawns():
+    """Fabric adds world features in code: the same placed features, biomes and steps, through Barely Core."""
+    calls = []
+    for source in sorted(FROM.glob("*/neoforge/biome_modifier/*.json")):
+        value = json.loads(source.read_text(encoding="utf-8"))
+        biomes = value["biomes"] if isinstance(value["biomes"], list) else [value["biomes"]]
+        features = value["features"] if isinstance(value["features"], list) else [value["features"]]
+        for feature in features:
+            listed = ", ".join(f'"{biome}"' for biome in biomes)
+            calls.append(f'        BarelyCoreFlora.addBiomeFeature(Identifier.parse("{feature}"), List.of({listed}),\n'
+                         f'                GenerationStep.Decoration.{value["step"].upper()});\n')
+    path = ROOT / "version-26/src/fabric/java/com/itmecasey/heirloomorchards/fabric/WildSpawns.java"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("""package com.itmecasey.heirloomorchards.fabric;
+
+import com.itmecasey.barelycore.api.flora.BarelyCoreFlora;
+import java.util.List;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.level.levelgen.GenerationStep;
+
+/** Written by scripts/port_data.py from the NeoForge biome modifier files. */
+final class WildSpawns {
+    private WildSpawns() {
+    }
+
+    static void add() {
+""" + "".join(calls) + "    }\n}\n", encoding="utf-8", newline="\n")
+
+
 def main():
     forge_modifiers()
+    fabric_spawns()
     shutil.rmtree(TO, ignore_errors=True)
     saplings, leaves = set(), set()
     for source in sorted(FROM.rglob("*.json")):
