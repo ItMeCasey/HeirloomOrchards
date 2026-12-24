@@ -103,7 +103,11 @@ public final class Content {
             JsonObject entry = element.getAsJsonObject();
             String id = entry.get("id").getAsString();
             switch (entry.get("type").getAsString()) {
-                case "leaves" -> BarelyCoreFlora.flammable(() -> Growth.block(id), 30, 60);
+                case "leaves" -> {
+                    BarelyCoreFlora.flammable(() -> Growth.block(id), 30, 60);
+                    BarelyCoreFlora.compostable(() -> Growth.block(id), 0.3F);
+                }
+                case "sapling" -> BarelyCoreFlora.compostable(() -> Growth.block(id), 0.3F);
                 case "pillar" -> BarelyCoreFlora.flammable(() -> Growth.block(id), 5, 5);
                 case "cube", "stairs", "slab", "fence", "fence_gate" -> BarelyCoreFlora.flammable(() -> Growth.block(id), 5, 20);
                 default -> {

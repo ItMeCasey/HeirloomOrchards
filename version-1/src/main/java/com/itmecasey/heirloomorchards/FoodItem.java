@@ -20,7 +20,8 @@ public final class FoodItem extends Item {
     }
 
     public FoodProperties configured() {
-        return new FoodProperties(Settings.NUTRITION.get(food.id()).get(), Settings.SATURATION.get(food.id()).get().floatValue(), food.drink(), 1.6F,
+        return new FoodProperties(com.itmecasey.heirloomorchards.Settings.NUTRITION.get(food.id()).get(),
+                com.itmecasey.heirloomorchards.Settings.SATURATION.get(food.id()).get().floatValue(), food.drink(), 1.6F,
                 components().get(DataComponents.FOOD).usingConvertsTo(), List.of());
     }
 

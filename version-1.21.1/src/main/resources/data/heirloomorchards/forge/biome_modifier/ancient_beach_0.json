@@ -1,0 +1,6 @@
+{
+ "type": "forge:add_features",
+ "biomes": "#minecraft:is_beach",
+ "features": "heirloomorchards:ancient_beach",
+ "step": "vegetal_decoration"
+}

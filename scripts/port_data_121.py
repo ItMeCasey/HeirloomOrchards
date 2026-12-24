@@ -39,8 +39,8 @@ def main():
     shutil.rmtree(OUT, ignore_errors=True)
     for source in SOURCE.rglob('*.json'):
         name = source.relative_to(SOURCE)
-        # trades are code on this version, and the forge folder is another loader's
-        if 'villager_trade' in name.parts or 'forge' in name.parts:
+        # trades are code on this version
+        if 'villager_trade' in name.parts:
             continue
         data = json.loads(source.read_text(encoding='utf-8'))
         write(OUT / 'data' / name, recipe(data) if 'recipe' in name.parts else data)
