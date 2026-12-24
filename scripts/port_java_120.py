@@ -81,6 +81,21 @@ def convert(text):
     # network codecs are another class on this version
     text = re.sub(r'\n\s*public static final StreamCodec<[^;]*;', '', text)
     text = re.sub(r'import net\.minecraft\.network\.(codec\.\w+|RegistryFriendlyByteBuf|chat\.ComponentSerialization);\n|import io\.netty\.buffer\.ByteBuf;\n', '', text)
+    # this version's containers have no limit per item, and pipes take it without one: answer for the item last asked about
+    if 'class StationBlockEntity ' in text:
+        head = '    public boolean canPlaceItem(int slot, ItemStack stack) {\n'
+        assert head in text
+        text = text.replace(head, head + '        asked = stack;\n')
+        text = text.rstrip()[:-1] + '''
+    /** The item last asked about, for the limit below. */
+    private ItemStack asked = ItemStack.EMPTY;
+
+    @Override
+    public int getMaxStackSize() {
+        return asked.isEmpty() ? 64 : getMaxStackSize(asked);
+    }
+}
+'''
     return use(text)
 
 

@@ -487,21 +487,8 @@ public final class StationBlockEntity extends SyncedBlockEntity implements World
         return stack.getMaxStackSize();
     }
 
-    /** The item last asked about, for the limit below. */
-    private ItemStack asked = ItemStack.EMPTY;
-
-    /**
-     * Fabric's pipes on 1.21.1 ask whether an item may go in and then take the limit without the item, so this answers for the
-     * one just asked about. NeoForge and Forge ask with the item.
-     */
-    @Override
-    public int getMaxStackSize() {
-        return asked.isEmpty() ? 99 : getMaxStackSize(asked);
-    }
-
     @Override
     public boolean canPlaceItem(int slot, ItemStack stack) {
-        asked = stack;
         if (!(level instanceof ServerLevel server)) {
             return false;
         }
