@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
-Updated: 2026-12-23
-Summary: All twelve 26.x builds on NeoForge, Forge and Fabric pass the self test; viewers and scripting on Forge and Fabric, and 1.21.1 and 1.20.1, are still to do.
+Updated: 2026-12-24
+Summary: Every loader and version from 1.20.1 to 26.x is built and passes the self test; the new builds are not pushed, not seen on a real client and not released.
 Spend: none
 
 ## Design
@@ -57,6 +57,6 @@ Spend: none
 - [x] NeoForge 26.1.2, 26.2, 26.3 and 26.4 pass the self test (w:4)
 - [x] Forge 26.1.2, 26.2, 26.3 and 26.4 pass the self test on Barely Core 2026.12.28 (w:3)
 - [x] Fabric 26.1.2, 26.2, 26.3 and 26.4 pass the self test on Barely Core 2026.12.28 (w:3)
-- [ ] NeoForge, Forge and Fabric 1.21.1 (w:4)
-- [ ] Forge and Fabric 1.20.1 (w:4)
-- [ ] Recipe viewers, Jade, SMWTI, ModJS and KubeJS checked on every build (w:3)
+- [x] NeoForge, Forge and Fabric 1.21.1 (w:4)
+- [x] Forge and Fabric 1.20.1 (w:4)
+- [~] Recipe viewers, Jade, SMWTI, ModJS and KubeJS checked on every build (w:3)
