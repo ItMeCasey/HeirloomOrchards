@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "###",
+  "###",
+  " X "
+ ],
+ "key": {
+  "#": {
+   "item": "heirloomorchards:pomewood_planks"
+  },
+  "X": {
+   "item": "minecraft:stick"
+  }
+ },
+ "result": {
+  "id": "heirloomorchards:pomewood_sign",
+  "count": 3
+ }
+}

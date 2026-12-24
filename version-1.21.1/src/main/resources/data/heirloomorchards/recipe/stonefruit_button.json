@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "redstone",
+ "ingredients": [
+  {
+   "item": "heirloomorchards:stonefruit_planks"
+  }
+ ],
+ "result": {
+  "id": "heirloomorchards:stonefruit_button"
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:smoking",
+ "cookingtime": 100,
+ "experience": 0.1,
+ "ingredient": {
+  "item": "heirloomorchards:coffee_cherry"
+ },
+ "result": {
+  "id": "heirloomorchards:roasted_coffee_beans"
+ }
+}

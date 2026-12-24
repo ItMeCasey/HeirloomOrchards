@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "X X",
+  "###",
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "heirloomorchards:stripped_citrus_log"
+  },
+  "X": {
+   "item": "minecraft:chain"
+  }
+ },
+ "result": {
+  "id": "heirloomorchards:citrus_hanging_sign",
+  "count": 6
+ }
+}

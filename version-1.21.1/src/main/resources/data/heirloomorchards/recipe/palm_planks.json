@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  {
+   "tag": "heirloomorchards:palm_logs"
+  }
+ ],
+ "result": {
+  "id": "heirloomorchards:palm_planks",
+  "count": 4
+ }
+}

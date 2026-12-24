@@ -1,0 +1,9 @@
+{
+ "type": "heirloomorchards:drying",
+ "ingredient": {
+  "item": "heirloomorchards:fig"
+ },
+ "result": {
+  "id": "heirloomorchards:dried_fig"
+ }
+}

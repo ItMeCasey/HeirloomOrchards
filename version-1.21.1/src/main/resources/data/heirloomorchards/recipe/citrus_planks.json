@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  {
+   "tag": "heirloomorchards:citrus_logs"
+  }
+ ],
+ "result": {
+  "id": "heirloomorchards:citrus_planks",
+  "count": 4
+ }
+}

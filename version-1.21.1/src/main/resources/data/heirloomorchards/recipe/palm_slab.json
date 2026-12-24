@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "heirloomorchards:palm_planks"
+  }
+ },
+ "result": {
+  "id": "heirloomorchards:palm_slab",
+  "count": 6
+ }
+}

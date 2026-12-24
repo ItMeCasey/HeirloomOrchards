@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:chest"
+  },
+  {
+   "item": "heirloomorchards:tropical_boat"
+  }
+ ],
+ "result": {
+  "id": "heirloomorchards:tropical_chest_boat"
+ }
+}

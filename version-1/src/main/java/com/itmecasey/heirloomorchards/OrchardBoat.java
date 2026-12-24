@@ -1,0 +1,21 @@
+package com.itmecasey.heirloomorchards;
+
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.vehicle.Boat;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.Level;
+
+/** A boat of one of this mod's woods: it drops its own item and is drawn with its own wood. */
+public class OrchardBoat extends Boat {
+    public final String set;
+
+    public OrchardBoat(EntityType<? extends Boat> type, Level level, String set) {
+        super(type, level);
+        this.set = set;
+    }
+
+    @Override
+    public Item getDropItem() {
+        return Content.item(set + "_boat");
+    }
+}

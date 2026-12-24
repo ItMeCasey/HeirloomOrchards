@@ -1,0 +1,9 @@
+{
+ "type": "heirloomorchards:drying",
+ "ingredient": {
+  "item": "heirloomorchards:plum"
+ },
+ "result": {
+  "id": "heirloomorchards:prune"
+ }
+}

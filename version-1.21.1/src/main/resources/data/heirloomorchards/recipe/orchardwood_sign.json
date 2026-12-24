@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "###",
+  "###",
+  " X "
+ ],
+ "key": {
+  "#": {
+   "item": "heirloomorchards:orchardwood_planks"
+  },
+  "X": {
+   "item": "minecraft:stick"
+  }
+ },
+ "result": {
+  "id": "heirloomorchards:orchardwood_sign",
+  "count": 3
+ }
+}

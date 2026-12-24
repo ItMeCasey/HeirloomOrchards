@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  {
+   "tag": "heirloomorchards:cinnamon_logs"
+  }
+ ],
+ "result": {
+  "id": "heirloomorchards:cinnamon_planks",
+  "count": 4
+ }
+}

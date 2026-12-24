@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "heirloomorchards:nutwood_planks"
+  }
+ },
+ "result": {
+  "id": "heirloomorchards:nutwood_slab",
+  "count": 6
+ }
+}

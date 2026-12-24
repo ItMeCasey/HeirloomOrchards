@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "# #",
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "heirloomorchards:tropical_planks"
+  }
+ },
+ "result": {
+  "id": "heirloomorchards:tropical_boat"
+ }
+}

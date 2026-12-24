@@ -1,0 +1,286 @@
+{
+ "values": {
+  "heirloomorchards:apple_sapling": {
+   "chance": 0.3
+  },
+  "heirloomorchards:apple_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:apple_blossom_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:pear_sapling": {
+   "chance": 0.3
+  },
+  "heirloomorchards:pear_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:pear_blossom_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:plum_sapling": {
+   "chance": 0.3
+  },
+  "heirloomorchards:plum_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:plum_blossom_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:peach_sapling": {
+   "chance": 0.3
+  },
+  "heirloomorchards:peach_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:peach_blossom_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:apricot_sapling": {
+   "chance": 0.3
+  },
+  "heirloomorchards:apricot_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:apricot_blossom_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:cherry_sapling": {
+   "chance": 0.3
+  },
+  "heirloomorchards:cherry_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:cherry_blossom_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:orange_sapling": {
+   "chance": 0.3
+  },
+  "heirloomorchards:orange_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:orange_blossom_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:lemon_sapling": {
+   "chance": 0.3
+  },
+  "heirloomorchards:lemon_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:lemon_blossom_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:lime_sapling": {
+   "chance": 0.3
+  },
+  "heirloomorchards:lime_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:lime_blossom_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:grapefruit_sapling": {
+   "chance": 0.3
+  },
+  "heirloomorchards:grapefruit_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:grapefruit_blossom_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:fig_sapling": {
+   "chance": 0.3
+  },
+  "heirloomorchards:fig_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:fig_blossom_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:pomegranate_sapling": {
+   "chance": 0.3
+  },
+  "heirloomorchards:pomegranate_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:pomegranate_blossom_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:persimmon_sapling": {
+   "chance": 0.3
+  },
+  "heirloomorchards:persimmon_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:persimmon_blossom_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:mulberry_sapling": {
+   "chance": 0.3
+  },
+  "heirloomorchards:mulberry_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:mulberry_blossom_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:olive_sapling": {
+   "chance": 0.3
+  },
+  "heirloomorchards:olive_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:olive_blossom_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:avocado_sapling": {
+   "chance": 0.3
+  },
+  "heirloomorchards:avocado_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:avocado_blossom_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:mango_sapling": {
+   "chance": 0.3
+  },
+  "heirloomorchards:mango_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:mango_blossom_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:banana_sapling": {
+   "chance": 0.3
+  },
+  "heirloomorchards:coconut_sapling": {
+   "chance": 0.3
+  },
+  "heirloomorchards:coconut_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:coconut_blossom_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:date_sapling": {
+   "chance": 0.3
+  },
+  "heirloomorchards:date_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:date_blossom_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:walnut_sapling": {
+   "chance": 0.3
+  },
+  "heirloomorchards:walnut_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:walnut_blossom_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:almond_sapling": {
+   "chance": 0.3
+  },
+  "heirloomorchards:almond_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:almond_blossom_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:hazelnut_sapling": {
+   "chance": 0.3
+  },
+  "heirloomorchards:hazelnut_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:hazelnut_blossom_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:pecan_sapling": {
+   "chance": 0.3
+  },
+  "heirloomorchards:pecan_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:pecan_blossom_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:chestnut_sapling": {
+   "chance": 0.3
+  },
+  "heirloomorchards:chestnut_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:chestnut_blossom_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:pistachio_sapling": {
+   "chance": 0.3
+  },
+  "heirloomorchards:pistachio_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:pistachio_blossom_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:cacao_sapling": {
+   "chance": 0.3
+  },
+  "heirloomorchards:cacao_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:cacao_blossom_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:coffee_sapling": {
+   "chance": 0.3
+  },
+  "heirloomorchards:coffee_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:coffee_blossom_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:cinnamon_sapling": {
+   "chance": 0.3
+  },
+  "heirloomorchards:cinnamon_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:cinnamon_blossom_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:maple_sapling": {
+   "chance": 0.3
+  },
+  "heirloomorchards:maple_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:maple_blossom_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:rubber_sapling": {
+   "chance": 0.3
+  },
+  "heirloomorchards:rubber_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:rubber_blossom_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:carob_sapling": {
+   "chance": 0.3
+  },
+  "heirloomorchards:carob_leaves": {
+   "chance": 0.3
+  },
+  "heirloomorchards:carob_blossom_leaves": {
+   "chance": 0.3
+  }
+ }
+}

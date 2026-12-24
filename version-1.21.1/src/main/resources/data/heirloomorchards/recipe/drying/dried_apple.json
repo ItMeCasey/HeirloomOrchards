@@ -1,0 +1,9 @@
+{
+ "type": "heirloomorchards:drying",
+ "ingredient": {
+  "tag": "heirloomorchards:apples"
+ },
+ "result": {
+  "id": "heirloomorchards:dried_apple"
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "#  ",
+  "## ",
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "heirloomorchards:tropical_planks"
+  }
+ },
+ "result": {
+  "id": "heirloomorchards:tropical_stairs",
+  "count": 4
+ }
+}

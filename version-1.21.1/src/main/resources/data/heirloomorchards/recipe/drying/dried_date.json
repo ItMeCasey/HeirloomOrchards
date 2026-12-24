@@ -1,0 +1,9 @@
+{
+ "type": "heirloomorchards:drying",
+ "ingredient": {
+  "item": "heirloomorchards:date"
+ },
+ "result": {
+  "id": "heirloomorchards:dried_date"
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "type": "heirloomorchards:wild_tree",
+ "config": {
+  "species": [
+   "apple",
+   "pear",
+   "plum",
+   "cherry",
+   "peach",
+   "apricot",
+   "walnut",
+   "hazelnut",
+   "chestnut",
+   "maple",
+   "mulberry",
+   "persimmon",
+   "pecan"
+  ],
+  "ancient": false
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "##",
+  "##",
+  "##"
+ ],
+ "key": {
+  "#": {
+   "item": "heirloomorchards:nutwood_planks"
+  }
+ },
+ "result": {
+  "id": "heirloomorchards:nutwood_door",
+  "count": 3
+ }
+}

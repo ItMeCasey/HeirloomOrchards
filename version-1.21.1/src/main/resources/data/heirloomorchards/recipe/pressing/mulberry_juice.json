@@ -1,0 +1,13 @@
+{
+ "type": "heirloomorchards:pressing",
+ "ingredient": {
+  "item": "heirloomorchards:mulberry"
+ },
+ "count": 2,
+ "container": {
+  "item": "minecraft:glass_bottle"
+ },
+ "result": {
+  "id": "heirloomorchards:mulberry_juice"
+ }
+}

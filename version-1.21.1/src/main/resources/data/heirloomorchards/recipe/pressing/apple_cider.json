@@ -1,0 +1,13 @@
+{
+ "type": "heirloomorchards:pressing",
+ "ingredient": {
+  "tag": "heirloomorchards:apples"
+ },
+ "count": 4,
+ "container": {
+  "item": "heirloomorchards:empty_apple_cider"
+ },
+ "result": {
+  "id": "heirloomorchards:apple_cider"
+ }
+}
