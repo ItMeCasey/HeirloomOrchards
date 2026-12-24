@@ -93,7 +93,7 @@ public final class OrchardSaplingBlock extends SaplingBase implements Bonemeal, 
     @Override
     public void setPlacedBy(Level level, BlockPos pos, BlockState state, LivingEntity by, ItemStack stack) {
         if (level.getBlockEntity(pos) instanceof TreeBlockEntity entity) {
-            entity.set(stack.getOrDefault(OrchardContent.TRAITS.get(), Traits.WILD), pos.asLong());
+            entity.set(ItemData.traits(stack), pos.asLong());
         }
     }
 

@@ -6,12 +6,10 @@ import io.netty.buffer.ByteBuf;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.ItemLore;
 
 /** Which fruit a cutting carries: the name after {@code hanging_}. Its traits ride beside it in {@link Traits}. */
 public record Graft(String fruit) {
@@ -22,13 +20,13 @@ public record Graft(String fruit) {
     /** A cutting of this fruit with these traits, naming both on the item. */
     static ItemStack cutting(Species.Fruit fruit, Traits traits) {
         ItemStack stack = new ItemStack(Content.item("graft_cutting"));
-        stack.set(OrchardContent.GRAFT.get(), new Graft(fruit.block()));
-        stack.set(OrchardContent.TRAITS.get(), traits);
+        ItemData.graft(stack, new Graft(fruit.block()));
+        ItemData.traits(stack, traits);
         List<Component> lines = new ArrayList<>();
         lines.add(Component.translatable(Content.item(fruit.item()).getDescriptionId())
                 .withStyle(style -> style.withItalic(false).withColor(ChatFormatting.WHITE)));
         lines.addAll(traits.lines());
-        stack.set(DataComponents.LORE, new ItemLore(lines));
+        ItemData.lore(stack, lines);
         return stack;
     }
 }

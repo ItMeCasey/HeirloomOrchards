@@ -8,7 +8,6 @@ import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -17,7 +16,6 @@ import net.minecraft.world.Container;
 import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -567,12 +565,12 @@ public final class StationBlockEntity extends SyncedBlockEntity implements World
         int stars = 0;
         for (ItemStack stack : from) {
             count += stack.getCount();
-            stars += stack.getOrDefault(OrchardContent.FLAVOR.get(), 1) * stack.getCount();
+            stars += ItemData.flavor(stack) * stack.getCount();
         }
         int flavor = count == 0 ? 1 : (int) Math.round(stars / (double) count);
         if (flavor > 1) {
-            result.set(OrchardContent.FLAVOR.get(), flavor);
-            result.set(DataComponents.LORE, new ItemLore(List.of(Traits.line("flavor", flavor))));
+            ItemData.flavor(result, flavor);
+            ItemData.lore(result, List.of(Traits.line("flavor", flavor)));
         }
         return result;
     }

@@ -5,13 +5,11 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.netty.buffer.ByteBuf;
 import java.util.List;
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.ItemLore;
 
 /** A tree's four traits, 1 to 5 stars, and the fruit variety a seeded sapling keeps (-1: any). */
 public record Traits(int yield, int speed, int flavor, int hardiness, int variety) {
@@ -60,8 +58,8 @@ public record Traits(int yield, int speed, int flavor, int hardiness, int variet
     /** Marks a sapling with these traits. A one star sapling of no set variety stays plain, so wild ones stack. */
     public ItemStack sapling(ItemStack stack) {
         if (!plain()) {
-            stack.set(OrchardContent.TRAITS.get(), this);
-            stack.set(DataComponents.LORE, new ItemLore(lines()));
+            ItemData.traits(stack, this);
+            ItemData.lore(stack, lines());
         }
         return stack;
     }
@@ -69,8 +67,8 @@ public record Traits(int yield, int speed, int flavor, int hardiness, int variet
     /** Marks fruit with its flavor stars, which cooking counts as the ingredient's grade. */
     public ItemStack fruit(ItemStack stack) {
         if (flavor > 1) {
-            stack.set(OrchardContent.FLAVOR.get(), flavor);
-            stack.set(DataComponents.LORE, new ItemLore(List.of(line("flavor", flavor))));
+            ItemData.flavor(stack, flavor);
+            ItemData.lore(stack, List.of(line("flavor", flavor)));
         }
         return stack;
     }

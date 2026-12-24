@@ -166,7 +166,7 @@ public final class FruitBlock extends Block implements Bonemeal, EntityBlock {
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
             InteractionHand hand, BlockHitResult hit) {
         boolean knife = stack.is(Content.item("grafting_knife"));
-        Graft graft = stack.get(OrchardContent.GRAFT.get());
+        Graft graft = ItemData.graft(stack);
         if (plant() || !knife && graft == null) {
             return super.useItemOn(stack, state, level, pos, player, hand, hit);
         }
@@ -174,7 +174,7 @@ public final class FruitBlock extends Block implements Bonemeal, EntityBlock {
             if (knife) {
                 popResource(server, pos, cutting(server, pos));
                 server.playSound(null, pos, Sounds.TAKE_CUTTING.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
-            } else if (graft(server, pos, graft, stack.getOrDefault(OrchardContent.TRAITS.get(), Traits.WILD))) {
+            } else if (graft(server, pos, graft, ItemData.traits(stack))) {
                 stack.consume(1, player);
                 server.playSound(null, pos, Sounds.GRAFT_BRANCH.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
             } else {
