@@ -94,6 +94,12 @@ final class Later {
 
     private static BlockPos soil(ServerLevel level, int x, int z) {
         BlockPos pos = new BlockPos(x, Y, z);
+        // a tree left standing by an earlier run of this test would block the new one
+        for (BlockPos each : BlockPos.betweenClosed(pos.offset(-9, 0, -9), pos.offset(9, 30, 9))) {
+            if (!level.getBlockState(each).isAir()) {
+                level.setBlock(each, Blocks.AIR.defaultBlockState(), 2 | 16);
+            }
+        }
         level.setBlockAndUpdate(pos.below(), Blocks.DIRT.defaultBlockState());
         return pos;
     }

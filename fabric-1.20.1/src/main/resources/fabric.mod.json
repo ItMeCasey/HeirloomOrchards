@@ -36,6 +36,9 @@
     ],
     "jade": [
       "com.itmecasey.heirloomorchards.compat.jade.OrchardJadePlugin"
+    ],
+    "preLaunch": [
+      "com.itmecasey.heirloomorchards.fabric.EarlyScripts"
     ]
   },
   "depends": {

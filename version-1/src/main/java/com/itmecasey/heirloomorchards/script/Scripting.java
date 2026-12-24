@@ -1,11 +1,9 @@
 package com.itmecasey.heirloomorchards.script;
 
 import com.itmecasey.barelycore.api.compat.BarelyCoreMods;
-import java.io.IOException;
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Method;
 import java.lang.reflect.Proxy;
-import java.nio.file.Files;
 import java.nio.file.Path;
 
 /**
@@ -17,12 +15,6 @@ public final class Scripting {
     /** The object KubeJS scripts load. */
     public static final OrchardApi API = new OrchardApi("kubejs");
     private static final OrchardApi MODJS = new OrchardApi("modjs");
-
-    private static final String KUBE = "// Written by Heirloom Orchards. An existing file is never overwritten.\n"
-            + "global.HeirloomOrchards = Java.loadClass('com.itmecasey.heirloomorchards.script.Scripting').API\n";
-    private static final String KUBE_RELOAD = "// priority: 1000000\n"
-            + "// Written by Heirloom Orchards. Runs before other server scripts so a reload does not add listeners twice.\n"
-            + "global.HeirloomOrchards.reload()\n";
 
     private Scripting() {
     }
@@ -74,19 +66,6 @@ public final class Scripting {
     }
 
     public static void writeKubeHelper(Path gameDir) {
-        Path scripts = gameDir.resolve("kubejs");
-        write(scripts.resolve("startup_scripts").resolve("heirloomorchards.js"), KUBE);
-        write(scripts.resolve("server_scripts").resolve("heirloomorchards.js"), KUBE_RELOAD);
-    }
-
-    private static void write(Path file, String script) {
-        try {
-            if (!Files.exists(file)) {
-                Files.createDirectories(file.getParent());
-                Files.writeString(file, script);
-            }
-        } catch (IOException e) {
-            System.out.println("[heirloomorchards] could not write the KubeJS helper script: " + e);
-        }
+        KubeHelpers.write(gameDir);
     }
 }
