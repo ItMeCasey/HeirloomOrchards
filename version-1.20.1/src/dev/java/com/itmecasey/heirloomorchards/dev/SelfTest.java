@@ -267,6 +267,8 @@ public final class SelfTest {
         check("traits survive saving", ((TreeBlockEntity) BlockEntity.loadStatic(at, level.getBlockState(at),
                 entity.saveWithFullMetadata())).traits().equals(best));
         config("seedChance", 1.0);
+        // the two crowns can be more than the default range apart, depending on where their fruit grew
+        config("pollinationRange", 16);
         FruitBlock block = (FruitBlock) level.getBlockState(at).getBlock();
         boolean stars = true;
         boolean crossed = false;
@@ -278,6 +280,7 @@ public final class SelfTest {
         }
         check("picking gives flavor stars and a seeded sapling", stars);
         check("a partner tree of the family crosses the seed", crossed);
+        config("pollinationRange", 8);
         config("seedChance", null);
         config("fruitMin", null);
         config("fruitMax", null);
