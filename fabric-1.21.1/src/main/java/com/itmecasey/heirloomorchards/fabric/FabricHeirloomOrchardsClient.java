@@ -7,6 +7,7 @@ import net.fabricmc.api.ClientModInitializer;
 public final class FabricHeirloomOrchardsClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
+        SeeThrough.register();
         OrchardClient.init();
     }
 }

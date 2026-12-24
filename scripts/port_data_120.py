@@ -63,3 +63,7 @@ def main():
 
 if __name__ == '__main__':
     main()
+    import port_models_1x
+    port_models_1x.main()
+    import see_through
+    see_through.main()

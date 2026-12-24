@@ -164,3 +164,6 @@ var generateModMetadata = tasks.register('generateModMetadata', ProcessResources
 sourceSets.main.resources.srcDir generateModMetadata
 
 tasks.withType(JavaCompile).configureEach { options.compilerArgs << '-Xmaxerrs' << '3000' }
+
+// the 1.x sign models replace the shared ones: the version's folder is listed first
+tasks.named('processResources') { duplicatesStrategy = DuplicatesStrategy.EXCLUDE }

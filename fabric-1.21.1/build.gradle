@@ -154,3 +154,6 @@ tasks.withType(JavaCompile).configureEach { options.compilerArgs << '-Xmaxerrs' 
 tasks.withType(JavaExec).configureEach {
     javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
 }
+
+// the 1.x sign models replace the shared ones: the version's folder is listed first
+tasks.named('processResources') { duplicatesStrategy = DuplicatesStrategy.EXCLUDE }
