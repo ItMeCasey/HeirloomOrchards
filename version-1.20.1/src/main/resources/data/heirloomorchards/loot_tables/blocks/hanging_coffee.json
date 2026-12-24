@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "heirloomorchards:coffee_cherry"
+    }
+   ],
+   "conditions": [
+    {
+     "condition": "minecraft:block_state_property",
+     "block": "heirloomorchards:hanging_coffee",
+     "properties": {
+      "stage": "3"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "redstone",
+ "ingredients": [
+  {
+   "item": "heirloomorchards:pomewood_planks"
+  }
+ ],
+ "result": {
+  "item": "heirloomorchards:pomewood_button"
+ }
+}

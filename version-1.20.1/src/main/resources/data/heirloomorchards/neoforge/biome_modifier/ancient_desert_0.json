@@ -1,0 +1,6 @@
+{
+ "type": "neoforge:add_features",
+ "biomes": "#forge:is_desert",
+ "features": "heirloomorchards:ancient_desert",
+ "step": "vegetal_decoration"
+}

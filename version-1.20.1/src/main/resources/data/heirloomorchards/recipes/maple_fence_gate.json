@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "X#X",
+  "X#X"
+ ],
+ "key": {
+  "#": {
+   "item": "heirloomorchards:maple_planks"
+  },
+  "X": {
+   "item": "minecraft:stick"
+  }
+ },
+ "result": {
+  "item": "heirloomorchards:maple_fence_gate"
+ }
+}

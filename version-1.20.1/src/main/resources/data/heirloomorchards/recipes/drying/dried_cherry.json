@@ -1,0 +1,9 @@
+{
+ "type": "heirloomorchards:drying",
+ "ingredient": {
+  "tag": "heirloomorchards:cherries"
+ },
+ "result": {
+  "id": "heirloomorchards:dried_cherry"
+ }
+}

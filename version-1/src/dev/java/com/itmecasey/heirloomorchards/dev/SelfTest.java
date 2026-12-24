@@ -3,6 +3,7 @@ package com.itmecasey.heirloomorchards.dev;
 import com.itmecasey.barelycore.api.config.BarelyCoreConfigs;
 import com.itmecasey.barelycore.api.config.ConfigEntry;
 import com.itmecasey.barelycore.api.event.BarelyCoreEvents;
+import com.itmecasey.heirloomorchards.ItemData;
 import com.itmecasey.heirloomorchards.ModInfo;
 import com.itmecasey.heirloomorchards.StationBlockEntity;
 import com.itmecasey.heirloomorchards.Content;
@@ -54,13 +55,19 @@ public final class SelfTest {
     private static int sizes;
     private static final BlockPos TIMED = new BlockPos(0, Y, -48);
 
+    private static int waited;
+
     private SelfTest() {
     }
 
     public static void install() {
-        BarelyCoreEvents.serverStarted(server -> guard(server, () -> start(server)));
         BarelyCoreEvents.serverTick(server -> {
-            if (started >= 0) {
+            // a new world writes its config file, and the loader's reload of it would undo settings the checks change
+            if (waited < 100) {
+                if (++waited == 100) {
+                    guard(server, () -> start(server));
+                }
+            } else if (started >= 0) {
                 guard(server, () -> watch(server));
             }
         });
@@ -91,7 +98,22 @@ public final class SelfTest {
         return BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath(ModInfo.ID, path));
     }
 
+    private static final java.util.Map<String, Object> FILE = new java.util.HashMap<>();
+
     static void config(String name, Object value) {
+        // in memory where a setting has its own field: writing the file over and over races the loader's reload of it
+        try {
+            java.lang.reflect.Field field = com.itmecasey.heirloomorchards.Settings.class.getField(name);
+            if (field.getType() == java.util.function.Supplier.class) {
+                FILE.putIfAbsent(name, field.get(null));
+                field.set(null, value == null ? FILE.get(name) : (java.util.function.Supplier<Object>) () -> value);
+                return;
+            }
+        } catch (NoSuchFieldException e) {
+            // set through the config below
+        } catch (IllegalAccessException e) {
+            throw new IllegalStateException(e);
+        }
         for (ConfigEntry entry : BarelyCoreConfigs.entries(ModInfo.ID)) {
             if (entry.name().endsWith(name)) {
                 if (value == null) {
@@ -250,8 +272,8 @@ public final class SelfTest {
         boolean crossed = false;
         for (int i = 0; i < 100; i++) {
             List<ItemStack> picked = block.harvest(level, at);
-            stars &= picked.size() == 2 && picked.getFirst().getOrDefault(OrchardContent.FLAVOR.get(), 1) == 5;
-            Traits seed = picked.get(1).getOrDefault(OrchardContent.TRAITS.get(), Traits.WILD);
+            stars &= picked.size() == 2 && ItemData.flavor(picked.getFirst()) == 5;
+            Traits seed = ItemData.traits(picked.get(1));
             crossed |= seed.speed() < 5;
         }
         check("picking gives flavor stars and a seeded sapling", stars);
@@ -266,15 +288,14 @@ public final class SelfTest {
         level.setBlockAndUpdate(planted, state);
         state.getBlock().setPlacedBy(level, planted, state, null, sapling);
         List<ItemStack> back = Block.getDrops(state, level, planted, level.getBlockEntity(planted), null, net.minecraft.world.item.ItemStack.EMPTY);
-        check("a planted sapling keeps its stars", back.size() == 1 && best.equals(back.getFirst().get(OrchardContent.TRAITS.get())));
+        check("a planted sapling keeps its stars", back.size() == 1 && best.equals(ItemData.traits(back.getFirst())));
     }
 
     private static void varieties(ServerLevel level) {
         Traits crab = new Traits(1, 1, 1, 1, 4);
         ItemStack sapling = crab.sapling(new ItemStack(Content.item("apple_sapling")));
-        check("a one star sapling keeps its fruit variety", crab.equals(sapling.get(OrchardContent.TRAITS.get())));
-        check("a wild sapling stays plain", !Traits.WILD.sapling(new ItemStack(Content.item("apple_sapling")))
-                .has(OrchardContent.TRAITS.get()));
+        check("a one star sapling keeps its fruit variety", crab.equals(ItemData.traits(sapling)));
+        check("a wild sapling stays plain", Traits.WILD.equals(ItemData.traits(Traits.WILD.sapling(new ItemStack(Content.item("apple_sapling"))))));
         BlockState state = block("apple_sapling").defaultBlockState();
         for (String palm : new String[] {"coconut", "date", "apple"}) {
             BlockPos pos = new BlockPos(80, Y, 80);
@@ -321,8 +342,8 @@ public final class SelfTest {
         check("a fourth kind does not", !graft(level, fruit.get(2), "sweet_cherry", fine));
         BlockState grafted = level.getBlockState(fruit.get(0));
         ItemStack cutting = ((FruitBlock) grafted.getBlock()).cutting(level, fruit.get(0));
-        check("a cutting carries the grafted fruit and its stars", cutting.get(OrchardContent.GRAFT.get()).fruit().equals("peach")
-                && fine.equals(cutting.get(OrchardContent.TRAITS.get())) && level.getBlockTicks().hasScheduledTick(fruit.get(0), grafted.getBlock()));
+        check("a cutting carries the grafted fruit and its stars", ItemData.graft(cutting).fruit().equals("peach")
+                && fine.equals(ItemData.traits(cutting)) && level.getBlockTicks().hasScheduledTick(fruit.get(0), grafted.getBlock()));
 
         BlockPos log = new BlockPos(64, Y, 80);
         level.setBlockAndUpdate(log, block("maple_log").defaultBlockState());

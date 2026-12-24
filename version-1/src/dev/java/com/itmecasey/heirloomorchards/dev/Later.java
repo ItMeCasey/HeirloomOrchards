@@ -82,6 +82,8 @@ final class Later {
 
     /** Sets a fixed number of fruit and no chance extras, so counts can be told apart. */
     private static void plain(boolean fixed) {
+        // the world's biome at the test spot would otherwise decide how many fruit hang
+        config("climateMatters", fixed ? false : null);
         for (String name : new String[] {"fruitMin", "fruitMax"}) {
             config(name, fixed ? 8 : null);
         }
@@ -135,7 +137,7 @@ final class Later {
         config("primeBonusChance", 0.0);
         entity.grown(now - 70 * 24000, 0);
         check("an old tree's fruit has more flavor", entity.age(level) == 1
-                && kind.harvest(level, at).getFirst().getOrDefault(OrchardContent.FLAVOR.get(), 1) == 2);
+                && kind.harvest(level, at).getFirst().getCount() > 0 && com.itmecasey.heirloomorchards.ItemData.flavor(kind.harvest(level, at).getFirst()) == 2);
         config("pruneBonusChance", 1.0);
         entity.grown(now - 20 * 24000, 0);
         check("an unpruned tree gives one", kind.harvest(level, at).getFirst().getCount() == 1);
@@ -170,12 +172,12 @@ final class Later {
         config("dryMinutes", 0.01);
         StationBlockEntity press = station(level, PRESS, "fruit_press");
         ItemStack pears = new ItemStack(Content.item("pear"), 3);
-        pears.set(OrchardContent.FLAVOR.get(), 4);
+        com.itmecasey.heirloomorchards.ItemData.flavor(pears, 4);
         check("the press takes fruit", press.put(level, null, pears) && pears.isEmpty()
                 && level.getBlockState(PRESS).getValue(StationBlock.STAGE) == 1);
         ItemStack bottle = new ItemStack(Items.GLASS_BOTTLE, 2);
         check("a bottle starts pressing juice with the fruit's stars", press.put(level, null, bottle) && bottle.getCount() == 1
-                && press.making().is(Content.item("pear_juice")) && press.making().getOrDefault(OrchardContent.FLAVOR.get(), 1) == 4
+                && press.making().is(Content.item("pear_juice")) && com.itmecasey.heirloomorchards.ItemData.flavor(press.making()) == 4
                 && level.getBlockState(PRESS).getValue(StationBlock.STAGE) == 2);
         check("a busy press takes nothing", !press.put(level, null, new ItemStack(Content.item("pear"))));
         StationBlockEntity rack = station(level, RACK, "drying_rack");

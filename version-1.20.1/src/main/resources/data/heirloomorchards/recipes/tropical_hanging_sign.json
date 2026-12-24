@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "X X",
+  "###",
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "heirloomorchards:stripped_tropical_log"
+  },
+  "X": {
+   "item": "minecraft:chain"
+  }
+ },
+ "result": {
+  "count": 6,
+  "item": "heirloomorchards:tropical_hanging_sign"
+ }
+}

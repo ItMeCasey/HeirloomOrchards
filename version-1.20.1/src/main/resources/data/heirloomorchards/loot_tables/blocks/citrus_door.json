@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "heirloomorchards:citrus_door",
+     "conditions": [
+      {
+       "condition": "minecraft:block_state_property",
+       "block": "heirloomorchards:citrus_door",
+       "properties": {
+        "half": "lower"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

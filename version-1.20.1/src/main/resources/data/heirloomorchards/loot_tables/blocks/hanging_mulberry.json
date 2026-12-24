@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "heirloomorchards:mulberry"
+    }
+   ],
+   "conditions": [
+    {
+     "condition": "minecraft:block_state_property",
+     "block": "heirloomorchards:hanging_mulberry",
+     "properties": {
+      "stage": "3"
+     }
+    }
+   ]
+  }
+ ]
+}

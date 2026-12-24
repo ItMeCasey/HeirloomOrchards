@@ -1,0 +1,28 @@
+package com.itmecasey.heirloomorchards;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
+
+/** Which fruit a cutting carries: the name after {@code hanging_}. Its traits ride beside it in {@link Traits}. */
+public record Graft(String fruit) {
+    public static final Codec<Graft> CODEC = RecordCodecBuilder.create(i -> i.group(Codec.STRING.fieldOf("fruit").forGetter(Graft::fruit))
+            .apply(i, Graft::new));
+
+    /** A cutting of this fruit with these traits, naming both on the item. */
+    static ItemStack cutting(Species.Fruit fruit, Traits traits) {
+        ItemStack stack = new ItemStack(Content.item("graft_cutting"));
+        ItemData.graft(stack, new Graft(fruit.block()));
+        ItemData.traits(stack, traits);
+        List<Component> lines = new ArrayList<>();
+        lines.add(Component.translatable(Content.item(fruit.item()).getDescriptionId())
+                .withStyle(style -> style.withItalic(false).withColor(ChatFormatting.WHITE)));
+        lines.addAll(traits.lines());
+        ItemData.lore(stack, lines);
+        return stack;
+    }
+}

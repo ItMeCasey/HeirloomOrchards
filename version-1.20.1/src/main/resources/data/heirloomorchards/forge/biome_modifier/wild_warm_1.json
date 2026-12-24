@@ -1,0 +1,6 @@
+{
+ "type": "forge:add_features",
+ "biomes": "#minecraft:is_badlands",
+ "features": "heirloomorchards:wild_warm",
+ "step": "vegetal_decoration"
+}

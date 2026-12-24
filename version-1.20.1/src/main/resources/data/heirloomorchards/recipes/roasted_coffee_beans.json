@@ -1,0 +1,9 @@
+{
+ "type": "minecraft:smelting",
+ "cookingtime": 200,
+ "experience": 0.1,
+ "ingredient": {
+  "item": "heirloomorchards:coffee_cherry"
+ },
+ "result": "heirloomorchards:roasted_coffee_beans"
+}

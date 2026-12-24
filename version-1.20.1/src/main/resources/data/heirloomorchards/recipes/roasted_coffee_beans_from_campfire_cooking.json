@@ -1,0 +1,9 @@
+{
+ "type": "minecraft:campfire_cooking",
+ "cookingtime": 600,
+ "experience": 0.1,
+ "ingredient": {
+  "item": "heirloomorchards:coffee_cherry"
+ },
+ "result": "heirloomorchards:roasted_coffee_beans"
+}

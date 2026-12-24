@@ -1,0 +1,13 @@
+{
+ "type": "heirloomorchards:pressing",
+ "ingredient": {
+  "item": "heirloomorchards:lime"
+ },
+ "count": 2,
+ "container": {
+  "item": "minecraft:glass_bottle"
+ },
+ "result": {
+  "id": "heirloomorchards:lime_juice"
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "X X",
+  "###",
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "heirloomorchards:stripped_maple_log"
+  },
+  "X": {
+   "item": "minecraft:chain"
+  }
+ },
+ "result": {
+  "count": 6,
+  "item": "heirloomorchards:maple_hanging_sign"
+ }
+}

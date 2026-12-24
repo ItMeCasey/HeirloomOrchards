@@ -1,0 +1,9 @@
+{
+ "type": "heirloomorchards:drying",
+ "ingredient": {
+  "item": "heirloomorchards:persimmon"
+ },
+ "result": {
+  "id": "heirloomorchards:dried_persimmon"
+ }
+}

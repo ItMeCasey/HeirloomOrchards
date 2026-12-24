@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "heirloomorchards:stonefruit_door",
+     "conditions": [
+      {
+       "condition": "minecraft:block_state_property",
+       "block": "heirloomorchards:stonefruit_door",
+       "properties": {
+        "half": "lower"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

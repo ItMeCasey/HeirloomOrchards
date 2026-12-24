@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "heirloomorchards:chestnut_burr"
+  },
+  {
+   "item": "heirloomorchards:nut_cracker"
+  }
+ ],
+ "result": {
+  "item": "heirloomorchards:shelled_chestnut"
+ }
+}

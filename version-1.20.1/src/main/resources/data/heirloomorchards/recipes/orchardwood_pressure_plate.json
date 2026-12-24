@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "##"
+ ],
+ "key": {
+  "#": {
+   "item": "heirloomorchards:orchardwood_planks"
+  }
+ },
+ "result": {
+  "item": "heirloomorchards:orchardwood_pressure_plate"
+ }
+}

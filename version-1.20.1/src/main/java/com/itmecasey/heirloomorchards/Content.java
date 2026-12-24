@@ -1,0 +1,210 @@
+package com.itmecasey.heirloomorchards;
+
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import com.itmecasey.barelycore.api.flora.BarelyCoreFlora;
+import com.itmecasey.barelycore.api.registration.BarelyCoreRegistrations;
+import com.itmecasey.barelycore.api.registration.BarelyCoreTabs;
+import com.itmecasey.heirloomorchards.ModInfo;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.Reader;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Function;
+import java.util.function.Supplier;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.HangingSignItem;
+import net.minecraft.world.item.SignItem;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ButtonBlock;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.FenceBlock;
+import net.minecraft.world.level.block.FenceGateBlock;
+import net.minecraft.world.level.block.PressurePlateBlock;
+import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.TrapDoorBlock;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.WoodType;
+
+/** Registers everything listed in {@code content.json}, which scripts/gen_assets.py writes from the art. Saplings and fruit grow; the rest is looks. */
+public final class Content {
+    public static final List<Supplier<Block>> BLOCKS = new ArrayList<>();
+    public static final List<Supplier<Item>> ITEMS = new ArrayList<>();
+
+    private Content() {
+    }
+
+    public static void register() {
+        JsonObject content = read();
+        // items with a block id that is not their own (signs on walls) are placed by the standing sign's item
+        for (JsonElement element : content.getAsJsonArray("blocks")) {
+            JsonObject entry = element.getAsJsonObject();
+            String id = entry.get("id").getAsString();
+            String type = entry.get("type").getAsString();
+            int stages = entry.has("stages") ? entry.get("stages").getAsInt() : 1;
+            Supplier<Block> block = BarelyCoreRegistrations.register(ModInfo.ID, Registries.BLOCK, id,
+                    name -> create(id, type, stages, BlockBehaviour.Properties.of()));
+            BLOCKS.add(block);
+            if (type.endsWith("sign")) {
+                Woods.remember(type, block);
+            }
+        }
+        Woods.boats();
+        for (JsonElement element : content.getAsJsonArray("items")) {
+            String id = element.getAsString();
+            item(id, properties -> plain(id, properties));
+        }
+        for (JsonElement element : content.getAsJsonArray("blocks")) {
+            JsonObject entry = element.getAsJsonObject();
+            String id = entry.get("id").getAsString();
+            String type = entry.get("type").getAsString();
+            if (!entry.get("item").getAsBoolean()) {
+                continue;
+            }
+            item(id, properties -> {
+                Block block = Growth.block(id);
+                properties = Game.wooden(type, properties);
+                return switch (type) {
+                    case "sign" -> new SignItem(properties.stacksTo(16), block, Growth.block(id.replace("_sign", "_wall_sign")));
+                    case "hanging_sign" -> new HangingSignItem(block,
+                            Growth.block(id.replace("_hanging_sign", "_wall_hanging_sign")), properties.stacksTo(16));
+                    default -> new BlockItem(block, properties);
+                };
+            });
+        }
+        // ahead of the stripping, which would end the click before the bark listener heard it
+        CinnamonBark.register();
+        // an axe strips every log, as it does vanilla ones
+        for (JsonElement element : content.getAsJsonArray("blocks")) {
+            String id = element.getAsJsonObject().get("id").getAsString();
+            if (id.endsWith("_log") && !id.startsWith("stripped_")) {
+                String stripped = "stripped_" + id.replace("ancient_", "");
+                BarelyCoreFlora.strippable(() -> Growth.block(id), () -> Growth.block(stripped));
+            }
+        }
+        BarelyCoreTabs.register(ModInfo.ID, "main", Component.translatable("itemGroup." + ModInfo.ID),
+                () -> item("grafting_knife"), output -> ITEMS.forEach(item -> output.accept(item.get())));
+        for (JsonElement element : content.getAsJsonArray("blocks")) {
+            JsonObject entry = element.getAsJsonObject();
+            String id = entry.get("id").getAsString();
+            switch (entry.get("type").getAsString()) {
+                case "leaves" -> {
+                    BarelyCoreFlora.flammable(() -> Growth.block(id), 30, 60);
+                    BarelyCoreFlora.compostable(() -> Growth.block(id), 0.3F);
+                }
+                case "sapling" -> BarelyCoreFlora.compostable(() -> Growth.block(id), 0.3F);
+                case "pillar" -> BarelyCoreFlora.flammable(() -> Growth.block(id), 5, 5);
+                case "cube", "stairs", "slab", "fence", "fence_gate" -> BarelyCoreFlora.flammable(() -> Growth.block(id), 5, 20);
+                default -> {
+                }
+            }
+        }
+    }
+
+    private static Item plain(String id, Item.Properties properties) {
+        Foods.Food food = Foods.of(id);
+        if (food != null) {
+            // Food.saturation is what a meal gives; this version's builder takes it per hunger point, doubled
+            FoodProperties.Builder how = new FoodProperties.Builder().nutrition(food.nutrition())
+                    .saturationMod(food.saturation() / (food.nutrition() * 2.0F));
+            if (food.drink()) {
+                how.alwaysEat();
+                properties = properties.craftRemainder(item(food.empty())).stacksTo(16);
+            }
+            return new FoodItem(food, properties.food(how.build()));
+        }
+        for (String set : Woods.SETS) {
+            if (id.equals(set + "_boat")) {
+                return new OrchardBoatItem(Woods.BOATS.get(set), properties.stacksTo(1));
+            }
+            if (id.equals(set + "_chest_boat")) {
+                return new OrchardBoatItem(Woods.CHEST_BOATS.get(set), properties.stacksTo(1));
+            }
+        }
+        return switch (id) {
+            case "nut_cracker" -> new ToolItem(properties.stacksTo(1));
+            case "grafting_knife" -> new Item(properties.stacksTo(1));
+            case "pruning_shears" -> new Item(properties.durability(238));
+            case "maple_sap_bucket" -> new Item(properties.craftRemainder(Items.BUCKET).stacksTo(1));
+            case "almond_oil", "avocado_oil", "hazelnut_oil", "walnut_oil", "olive_oil" ->
+                    new Item(properties.craftRemainder(item("empty_olive_oil")));
+            case "coconut_oil" -> new Item(properties.craftRemainder(item("empty_coconut_oil")));
+            default -> new Item(properties);
+        };
+    }
+
+    private static void item(String id, Function<Item.Properties, Item> factory) {
+        ITEMS.add(BarelyCoreRegistrations.register(ModInfo.ID, Registries.ITEM, id,
+                name -> factory.apply(new Item.Properties())));
+    }
+
+    private static Block create(String id, String type, int stages, BlockBehaviour.Properties base) {
+        BlockBehaviour.Properties wood = Game.wood(base.strength(2.0F, 3.0F));
+        return switch (type) {
+            case "cube" -> new Block(wood);
+            case "pillar" -> new RotatedPillarBlock(wood);
+            case "sap_tap" -> new SapTapBlock(wood.noOcclusion());
+            case "leaves" -> Game.leaves(Game.grass(base.strength(0.2F)).randomTicks().noOcclusion());
+            case "sapling" -> new OrchardSaplingBlock(Species.valueOf(id.replace("_sapling", "").toUpperCase(java.util.Locale.ROOT)),
+                    Game.grass(base.noCollission().instabreak()).noOcclusion().randomTicks());
+            case "fruit" -> fruit(id, Game.grass(base.strength(0.2F)).noCollission().noOcclusion());
+            case "stairs" -> new StairBlock(Blocks.OAK_PLANKS.defaultBlockState(), wood) { };
+            case "slab" -> new SlabBlock(wood);
+            case "fence" -> new FenceBlock(wood);
+            case "fence_gate" -> new FenceGateBlock(wood, WoodType.OAK);
+            case "button" -> new ButtonBlock(base.noCollission().strength(0.5F), Game.woodSet(), 30, true) { };
+            case "pressure_plate" -> new PressurePlateBlock(PressurePlateBlock.Sensitivity.EVERYTHING, wood.noCollission(), Game.woodSet()) { };
+            case "door" -> new DoorBlock(wood.noOcclusion(), Game.woodSet()) { };
+            case "trapdoor" -> new TrapDoorBlock(wood.noOcclusion(), Game.woodSet()) { };
+            case "press" -> new StationBlock(true, wood.noOcclusion());
+            case "rack" -> new StationBlock(false, wood.noOcclusion());
+            case "sign", "wall_sign", "hanging_sign", "wall_hanging_sign" -> Woods.sign(id, type, wood);
+            case "banana_stem" -> new BananaStemBlock(Game.grass(base.strength(0.5F)).noOcclusion());
+            case "staged" -> StagedBlock.of(stages, wood.noOcclusion());
+            case "crop" -> StagedBlock.of(stages, Game.grass(base.noCollission().instabreak()).noOcclusion());
+            default -> throw new IllegalStateException("content.json has an unknown block type: " + type);
+        };
+    }
+
+    private static Block fruit(String id, BlockBehaviour.Properties properties) {
+        String name = id.equals("banana_plant") ? "banana" : id.substring("hanging_".length());
+        for (Species species : Species.values()) {
+            for (Species.Fruit fruit : species.fruits) {
+                if (fruit.block().equals(name)) {
+                    return new FruitBlock(species, fruit, properties);
+                }
+            }
+        }
+        throw new IllegalStateException("no tree bears " + id);
+    }
+
+    /** An item by name: this mod's, or with a namespace any other. */
+    public static Item item(String name) {
+        return net.minecraft.core.registries.BuiltInRegistries.ITEM.get(name.contains(":")
+                ? new net.minecraft.resources.ResourceLocation(name)
+                : new net.minecraft.resources.ResourceLocation(ModInfo.ID, name));
+    }
+
+    private static JsonObject read() {
+        String path = "/assets/" + ModInfo.ID + "/content.json";
+        try (InputStream in = Content.class.getResourceAsStream(path);
+                Reader reader = new InputStreamReader(in, StandardCharsets.UTF_8)) {
+            return JsonParser.parseReader(reader).getAsJsonObject();
+        } catch (IOException | NullPointerException e) {
+            throw new IllegalStateException("cannot read " + path, e);
+        }
+    }
+}

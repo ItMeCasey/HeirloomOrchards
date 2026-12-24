@@ -1,0 +1,62 @@
+package com.itmecasey.heirloomorchards;
+
+import com.itmecasey.barelycore.api.registration.BarelyCoreRegistrations;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.LeavesBlock;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.BlockSetType;
+import net.minecraft.world.level.block.state.properties.WoodType;
+
+/** The few calls that differ between Minecraft 1.20.1 and the other versions. */
+final class Game {
+    private Game() {
+    }
+
+    /** Fuel comes from tags here. */
+    static Item.Properties wooden(String type, Item.Properties properties) {
+        return properties;
+    }
+
+    static BlockSetType woodSet() {
+        return BlockSetType.OAK;
+    }
+
+    static WoodType woodType(String name) {
+        return LoaderWood.register(name, BlockSetType.OAK);
+    }
+
+    static BlockBehaviour.Properties wood(BlockBehaviour.Properties properties) {
+        return properties.sound(SoundType.WOOD);
+    }
+
+    static BlockBehaviour.Properties grass(BlockBehaviour.Properties properties) {
+        return properties.sound(SoundType.GRASS);
+    }
+
+    static SoundEvent woodPlace() {
+        return SoundEvents.WOOD_PLACE;
+    }
+
+    static Block leaves(BlockBehaviour.Properties properties) {
+        return new LeavesBlock(properties);
+    }
+
+    static SoundEvent axeStrip() {
+        return SoundEvents.AXE_STRIP;
+    }
+
+    static void rotate(PoseStack pose, Axis axis, float degrees) {
+        pose.mulPose(axis.rotationDegrees(degrees));
+    }
+
+    static void registerWorldgen() {
+        BarelyCoreRegistrations.register(ModInfo.ID, Registries.FEATURE, "wild_tree", name -> new WildTreeType());
+    }
+}
