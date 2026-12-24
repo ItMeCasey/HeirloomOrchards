@@ -24,6 +24,18 @@
     ],
     "bei": [
       "com.itmecasey.heirloomorchards.compat.OrchardBeiPlugin"
+    ],
+    "jei_mod_plugin": [
+      "com.itmecasey.heirloomorchards.compat.jei.OrchardJeiPlugin"
+    ],
+    "rei_client": [
+      "com.itmecasey.heirloomorchards.compat.rei.OrchardReiPlugin"
+    ],
+    "emi": [
+      "com.itmecasey.heirloomorchards.compat.emi.OrchardEmiPlugin"
+    ],
+    "jade": [
+      "com.itmecasey.heirloomorchards.compat.jade.OrchardJadePlugin"
     ]
   },
   "depends": {

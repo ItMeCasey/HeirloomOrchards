@@ -383,7 +383,7 @@ final class Later {
 
     /** A reload drops that script engine's listeners and nobody else's. */
     private static void scripts() {
-        OrchardApi modjs = new OrchardApi("modjs");
+        OrchardApi modjs = new OrchardApi("test-modjs");
         int[] heard = new int[2];
         for (int load = 0; load < 2; load++) {
             Scripting.API.reload();

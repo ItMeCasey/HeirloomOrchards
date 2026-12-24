@@ -16,6 +16,8 @@ OVERRIDE = ROOT / 'version-1.20.1/src/override'
 
 # constructors and calls that moved: (as written for 1.21.1, as 1.20.1 wants it)
 CALLS = [
+    ('Component.Serializer.toJson(line, level.registryAccess())', 'Component.Serializer.toJson(line)'),
+    ('Component.Serializer.fromJson(line.getAsString(), level.registryAccess())', 'Component.Serializer.fromJson(line.getAsString())'),
     ('press.saveWithFullMetadata(level.registryAccess()), level.registryAccess());', 'press.saveWithFullMetadata());'),
     ('getUpdateTag(level.registryAccess()), level.registryAccess());', 'getUpdateTag());'),
     ('seen.loadWithComponents(station.getUpdateTag());', 'seen.load(station.getUpdateTag());'),
@@ -121,6 +123,10 @@ def use(text):
 
 
 def main():
+    for viewer in ('bei', 'jei', 'rei', 'reiforge', 'emi', 'jade', 'smwti'):
+        pair = (ROOT / 'version-1/src' / viewer / 'java', ROOT / 'version-1.20.1/src' / viewer / 'java')
+        if pair[0].exists():
+            SOURCES.append(pair)
     for source, out in SOURCES:
         shutil.rmtree(out, ignore_errors=True)
     for source, out in SOURCES + SHARED:
