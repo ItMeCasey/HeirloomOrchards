@@ -121,7 +121,7 @@ public final class Processes {
         return StreamCodec.composite(
                 Ingredient.CONTENTS_STREAM_CODEC, ProcessRecipe::ingredient,
                 ByteBufCodecs.VAR_INT, ProcessRecipe::count,
-                Ingredient.OPTIONAL_CONTENTS_STREAM_CODEC, ProcessRecipe::container,
+                ByteBufCodecs.optional(Ingredient.CONTENTS_STREAM_CODEC), ProcessRecipe::container, // Forge 26.x cannot send an empty one with its own codec
                 ItemStackTemplate.STREAM_CODEC, ProcessRecipe::result,
                 ByteBufCodecs.VAR_INT, ProcessRecipe::time,
                 (ingredient, count, container, result, time) -> new ProcessRecipe(pressing, ingredient, count, container, result, time));
