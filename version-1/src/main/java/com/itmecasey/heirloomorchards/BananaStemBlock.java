@@ -53,6 +53,7 @@ public final class BananaStemBlock extends Block {
     }
 
     /** Picking the block gives what a whole plant grows from; the plant itself has no item. */
+    @SuppressWarnings({"deprecation", "removal"}) // Forge and NeoForge mark it; Fabric has no other
     @Override
     public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
         return new ItemStack(Content.item("banana_sapling"));

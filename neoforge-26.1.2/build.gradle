@@ -26,6 +26,7 @@ sourceSets {
         java.srcDir '../version-26/src/jei/java'
         java.srcDir '../version-26/src/rei/java'
         java.srcDir '../version-26/src/jade/java'
+        resources.srcDir '../version-26.1.2/src/main/resources'
         resources.srcDir '../version-26.1/src/main/resources'
         resources.srcDir '../common/src/main/resources'
     }
@@ -125,3 +126,6 @@ if (project.hasProperty('devMods')) {
         project.property('devMods').split(',').each { name -> if (devFiles[name.trim()]) runtimeOnly "curse.maven:${devFiles[name.trim()]}" }
     }
 }
+
+// this version's own models come before common's
+tasks.named('processResources') { duplicatesStrategy = DuplicatesStrategy.EXCLUDE }

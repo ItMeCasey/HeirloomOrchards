@@ -144,6 +144,7 @@ public final class FruitBlock extends Block implements Bonemeal, EntityBlock {
     }
 
     /** Neither has an item of its own: picking the block gives the fruit, or the sapling a whole banana plant grows from. */
+    @SuppressWarnings({"deprecation", "removal"}) // Forge and NeoForge mark it; Fabric has no other
     @Override
     public ItemStack getCloneItemStack(BlockGetter level, BlockPos pos, BlockState state) {
         return new ItemStack(Content.item(plant() ? species.id() + "_sapling" : fruit.item()));

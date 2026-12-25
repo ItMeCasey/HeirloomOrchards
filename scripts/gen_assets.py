@@ -148,4 +148,22 @@ m.write("sounds.json", {sound: {"subtitle": f"subtitles.{m.id}.{sound}", "sounds
 exec((ART.parent / "scripts/gen_data.py").read_text(encoding="utf-8"))
 # the name Jade's own settings screen gives these lines
 m.lang["config.jade.plugin_heirloomorchards.block"] = "Heirloom Orchards"
+# what recipe viewers call the item tags
+m.lang.update({
+    "tag.item.c.drinks.alcoholic": "Alcoholic Drinks",
+    "tag.item.c.fruits": "Fruits",
+    "tag.item.c.nuts": "Nuts",
+    "tag.item.heirloomorchards.apples": "Apples",
+    "tag.item.heirloomorchards.cherries": "Cherries",
+    "tag.item.heirloomorchards.cinnamon_logs": "Cinnamon Logs",
+    "tag.item.heirloomorchards.citrus_logs": "Citrus Logs",
+    "tag.item.heirloomorchards.maple_logs": "Maple Logs",
+    "tag.item.heirloomorchards.nutwood_logs": "Nutwood Logs",
+    "tag.item.heirloomorchards.orchardwood_logs": "Orchardwood Logs",
+    "tag.item.heirloomorchards.palm_logs": "Palm Logs",
+    "tag.item.heirloomorchards.pomewood_logs": "Pomewood Logs",
+    "tag.item.heirloomorchards.rubberwood_logs": "Rubberwood Logs",
+    "tag.item.heirloomorchards.stonefruit_logs": "Stonefruit Logs",
+    "tag.item.heirloomorchards.tropical_logs": "Tropical Logs",
+})
 m.finish()

@@ -95,7 +95,7 @@ public final class SelfTest {
     }
 
     static Block block(String path) {
-        return BuiltInRegistries.BLOCK.get(new ResourceLocation(ModInfo.ID, path));
+        return BuiltInRegistries.BLOCK.get(com.itmecasey.heirloomorchards.Ids.of(ModInfo.ID, path));
     }
 
     private static final java.util.Map<String, Object> FILE = new java.util.HashMap<>();
@@ -183,11 +183,11 @@ public final class SelfTest {
             var names = JsonParser.parseString(new String(lang.readAllBytes(), StandardCharsets.UTF_8)).getAsJsonObject();
             for (String name : Sounds.NAMES) {
                 check("sound event " + name + " is registered, defined and subtitled",
-                        BuiltInRegistries.SOUND_EVENT.containsKey(new ResourceLocation(ModInfo.ID, name))
+                        BuiltInRegistries.SOUND_EVENT.containsKey(com.itmecasey.heirloomorchards.Ids.of(ModInfo.ID, name))
                                 && events.has(name) && names.has("subtitles." + ModInfo.ID + "." + name)
                                 && !events.getAsJsonObject(name).getAsJsonArray("sounds").isEmpty()
                                 && events.getAsJsonObject(name).getAsJsonArray("sounds").asList().stream().allMatch(clip -> SelfTest.class.getResource(root
-                                        + "sounds/" + new ResourceLocation(clip.getAsJsonObject().get("name").getAsString()).getPath() + ".ogg") != null));
+                                        + "sounds/" + com.itmecasey.heirloomorchards.Ids.of(clip.getAsJsonObject().get("name").getAsString()).getPath() + ".ogg") != null));
             }
             check("sounds.json has no event that is not registered", events.size() == Sounds.NAMES.size());
         } catch (IOException e) {
@@ -237,8 +237,8 @@ public final class SelfTest {
 
     /** Only the sapling makes a banana plant. */
     private static void bananaItem(ServerLevel level) {
-        check("the banana crown and stem have no item", !BuiltInRegistries.ITEM.containsKey(new ResourceLocation(ModInfo.ID, "banana_plant"))
-                && !BuiltInRegistries.ITEM.containsKey(new ResourceLocation(ModInfo.ID, "banana_stem")));
+        check("the banana crown and stem have no item", !BuiltInRegistries.ITEM.containsKey(com.itmecasey.heirloomorchards.Ids.of(ModInfo.ID, "banana_plant"))
+                && !BuiltInRegistries.ITEM.containsKey(com.itmecasey.heirloomorchards.Ids.of(ModInfo.ID, "banana_stem")));
         BlockPos pos = new BlockPos(130, Y, 80);
         level.setBlockAndUpdate(pos.below(), Blocks.DIRT.defaultBlockState());
         Growth.grow(Species.BANANA, level, pos, level.getRandom(), Traits.WILD);
@@ -358,7 +358,7 @@ public final class SelfTest {
         check("a tap on a maple fills in two steps", level.getBlockState(tap).getValue(SapTapBlock.STAGE) == 2);
         check("every log strips", BuiltInRegistries.BLOCK.keySet().stream()
                 .filter(k -> k.getNamespace().equals(ModInfo.ID) && k.getPath().endsWith("_log") && !k.getPath().startsWith("stripped_"))
-                .allMatch(k -> BuiltInRegistries.BLOCK.containsKey(new ResourceLocation(ModInfo.ID,
+                .allMatch(k -> BuiltInRegistries.BLOCK.containsKey(com.itmecasey.heirloomorchards.Ids.of(ModInfo.ID,
                         "stripped_" + k.getPath().replace("ancient_", "")))));
     }
 

@@ -151,6 +151,7 @@ public final class Content {
                 name -> factory.apply(new Item.Properties())));
     }
 
+    @SuppressWarnings({"deprecation", "removal"}) // only Forge marks it; Fabric has no other
     private static Block create(String id, String type, int stages, BlockBehaviour.Properties base) {
         BlockBehaviour.Properties wood = Game.wood(base.strength(2.0F, 3.0F)).ignitedByLava();
         return switch (type) {
@@ -194,8 +195,8 @@ public final class Content {
     /** An item by name: this mod's, or with a namespace any other. */
     public static Item item(String name) {
         return net.minecraft.core.registries.BuiltInRegistries.ITEM.get(name.contains(":")
-                ? new net.minecraft.resources.ResourceLocation(name)
-                : new net.minecraft.resources.ResourceLocation(ModInfo.ID, name));
+                ? com.itmecasey.heirloomorchards.Ids.of(name)
+                : com.itmecasey.heirloomorchards.Ids.of(ModInfo.ID, name));
     }
 
     private static JsonObject read() {

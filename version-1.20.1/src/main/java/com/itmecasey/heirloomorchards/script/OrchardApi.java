@@ -76,7 +76,7 @@ public final class OrchardApi {
     /** Removes a press or rack recipe by its id. */
     public void removeRecipe(String id) {
         try {
-            Processes.remove(source, new ResourceLocation(id));
+            Processes.remove(source, com.itmecasey.heirloomorchards.Ids.of(id));
         } catch (RuntimeException e) {
             System.out.println("[heirloomorchards] script: cannot remove " + id + ": " + e.getMessage());
         }
@@ -85,7 +85,7 @@ public final class OrchardApi {
     private void add(boolean pressing, String id, String ingredient, int count, String container, String result, int resultCount) {
         try {
             Optional<Ingredient> holds = container == null || container.isEmpty() ? Optional.empty() : Optional.of(Ingredient.of(item(container)));
-            Processes.add(source, new ResourceLocation(id), new ProcessRecipe(pressing, Ingredient.of(item(ingredient)), Math.max(1, count), holds,
+            Processes.add(source, com.itmecasey.heirloomorchards.Ids.of(id), new ProcessRecipe(pressing, Ingredient.of(item(ingredient)), Math.max(1, count), holds,
                     new ItemStackTemplate(item(result), Math.max(1, resultCount)), 0));
         } catch (RuntimeException e) {
             System.out.println("[heirloomorchards] script: cannot add " + id + ": " + e.getMessage());

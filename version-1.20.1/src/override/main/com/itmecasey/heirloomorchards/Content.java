@@ -151,6 +151,7 @@ public final class Content {
                 name -> factory.apply(new Item.Properties())));
     }
 
+    @SuppressWarnings({"deprecation", "removal"}) // only Forge marks it; Fabric has no other
     private static Block create(String id, String type, int stages, BlockBehaviour.Properties base) {
         BlockBehaviour.Properties wood = Game.wood(base.strength(2.0F, 3.0F)).ignitedByLava();
         return switch (type) {

@@ -96,7 +96,7 @@ final class ShapeChecks {
         }
         String part = id.substring(id.indexOf('_') + 1);
         if (OAK_PARTS.contains(part)) {
-            BlockState vanilla = like(BuiltInRegistries.BLOCK.get(new ResourceLocation("oak_" + part)), state);
+            BlockState vanilla = like(BuiltInRegistries.BLOCK.get(com.itmecasey.heirloomorchards.Ids.of("oak_" + part)), state);
             return outline.toAabbs().equals(vanilla.getShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO).toAabbs())
                     && solid.toAabbs().equals(vanilla.getCollisionShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO).toAabbs()) ? null
                     : "not oak's shape: " + outline.toAabbs();
@@ -134,7 +134,7 @@ final class ShapeChecks {
                 variant = entry.getValue().getAsJsonObject();
             }
         }
-        JsonObject model = json("models/" + new ResourceLocation(variant.get("model").getAsString()).getPath());
+        JsonObject model = json("models/" + com.itmecasey.heirloomorchards.Ids.of(variant.get("model").getAsString()).getPath());
         int turns = variant.has("y") ? variant.get("y").getAsInt() / 90 : 0;
         double[] bounds = {99, 99, 99, -99, -99, -99};
         for (JsonElement element : model.getAsJsonArray("elements")) {

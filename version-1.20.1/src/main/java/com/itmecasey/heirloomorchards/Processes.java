@@ -53,7 +53,7 @@ public final class Processes {
     private static MinecraftServer server;
 
     public record Sync(List<Entry> entries) implements BarelyCorePayload {
-        static final PayloadType<Sync> TYPE = new PayloadType<>(new ResourceLocation(ModInfo.ID, "processes"));
+        static final PayloadType<Sync> TYPE = new PayloadType<>(com.itmecasey.heirloomorchards.Ids.of(ModInfo.ID, "processes"));
         static final PayloadCodec<Sync> CODEC = PayloadCodec.of((buf, sync) -> {
             buf.writeVarInt(sync.entries.size());
             for (Entry entry : sync.entries) {
@@ -107,7 +107,7 @@ public final class Processes {
             @Override
             public StoredRecipe fromJson(ResourceLocation id, JsonObject json) {
                 JsonObject made = GsonHelper.getAsJsonObject(json, "result");
-                ResourceLocation item = new ResourceLocation(GsonHelper.getAsString(made, made.has("id") ? "id" : "item"));
+                ResourceLocation item = com.itmecasey.heirloomorchards.Ids.of(GsonHelper.getAsString(made, made.has("id") ? "id" : "item"));
                 ItemStack result = new ItemStack(BuiltInRegistries.ITEM.getOptional(item)
                         .orElseThrow(() -> new IllegalArgumentException("unknown item " + item)), GsonHelper.getAsInt(made, "count", 1));
                 return new StoredRecipe(id, new ProcessRecipe(pressing, Ingredient.fromJson(json.get("ingredient")),

@@ -22,7 +22,7 @@ import snownee.jade.api.config.IPluginConfig;
 /** Jade finds this by its annotation, so nothing here loads without it. The server sends the finished lines. */
 @WailaPlugin
 public class OrchardJadePlugin implements IWailaPlugin {
-    private static final ResourceLocation BLOCK_UID = new ResourceLocation("heirloomorchards", "block");
+    private static final ResourceLocation BLOCK_UID = com.itmecasey.heirloomorchards.Ids.of("heirloomorchards", "block");
     private static final String KEY = "heirloomorchards";
 
     private static List<Component> block(BlockAccessor accessor) {

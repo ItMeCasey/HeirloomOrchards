@@ -50,8 +50,14 @@ def main():
             write(OUT / 'assets/heirloomorchards/models/item' / item.name, {'parent': model})
 
 
+def drop_old_tags():
+    """c:fruits is the old name of c:foods/fruit, and Fabric says so."""
+    (OUT / 'data/c/tags/item/fruits.json').unlink(missing_ok=True)
+
+
 if __name__ == '__main__':
     main()
+    drop_old_tags()
     import port_models_1x
     port_models_1x.main()
     import see_through

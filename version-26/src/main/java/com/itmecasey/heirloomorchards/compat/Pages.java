@@ -62,6 +62,7 @@ public final class Pages {
         return List.of(stack(wood + "_log"), stack("ancient_" + wood + "_log"));
     }
 
+    @SuppressWarnings({"deprecation", "removal"}) // no other call lists an ingredient's items
     public static List<Page> all() {
         List<Page> pages = new ArrayList<>();
         for (Processes.Entry entry : Processes.received()) {

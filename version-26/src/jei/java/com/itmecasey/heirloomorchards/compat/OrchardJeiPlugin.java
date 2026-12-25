@@ -32,6 +32,7 @@ public class OrchardJeiPlugin implements IModPlugin {
     }
 
     /** For the dev check: opens a category's pages. */
+    @SuppressWarnings({"deprecation", "removal"}) // JEI's replacement does not exist on 26.1 and 26.2
     public static void show(String name) {
         runtime.getRecipesGui().showTypes(List.of(TYPES.get(name)));
     }

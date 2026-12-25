@@ -27,7 +27,8 @@ def main():
     for wood, (dark, light) in zip(order, pairs):
         painter.recolor("entity/signs/oak", f"entity/signs/{wood}", dark, light)
         painter.recolor("entity/signs/hanging/oak", f"entity/signs/hanging/{wood}", dark, light)
-    for version in ("1.20.1", "1.21.1"):
+    # 26.1.2 draws signs as these two do, too
+    for version in ("1.20.1", "1.21.1", "26.1.2"):
         out = ROOT / f"version-{version}/src/main/resources/assets/{ID}/models/block"
         out.mkdir(parents=True, exist_ok=True)
         for model in (ROOT / f"common/src/main/resources/assets/{ID}/models/block").glob("*sign*.json"):

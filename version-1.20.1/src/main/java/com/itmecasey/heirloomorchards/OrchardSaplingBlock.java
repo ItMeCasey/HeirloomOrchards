@@ -40,7 +40,7 @@ public final class OrchardSaplingBlock extends SaplingBase implements Bonemeal, 
     public static final IntegerProperty STAGE = BlockStateProperties.STAGE;
     /** The warm-climate trees that grow wild in savannas and badlands. */
     private static final TagKey<Block> RED_SAND_SAPLINGS = TagKey.create(Registries.BLOCK,
-            new ResourceLocation(ModInfo.ID, "red_sand_saplings"));
+            com.itmecasey.heirloomorchards.Ids.of(ModInfo.ID, "red_sand_saplings"));
     public final Species species;
 
     public OrchardSaplingBlock(Species species, Properties properties) {

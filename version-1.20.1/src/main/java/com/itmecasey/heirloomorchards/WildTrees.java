@@ -22,7 +22,7 @@ final class WildTrees {
 
     /** Whether the tree's sapling takes this ground, so a wild tree can always be replanted where it stood. */
     private static boolean plantable(Species kind, WorldGenLevel level, BlockPos origin) {
-        return BuiltInRegistries.BLOCK.get(new ResourceLocation(ModInfo.ID, kind.id() + "_sapling"))
+        return BuiltInRegistries.BLOCK.get(com.itmecasey.heirloomorchards.Ids.of(ModInfo.ID, kind.id() + "_sapling"))
                 .defaultBlockState().canSurvive(level, origin);
     }
 

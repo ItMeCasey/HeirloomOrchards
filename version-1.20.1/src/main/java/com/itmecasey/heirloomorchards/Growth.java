@@ -28,7 +28,7 @@ public final class Growth {
     }
 
     static Block block(String path) {
-        return BuiltInRegistries.BLOCK.get(new ResourceLocation("heirloomorchards", path));
+        return BuiltInRegistries.BLOCK.get(com.itmecasey.heirloomorchards.Ids.of("heirloomorchards", path));
     }
 
     /** How a tree starts out. A wild tree comes with ripe fruit; an ancient one also has a gnarled foot. */

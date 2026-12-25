@@ -38,7 +38,7 @@ public class OrchardJeiPlugin implements IModPlugin {
 
     @Override
     public ResourceLocation getPluginUid() {
-        return new ResourceLocation("heirloomorchards", "jei");
+        return com.itmecasey.heirloomorchards.Ids.of("heirloomorchards", "jei");
     }
 
     @Override

@@ -30,10 +30,10 @@ final class WoodsClient {
     }
 
     private static ResourceLocation texture(String path) {
-        return new ResourceLocation(ModInfo.ID, "textures/entity/" + path + ".png");
+        return com.itmecasey.heirloomorchards.Ids.of(ModInfo.ID, "textures/entity/" + path + ".png");
     }
 
     private static ModelLayerLocation layer(String path) {
-        return new ModelLayerLocation(new ResourceLocation(ModInfo.ID, path), "main");
+        return new ModelLayerLocation(com.itmecasey.heirloomorchards.Ids.of(ModInfo.ID, path), "main");
     }
 }

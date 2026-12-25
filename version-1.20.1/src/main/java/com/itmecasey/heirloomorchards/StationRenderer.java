@@ -27,7 +27,7 @@ import net.minecraft.world.level.Level;
 final class StationRenderer implements BlockEntityRenderer<StationBlockEntity> {
     /** The most of one stack drawn in a row on a ledge. */
     private static final int LEDGE = 3;
-    private static final ResourceLocation JUICE = new ResourceLocation("textures/block/white_concrete.png");
+    private static final ResourceLocation JUICE = com.itmecasey.heirloomorchards.Ids.of("textures/block/white_concrete.png");
     /** The rack's six places: the upper shelf first, as it is seen best. */
     private static final float[][] RACK = {{4.5F, 13.5F, 4.5F}, {11.5F, 13.5F, 8}, {4.5F, 13.5F, 11.5F},
             {11.5F, 6.5F, 4.5F}, {4.5F, 6.5F, 8}, {11.5F, 6.5F, 11.5F}};
@@ -106,7 +106,7 @@ final class StationRenderer implements BlockEntityRenderer<StationBlockEntity> {
     private static int color(ItemStack fruit) {
         return COLORS.computeIfAbsent(fruit.getItem(), item -> {
             ResourceLocation id = BuiltInRegistries.ITEM.getKey(item);
-            ResourceLocation texture = new ResourceLocation(id.getNamespace(), "textures/item/" + id.getPath() + ".png");
+            ResourceLocation texture = com.itmecasey.heirloomorchards.Ids.of(id.getNamespace(), "textures/item/" + id.getPath() + ".png");
             var resource = Minecraft.getInstance().getResourceManager().getResource(texture);
             if (resource.isEmpty()) {
                 return 0xC8782A;

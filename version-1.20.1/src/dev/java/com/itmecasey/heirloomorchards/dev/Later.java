@@ -463,7 +463,7 @@ final class Later {
                 signs &= entity != null && entity.getType() == (kind.equals("_sign") ? Woods.SIGN.get() : Woods.HANGING_SIGN.get());
             }
             for (String kind : new String[] {"_boat", "_chest_boat"}) {
-                var type = BuiltInRegistries.ENTITY_TYPE.get(new ResourceLocation(ModInfo.ID, set + kind));
+                var type = BuiltInRegistries.ENTITY_TYPE.get(com.itmecasey.heirloomorchards.Ids.of(ModInfo.ID, set + kind));
                 var boat = type.create(level);
                 boats &= boat instanceof net.minecraft.world.entity.vehicle.Boat made
                         && made.getPickResult().is(Content.item(set + kind));

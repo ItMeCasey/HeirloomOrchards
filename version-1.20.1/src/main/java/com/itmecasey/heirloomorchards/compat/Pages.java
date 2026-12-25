@@ -38,7 +38,7 @@ public final class Pages {
     }
 
     public static ResourceLocation category(String name) {
-        return new ResourceLocation(ModInfo.ID, name);
+        return com.itmecasey.heirloomorchards.Ids.of(ModInfo.ID, name);
     }
 
     public static Component title(String name) {

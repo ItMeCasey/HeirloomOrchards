@@ -170,6 +170,7 @@ public final class StationBlockEntity extends SyncedBlockEntity implements World
         return true;
     }
 
+    @SuppressWarnings({"deprecation", "removal"}) // no other call lists an ingredient's items
     private void start(ServerLevel level, ProcessRecipe recipe, ItemStack result, List<ItemStack> batch) {
         int ticks = recipe.time() > 0 ? recipe.time() : Math.max(1, (int) Math.round(Settings.pressSeconds.get() * 20));
         making = result;

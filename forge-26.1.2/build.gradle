@@ -23,6 +23,7 @@ sourceSets {
         java.srcDir '../version-26/src/forge/java'
         java.srcDir '../version-26.1/src/main/java'
         java.srcDir '../common/src/main/java'
+        resources.srcDir '../version-26.1.2/src/main/resources'
         resources.srcDir '../version-26.1/src/main/resources'
         resources.srcDir '../common/src/main/resources'
     }
@@ -121,3 +122,6 @@ sourceSets.configureEach {
 }
 // resources first: on a clean build their copy would otherwise wipe the classes already in the folder
 tasks.named('compileJava') { dependsOn 'processResources' }
+
+// this version's own models come before common's
+tasks.named('processResources') { duplicatesStrategy = DuplicatesStrategy.EXCLUDE }

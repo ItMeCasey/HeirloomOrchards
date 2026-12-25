@@ -14,8 +14,8 @@ import net.minecraft.world.level.Level;
  * and empty buckets hung on its sides.
  */
 final class SapTapRenderer implements BlockEntityRenderer<SapTapBlockEntity> {
-    private static final ResourceLocation SAP = new ResourceLocation(ModInfo.ID, "textures/block/sap.png");
-    private static final ResourceLocation LATEX = new ResourceLocation("textures/block/white_concrete.png");
+    private static final ResourceLocation SAP = com.itmecasey.heirloomorchards.Ids.of(ModInfo.ID, "textures/block/sap.png");
+    private static final ResourceLocation LATEX = com.itmecasey.heirloomorchards.Ids.of("textures/block/white_concrete.png");
 
     SapTapRenderer(BlockEntityRendererProvider.Context context) {
     }

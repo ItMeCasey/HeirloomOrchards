@@ -98,6 +98,9 @@ def convert(text):
     }
 }
 '''
+    # one place that builds ids, so Forge's mark on the constructors is answered once
+    if 'class Ids ' not in text:
+        text = re.sub(r'new (?:net\.minecraft\.resources\.)?ResourceLocation\(', 'com.itmecasey.heirloomorchards.Ids.of(', text)
     return use(text)
 
 

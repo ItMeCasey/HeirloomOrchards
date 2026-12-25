@@ -29,6 +29,7 @@ public final class FoodItem extends Item {
         return how.build();
     }
 
+    @SuppressWarnings({"deprecation", "removal"}) // only Forge marks it; Fabric has no other
     @Override
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
         // this version reads the meal from the item, so the configured one is eaten by hand and the stack handled here
