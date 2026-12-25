@@ -69,7 +69,7 @@ public final class OrchardSaplingBlock extends SaplingBase implements Bonemeal, 
 
     @Override
     protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        if (level.hasChunksAt(pos.offset(-1, -1, -1), pos.offset(1, 1, 1)) && level.getMaxLocalRawBrightness(pos.above()) >= 9
+        if (loaded(level, pos) && level.getMaxLocalRawBrightness(pos.above()) >= 9
                 && random.nextDouble() * Settings.saplingChance.get() * Settings.speedFactor(TreeBlockEntity.traits(level, pos)) < 1) {
             advance(level, pos, state, random);
         }
@@ -147,5 +147,17 @@ public final class OrchardSaplingBlock extends SaplingBase implements Bonemeal, 
     /** A sapling like this one with other properties, for the versions whose blocks have a codec. */
     OrchardSaplingBlock copy(BlockBehaviour.Properties properties) {
         return new OrchardSaplingBlock(species, properties);
+    }
+
+    /** The chunks beside the sapling, which the light it reads comes from. */
+    private static boolean loaded(ServerLevel level, BlockPos pos) {
+        for (int x = pos.getX() - 1 >> 4; x <= pos.getX() + 1 >> 4; x++) {
+            for (int z = pos.getZ() - 1 >> 4; z <= pos.getZ() + 1 >> 4; z++) {
+                if (!level.getChunkSource().hasChunk(x, z)) {
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 }

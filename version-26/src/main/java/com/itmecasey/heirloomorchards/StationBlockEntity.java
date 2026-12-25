@@ -355,6 +355,9 @@ public final class StationBlockEntity extends SyncedBlockEntity implements World
                 if (!h.free() && h.ready() == 0) {
                     var recipe = Processes.drying(level, h.item());
                     if (recipe.isPresent() && h.item().getCount() >= recipe.get().count()) {
+                        if (h.item().getCount() > recipe.get().count()) {
+                            Block.popResource(level, worldPosition, h.item().split(h.item().getCount() - recipe.get().count()));
+                        }
                         held.set(i, drying(level, recipe.get(), h.item()));
                         sound(level, Game.woodPlace());
                     }
@@ -439,6 +442,8 @@ public final class StationBlockEntity extends SyncedBlockEntity implements World
 
     @Override
     public void setItem(int slot, ItemStack stack) {
+        // a pipe may compare the count of what it passed in
+        stack = stack.copy();
         if (press()) {
             if (slot == FRUIT) {
                 held.clear();
@@ -497,6 +502,11 @@ public final class StationBlockEntity extends SyncedBlockEntity implements World
             return false;
         }
         // a vanilla hopper asks this before topping a stack up, but not getMaxStackSize, so the limits are kept here
+        // a waiting hopper asks every tick, so the slot is looked at before any recipe
+        if (press() ? slot != FRUIT && slot != BOTTLE : slot >= Settings.rackSlots.get() || slot < held.size()
+                && !held.get(slot).free() && held.get(slot).ready() != 0) {
+            return false;
+        }
         if (!press()) {
             var recipe = Processes.drying(server, stack);
             return recipe.isPresent() && slot < Settings.rackSlots.get() && (slot >= held.size() || held.get(slot).free()

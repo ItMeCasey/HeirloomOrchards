@@ -71,7 +71,13 @@ final class Game {
         return new BoatItem(properties.stacksTo(1).cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).spawns(type));
     }
 
+    /** What a piston or running water does to it, as to vanilla's leaves and buttons. */
+    static final net.minecraft.world.level.material.PushReaction BREAKS = net.minecraft.world.level.material.PushReaction.POPPED;
+
     static Block leaves(BlockBehaviour.Properties properties) {
+        // as vanilla's leaves: no smothering, no blocked view, no redstone through them
+        properties.isSuffocating((state, level, pos) -> false).isViewBlocking((state, level, pos, box) -> false)
+                .isRedstoneConductor((state, level, pos) -> false).pushReaction(BREAKS);
         return new UntintedParticleLeavesBlock(0.0F, ParticleTypes.CHERRY_LEAVES, Optional.empty(), properties);
     }
 

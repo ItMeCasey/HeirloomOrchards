@@ -38,6 +38,16 @@ public final class FoodItem extends Item {
             FoodProperties meal = configured();
             player.getFoodData().eat(meal.getNutrition(), meal.getSaturationModifier());
         }
+        // what eating does besides feeding, which the game only does for its own food
+        if (entity instanceof net.minecraft.server.level.ServerPlayer player) {
+            net.minecraft.advancements.CriteriaTriggers.CONSUME_ITEM.trigger(player, stack);
+            player.awardStat(net.minecraft.stats.Stats.ITEM_USED.get(this));
+            if (!food.drink()) {
+                level.playSound(null, player.getX(), player.getY(), player.getZ(), net.minecraft.sounds.SoundEvents.PLAYER_BURP,
+                        net.minecraft.sounds.SoundSource.PLAYERS, 0.5F, level.random.nextFloat() * 0.1F + 0.9F);
+            }
+        }
+        entity.gameEvent(net.minecraft.world.level.gameevent.GameEvent.EAT);
         level.playSound(null, entity.getX(), entity.getY(), entity.getZ(), getEatingSound(), entity.getSoundSource(), 1.0F, 1.0F);
         if (!instant) {
             stack.shrink(1);

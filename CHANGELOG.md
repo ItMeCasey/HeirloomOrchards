@@ -4,6 +4,10 @@
 
 - Forge, NeoForge and Fabric builds for Minecraft 1.20.1, 1.21.1, 26.1.2, 26.2, 26.3 and 26.4. On 1.20.1 the Forge jar is also the NeoForge one.
 - The Jade settings entry has a name.
+- Fixed: tending a tree and taking cinnamon bark respect claims and adventure mode.
+- Fixed: leaves and saplings compost on every loader, leaves behave like vanilla's, wood catches fire from lava, and boats
+  broken by a fall drop their own planks.
+- Fixed: hoppers feeding a busy press or rack no longer slow the server, and several smaller storage and startup errors.
 
 ## 2026.12.2
 

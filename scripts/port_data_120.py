@@ -61,8 +61,19 @@ def main():
         path.write_text(json.dumps(data, indent=1) + '\n', encoding='utf-8', newline='\n')
 
 
+def forge_tags():
+    """Forge names these tags its own way on this version."""
+    common = OUT / 'data/c/tags/items'
+    for path in common.rglob('*.json'):
+        name = path.relative_to(common)
+        out = OUT / 'data/forge/tags/items' / name
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(path.read_text(encoding='utf-8').replace('#c:', '#forge:'), encoding='utf-8', newline='\n')
+
+
 if __name__ == '__main__':
     main()
+    forge_tags()
     import port_models_1x
     port_models_1x.main()
     import see_through

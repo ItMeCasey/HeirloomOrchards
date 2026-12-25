@@ -116,6 +116,7 @@ public final class SapTapBlockEntity extends SyncedBlockEntity implements Worldl
 
     @Override
     public void setItem(int slot, ItemStack stack) {
+        stack = stack.copy();
         if (slot == BUCKET) {
             buckets = stack;
         } else if (slot == OUTPUT) {

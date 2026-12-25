@@ -68,10 +68,21 @@ public final class Woods {
     static void boats() {
         for (String set : SETS) {
             BOATS.put(set, BarelyCoreRegistrations.register(ModInfo.ID, Registries.ENTITY_TYPE, set + "_boat",
-                    name -> boat((EntityType<OrchardBoat> type, Level level) -> new OrchardBoat(type, level, set)).build(name.toString())));
+                    name -> built(boat((EntityType<OrchardBoat> type, Level level) -> new OrchardBoat(type, level, set)), name.toString())));
             CHEST_BOATS.put(set, BarelyCoreRegistrations.register(ModInfo.ID, Registries.ENTITY_TYPE, set + "_chest_boat",
-                    name -> boat((EntityType<OrchardChestBoat> type, Level level) -> new OrchardChestBoat(type, level, set))
-                            .build(name.toString())));
+                    name -> built(boat((EntityType<OrchardChestBoat> type, Level level) -> new OrchardChestBoat(type, level, set)),
+                            name.toString())));
+        }
+    }
+
+    /** On Fabric, Minecraft logs an error for every entity it has no data fixer for; no mod has one, and the other loaders do not check. */
+    private static <T extends net.minecraft.world.entity.Entity> EntityType<T> built(EntityType.Builder<T> builder, String name) {
+        boolean check = net.minecraft.SharedConstants.CHECK_DATA_FIXER_SCHEMA;
+        net.minecraft.SharedConstants.CHECK_DATA_FIXER_SCHEMA = false;
+        try {
+            return builder.build(name);
+        } finally {
+            net.minecraft.SharedConstants.CHECK_DATA_FIXER_SCHEMA = check;
         }
     }
 

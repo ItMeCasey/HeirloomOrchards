@@ -90,7 +90,7 @@ public final class FruitBlock extends Block implements Bonemeal, EntityBlock {
 
     @Override
     protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
-        if (!level.isClientSide() && !oldState.is(this) && state.getValue(STAGE) == 0 && !Growth.placing) {
+        if (!level.isClientSide() && !oldState.is(this) && state.getValue(STAGE) == 0 && !Growth.placing()) {
             start(level, pos, Settings.firstRipenDays.get());
         }
     }

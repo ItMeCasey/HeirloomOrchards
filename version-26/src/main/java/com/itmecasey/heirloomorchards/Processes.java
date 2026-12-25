@@ -127,8 +127,17 @@ public final class Processes {
                 (ingredient, count, container, result, time) -> new ProcessRecipe(pressing, ingredient, count, container, result, time));
     }
 
+    /** The last list built, until the data packs are reloaded or a script changes a recipe. */
+    private static List<Entry> kept;
+    private static Object keptFor;
+
     /** Every press and rack recipe the server has: the datapack's, less what scripts removed, plus what they added. */
     public static List<Entry> all(MinecraftServer server) {
+        synchronized (ADDED) {
+            if (kept != null && keptFor == server.getRecipeManager()) {
+                return kept;
+            }
+        }
         Map<Identifier, ProcessRecipe> map = new LinkedHashMap<>();
         for (RecipeHolder<?> holder : server.getRecipeManager().getRecipes()) {
             if (holder.value() instanceof ProcessRecipe recipe) {
@@ -139,7 +148,11 @@ public final class Processes {
             REMOVED.keySet().forEach(map::remove);
             ADDED.forEach((id, added) -> map.put(id, added.recipe()));
         }
-        return map.entrySet().stream().map(e -> new Entry(e.getKey(), e.getValue())).toList();
+        synchronized (ADDED) {
+            keptFor = server.getRecipeManager();
+            kept = map.entrySet().stream().map(e -> new Entry(e.getKey(), e.getValue())).toList();
+            return kept;
+        }
     }
 
     /** The recipes known on this side. */
@@ -162,6 +175,7 @@ public final class Processes {
 
     public static void add(String source, Identifier id, ProcessRecipe recipe) {
         synchronized (ADDED) {
+            kept = null;
             REMOVED.remove(id);
             ADDED.put(id, new Scripted(source, recipe));
         }
@@ -170,6 +184,7 @@ public final class Processes {
 
     public static void remove(String source, Identifier id) {
         synchronized (ADDED) {
+            kept = null;
             ADDED.remove(id);
             REMOVED.put(id, source);
         }
@@ -179,6 +194,7 @@ public final class Processes {
     /** Drops one engine's script changes, before its scripts load again. */
     public static void clearScripted(String source) {
         synchronized (ADDED) {
+            kept = null;
             ADDED.values().removeIf(added -> added.source().equals(source));
             REMOVED.values().removeIf(source::equals);
         }

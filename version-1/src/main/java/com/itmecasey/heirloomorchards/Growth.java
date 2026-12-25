@@ -159,14 +159,19 @@ public final class Growth {
     }
 
     /** Set while fruit is placed by hand here, so its block leaves the ripening to the caller, who knows the tree. */
-    static boolean placing;
+    /** Per thread: world generation places leaves and fruit on several at once. */
+    private static final ThreadLocal<Boolean> PLACING = ThreadLocal.withInitial(() -> false);
+
+    static boolean placing() {
+        return PLACING.get();
+    }
 
     static void place(LevelAccessor level, BlockPos at, BlockState state, int flags) {
-        placing = true;
+        PLACING.set(true);
         try {
             level.setBlock(at, state, flags);
         } finally {
-            placing = false;
+            PLACING.set(false);
         }
     }
 

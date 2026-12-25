@@ -1,6 +1,7 @@
 package com.itmecasey.heirloomorchards;
 
 import com.itmecasey.barelycore.api.event.BarelyCoreEvents;
+import com.itmecasey.barelycore.api.event.BarelyCorePermissions;
 import com.itmecasey.heirloomorchards.ModInfo;
 import java.util.ArrayList;
 import java.util.List;
@@ -28,7 +29,7 @@ public final class Tending {
 
     static void register() {
         BarelyCoreEvents.rightClickBlock((player, level, hand, hit) -> {
-            if (hand != InteractionHand.MAIN_HAND || player.isSpectator()) {
+            if (hand != InteractionHand.MAIN_HAND || player.isSpectator() || !player.mayBuild()) {
                 return InteractionResult.PASS;
             }
             BlockPos pos = hit.getBlockPos();
@@ -36,7 +37,7 @@ public final class Tending {
             ItemStack stack = player.getItemInHand(hand);
             boolean shears = stack.is(Content.item("pruning_shears"));
             if (shears && orchard(state, "_leaves")) {
-                if (level instanceof ServerLevel server) {
+                if (level instanceof ServerLevel server && BarelyCorePermissions.mayBreak(player, pos)) {
                     clip(server, pos);
                     wear(player, stack);
                 }
@@ -44,13 +45,13 @@ public final class Tending {
             }
             boolean trunk = orchard(state, "_log") && !BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath().startsWith("stripped_");
             if (trunk && shears) {
-                if (level instanceof ServerLevel server && prune(server, pos)) {
+                if (level instanceof ServerLevel server && BarelyCorePermissions.mayUse(player, pos) && prune(server, pos)) {
                     wear(player, stack);
                 }
                 return InteractionResult.SUCCESS;
             }
             if (trunk && stack.isEmpty() && player.isShiftKeyDown()) {
-                if (level instanceof ServerLevel server) {
+                if (level instanceof ServerLevel server && BarelyCorePermissions.mayUse(player, pos)) {
                     shake(server, pos);
                 }
                 return InteractionResult.SUCCESS;

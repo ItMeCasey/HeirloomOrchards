@@ -105,7 +105,11 @@ public final class Content {
             JsonObject entry = element.getAsJsonObject();
             String id = entry.get("id").getAsString();
             switch (entry.get("type").getAsString()) {
-                case "leaves" -> BarelyCoreFlora.flammable(() -> Growth.block(id), 30, 60);
+                case "leaves" -> {
+                    BarelyCoreFlora.flammable(() -> Growth.block(id), 30, 60);
+                    BarelyCoreFlora.compostable(() -> Growth.block(id), 0.3F);
+                }
+                case "sapling" -> BarelyCoreFlora.compostable(() -> Growth.block(id), 0.3F);
                 case "pillar" -> BarelyCoreFlora.flammable(() -> Growth.block(id), 5, 5);
                 case "cube", "stairs", "slab", "fence", "fence_gate" -> BarelyCoreFlora.flammable(() -> Growth.block(id), 5, 20);
                 default -> {
@@ -151,12 +155,12 @@ public final class Content {
     }
 
     private static Block create(String id, String type, int stages, BlockBehaviour.Properties base) {
-        BlockBehaviour.Properties wood = Game.wood(base.strength(2.0F, 3.0F));
+        BlockBehaviour.Properties wood = Game.wood(base.strength(2.0F, 3.0F)).ignitedByLava();
         return switch (type) {
             case "cube" -> new Block(wood);
             case "pillar" -> new RotatedPillarBlock(wood);
             case "sap_tap" -> new SapTapBlock(wood.noOcclusion());
-            case "leaves" -> Game.leaves(Game.grass(base.strength(0.2F)).randomTicks().noOcclusion());
+            case "leaves" -> Game.leaves(Game.grass(base.strength(0.2F)).randomTicks().noOcclusion().ignitedByLava());
             case "sapling" -> new OrchardSaplingBlock(Species.valueOf(id.replace("_sapling", "").toUpperCase(java.util.Locale.ROOT)),
                     Game.grass(base.noCollision().instabreak()).noOcclusion().randomTicks());
             case "fruit" -> fruit(id, Game.grass(base.strength(0.2F)).noCollision().noOcclusion());
@@ -164,7 +168,7 @@ public final class Content {
             case "slab" -> new SlabBlock(wood);
             case "fence" -> new FenceBlock(wood);
             case "fence_gate" -> new FenceGateBlock(WoodType.OAK, wood);
-            case "button" -> new ButtonBlock(Game.woodSet(), 30, base.noCollision().strength(0.5F)) { };
+            case "button" -> new ButtonBlock(Game.woodSet(), 30, base.pushReaction(Game.BREAKS).noCollision().strength(0.5F)) { };
             case "pressure_plate" -> new PressurePlateBlock(Game.woodSet(), wood.noCollision()) { };
             case "door" -> new DoorBlock(Game.woodSet(), wood.noOcclusion()) { };
             case "trapdoor" -> new TrapDoorBlock(Game.woodSet(), wood.noOcclusion()) { };
