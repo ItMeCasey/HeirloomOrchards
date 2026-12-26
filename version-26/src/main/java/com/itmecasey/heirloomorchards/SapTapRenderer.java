@@ -44,6 +44,9 @@ final class SapTapRenderer implements BlockEntityRenderer<SapTapBlockEntity, Sap
         BlockEntityRenderer.super.extractRenderState(tap, state, partialTicks, camera, breaking);
         Level level = tap.getLevel();
         state.shown.clear();
+        if (level == null) {
+            return;
+        }
         // the model is made facing north and turned by the blockstate
         state.turn = 180 - tap.getBlockState().getValue(SapTapBlock.FACING).toYRot();
         int stage = tap.getBlockState().getValue(SapTapBlock.STAGE);

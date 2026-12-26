@@ -99,7 +99,7 @@ public final class StationBlockEntity extends SyncedBlockEntity implements World
 
     /** How far the running batch is, from 0 to 1. */
     float progress(float partialTicks) {
-        return ticks <= 0 ? 1.0F : Math.clamp(1.0F - (done - level.getGameTime() - partialTicks) / ticks, 0.0F, 1.0F);
+        return level == null || ticks <= 0 ? 1.0F : Math.clamp(1.0F - (done - level.getGameTime() - partialTicks) / ticks, 0.0F, 1.0F);
     }
 
     /** Ticks until the next thing is ready, or -1 when nothing is running. */
@@ -514,7 +514,7 @@ public final class StationBlockEntity extends SyncedBlockEntity implements World
                     || held.get(slot).ready() == 0 && held.get(slot).item().getCount() < recipe.get().count());
         }
         List<ProcessRecipe> recipes = Processes.of(server, true);
-        return slot == FRUIT ? (fruit().isEmpty() || fruit().getCount() < getMaxStackSize(stack))
+        return slot == FRUIT ? (fruit().isEmpty() || ItemStack.isSameItemSameComponents(fruit(), stack) && fruit().getCount() < getMaxStackSize(stack))
                 && recipes.stream().anyMatch(r -> r.ingredient().test(stack))
                 : slot == BOTTLE && recipes.stream().anyMatch(r -> r.container().map(c -> c.test(stack)).orElse(false));
     }
@@ -579,6 +579,9 @@ public final class StationBlockEntity extends SyncedBlockEntity implements World
 
     @Override
     public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+        if (level == null) {
+            return;
+        }
         long now = level.getGameTime();
         for (Held h : held) {
             if (!h.free()) {

@@ -110,9 +110,11 @@ public final class OrchardSaplingBlock extends SaplingBase implements Bonemeal, 
             if (entity.size() != TreeBlockEntity.STANDARD) {
                 return ItemInteractionResult.FAIL;
             }
-            entity.grown(TreeBlockEntity.UNKNOWN, size);
-            stack.consume(1, player);
-            level.playSound(null, pos, Game.axeStrip(), SoundSource.BLOCKS, 0.8F, 1.1F);
+            if (!level.isClientSide()) {
+                entity.grown(TreeBlockEntity.UNKNOWN, size);
+                stack.consume(1, player);
+                level.playSound(null, pos, Game.axeStrip(), SoundSource.BLOCKS, 0.8F, 1.1F);
+            }
         }
         return ItemInteractionResult.SUCCESS;
     }

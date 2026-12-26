@@ -23,6 +23,9 @@ final class SapTapRenderer implements BlockEntityRenderer<SapTapBlockEntity> {
     @Override
     public void render(SapTapBlockEntity tap, float partialTicks, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
         Level level = tap.getLevel();
+        if (level == null) {
+            return;
+        }
         Shown shown = new Shown();
         // the model is made facing north and turned by the blockstate
         float turn = 180 - tap.getBlockState().getValue(SapTapBlock.FACING).toYRot();

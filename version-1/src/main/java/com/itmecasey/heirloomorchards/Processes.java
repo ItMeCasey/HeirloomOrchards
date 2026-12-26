@@ -66,6 +66,9 @@ public final class Processes {
             }
         }, buf -> {
             int n = buf.readVarInt();
+            if (n < 0 || n > 10_000) {
+                throw new IllegalArgumentException("too many process recipes: " + n);
+            }
             List<Entry> entries = new ArrayList<>(n);
             for (int i = 0; i < n; i++) {
                 ResourceLocation id = ResourceLocation.STREAM_CODEC.decode(buf);

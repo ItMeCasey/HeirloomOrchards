@@ -165,6 +165,9 @@ public final class SapTapBlockEntity extends SyncedBlockEntity implements Worldl
     /** The resin is the full tap itself, so only real buckets drop. */
     @Override
     public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+        if (level == null) {
+            return;
+        }
         Block.popResource(level, pos, buckets.copy());
         if (holdsSap()) {
             Block.popResource(level, pos, output.copy());
