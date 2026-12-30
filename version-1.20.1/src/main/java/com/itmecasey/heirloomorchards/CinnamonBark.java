@@ -21,8 +21,9 @@ final class CinnamonBark {
             BlockPos pos = hit.getBlockPos();
             Block log = level.getBlockState(pos).getBlock();
             if (level instanceof ServerLevel server && !player.isSpectator() && player.mayBuild()
-                    && com.itmecasey.barelycore.api.event.BarelyCorePermissions.mayBreak(player, pos) && player.getItemInHand(hand).is(ItemTags.AXES)
-                    && (log == Growth.block("cinnamon_log") || log == Growth.block("ancient_cinnamon_log"))) {
+                    && (log == Growth.block("cinnamon_log") || log == Growth.block("ancient_cinnamon_log"))
+                    && player.getItemInHand(hand).is(ItemTags.AXES)
+                    && com.itmecasey.barelycore.api.event.BarelyCorePermissions.mayBreak(player, pos)) {
                 Block.popResource(server, pos, new ItemStack(Content.item("cinnamon_bark")));
             }
             return InteractionResult.PASS;
