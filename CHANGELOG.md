@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026.12.5
+
+- Fixed: right-clicking non-cinnamon blocks no longer runs the cinnamon bark break-permission check, resolving Logistics Networks nodes being removed instead of opening their GUI (#1).
+
 ## 2026.12.3
 
 - Forge, NeoForge and Fabric builds for Minecraft 1.20.1, 1.21.1, 26.1.2, 26.2, 26.3 and 26.4. On 1.20.1 the Forge jar is also the NeoForge one.
